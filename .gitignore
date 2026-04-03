@@ -1,0 +1,178 @@
+# =========================
+
+# 🔐 ENV & SECRETS
+
+# =========================
+
+.env
+.env.*
+backup/.env
+*.env
+
+# =========================
+
+# 🧠 MODEL FILES (AI / ML)
+
+# =========================
+
+*.pkl
+*.h5
+*.pt
+*.onnx
+*.ckpt
+*.safetensors
+models/
+checkpoints/
+
+# =========================
+
+# 📦 DATASETS & LARGE FILES
+
+# =========================
+
+data/
+datasets/
+*.csv
+*.zip
+*.tar.gz
+*.7z
+
+# =========================
+
+# 🖼️ GENERATED OUTPUTS
+
+# =========================
+
+renders/
+output/
+outputs/
+generated/
+*.png
+*.jpg
+*.jpeg
+*.exr
+*.mp4
+
+# =========================
+
+# 🧱 ASSETS (DOWNLOADED)
+
+# =========================
+
+asset_downloads/
+assets_cache/
+textures_cache/
+
+# =========================
+
+# 🧾 LOGS
+
+# =========================
+
+logs/
+*.log
+
+# =========================
+
+# 🐍 PYTHON
+
+# =========================
+
+**pycache**/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Virtual Environments
+
+venv/
+env/
+.venv/
+
+# =========================
+
+# 🌐 WEB / FRONTEND
+
+# =========================
+
+node_modules/
+dist/
+build/
+.cache/
+
+# =========================
+
+# 🧰 IDE / EDITOR
+
+# =========================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+
+# 🪟 OS FILES
+
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+
+# ⚙️ BUILD FILES
+
+# =========================
+
+*.exe
+*.dll
+*.so
+*.out
+
+# =========================
+
+# 🧪 TEMP FILES
+
+# =========================
+
+tmp/
+temp/
+*.tmp
+
+# =========================
+
+# 🧱 GODOT / BLENDER / 3D
+
+# =========================
+
+.import/
+.export/
+*.blend1
+*.blend2
+*.glb
+*.gltf
+
+# =========================
+
+# 📊 DATABASE BACKUPS
+
+# =========================
+
+*.bak
+*.sql
+
+# =========================
+
+# 🚀 OPTIONAL (KEEP CONFIG SAFE)
+
+# =========================
+
+# If you want to keep structure but hide values:
+
+# config.json
+
+# settings.json
