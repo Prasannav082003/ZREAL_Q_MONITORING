@@ -1,0 +1,105 @@
+{
+  "job_id": "fa8b058c-832a-4605-b501-93dc2978633c",
+  "project_id": 2473,
+  "gallery_id": 2642,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-12T01:54:58.368937",
+  "process_end_time": "2026-02-12T01:59:44.367759",
+  "total_duration_seconds": 285.999,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Doors/Open_Doors/ModernDoorOpen_HP/ModernDoorOpen_HP_high.glb",
+        "name": "ModernDoorOpen_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\fe307c23_ModernDoorOpen_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Minimalist_Sofa/MinimalistSofa_HP.glb",
+        "name": "MinimalistSofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\4e068568_MinimalistSofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Doors/Double_door/DoubleDoor_HP/DoubleDoor_HP_high.glb",
+        "name": "DoubleDoor_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e47cfc1f_DoubleDoor_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Doors/BedroomDoor_HP.glb",
+        "name": "BedroomDoor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\3b10cb9e_BedroomDoor_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Doors/Open_Doors/Bedroomdooropen_HP/Bedroomdooropen_HP_high.glb",
+        "name": "Bedroomdooropen_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\ee83b8cf_Bedroomdooropen_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/BedroomWindow_HP.glb",
+        "name": "BedroomWindow_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\f93b88b0_BedroomWindow_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 6
+  },
+  "timings": {
+    "asset_download_time_seconds": 151.5,
+    "glb_creation_time_seconds": 203.485,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 78.5
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 375086168,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-12T01:54:58.463015"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-12T01:54:58.478680"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-12T01:58:21.967213"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-12T01:58:21.998046"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-12T01:58:22.045117"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Job ID: 48804661-59eb-45f8-bab0-122d29cb1f43
+Type: video
+Project ID: 2993
+Gallery ID: 344
+User ID: 0
+Queued At: 2026-03-18T22:34:15.145120
+Started At: 2026-03-18T22:34:17.569412
+Completed At: 2026-03-18T22:35:08.958293
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 4.2 - 10.8
+Progress: 100%
+Message: Your video is ready!
+Current Step: Completed
+Engine: A5000 Server

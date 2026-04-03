@@ -1,0 +1,13 @@
+Job ID: f3c642d7-74fb-4541-afa5-52bc11db4559
+Type: video
+Project ID: 2476
+Gallery ID: 219
+User ID: 0
+Queued At: 2026-02-12T00:42:49.887021
+Started At: 2026-02-12T00:42:50.355341
+Completed At: 2026-02-12T00:45:04.604994
+Status: completed
+Progress: 100%
+Message: Video render completed successfully!
+Current Step: Completed
+Engine: A5000 Server

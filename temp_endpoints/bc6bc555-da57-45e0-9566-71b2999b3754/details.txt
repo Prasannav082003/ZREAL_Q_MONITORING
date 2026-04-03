@@ -1,0 +1,13 @@
+Job ID: bc6bc555-da57-45e0-9566-71b2999b3754
+Type: image
+Project ID: 2555
+Gallery ID: 2906
+User ID: 0
+Queued At: 2026-03-01T21:23:54.331541
+Started At: 2026-03-01T21:24:02.922592
+Completed At: 2026-03-01T21:24:46.925607
+Status: completed
+Progress: 100%
+Message: Rendering: Breathing life into your creation...
+Current Step: Completed
+Engine: A5000 Server

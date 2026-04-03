@@ -1,0 +1,110 @@
+{
+  "job_id": "f9bb226e-6ad1-4351-9a91-b691f80efe26",
+  "project_id": 3035,
+  "gallery_id": 3439,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-04-02T10:59:08.626377",
+  "process_end_time": "2026-04-02T10:59:23.211863",
+  "total_duration_seconds": 14.585,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric058/Fabric058_LR_BaseColor.png",
+        "name": "Fabric058_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\b7d2a353_Fabric058_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric024/Fabric024_LR_BaseColor.png",
+        "name": "Fabric024_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\3b580fb7_Fabric024_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric058/Fabric058_LR_Roughness.png",
+        "name": "Fabric058_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\b511474f_Fabric058_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Classic_Bedroom_Floor/Marble_LR_Normal.png",
+        "name": "Marble_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\a47e5cab_Marble_HR_Normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Classic_Bedroom_Floor/Marble_LR_BaseColor.png",
+        "name": "Marble_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\67920674_Marble_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric024/Fabric024_LR_Roughness.png",
+        "name": "Fabric024_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\6d385ff6_Fabric024_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric058/Fabric058_LR_NormalDX.png",
+        "name": "Fabric058_LR_NormalDX.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\b00f0bb8_Fabric058_HR_NormalDX.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric024/Fabric024_LR_NormalDX.png",
+        "name": "Fabric024_LR_NormalDX.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\639c8b4e_Fabric024_HR_NormalDX.png",
+        "cached": true
+      }
+    ],
+    "total_count": 8
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.047,
+    "glb_creation_time_seconds": 11.203,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-02T10:59:08.700467"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-02T10:59:08.701516"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-02T10:59:08.705655"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-02T10:59:19.917857"
+    }
+  ]
+}

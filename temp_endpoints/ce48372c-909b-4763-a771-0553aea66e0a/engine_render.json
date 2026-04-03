@@ -1,0 +1,114 @@
+{
+  "job_id": "ce48372c-909b-4763-a771-0553aea66e0a",
+  "project_id": 2445,
+  "gallery_id": 2853,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-21T03:41:11.800376",
+  "process_end_time": "2026-02-21T03:44:07.731666",
+  "total_duration_seconds": 175.931,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Daino_Reale/Marble022_4K-PNG_LR_NormalDX.jpg",
+        "name": "Marble022_4K-PNG_LR_NormalDX.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\65158e6a_Marble022_4K-PNG_HR_NormalDX.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dining_Set/Minimalist_DiningSet/MinimalistDiningSet_HP.glb",
+        "name": "MinimalistDiningSet_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\f8b174a6_MinimalistDiningSet_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Fridge/Modern_Fridge/Modern_Fridge_HP.glb",
+        "name": "Modern_Fridge_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\03a86edb_Modern_Fridge_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Chevron_Two_Tone/WoodFloor020_4K-PNG_LR_NormalDX.jpg",
+        "name": "WoodFloor020_4K-PNG_LR_NormalDX.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\11c61d2e_WoodFloor020_4K-PNG_HR_NormalDX.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Daino_Reale/Marble022_4K-PNG_LR_Roughness.jpg",
+        "name": "Marble022_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\87b461c9_Marble022_4K-PNG_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Cabinet/Minimalist_Cabinet/MinimalistKitchenCabinet_HP.glb",
+        "name": "MinimalistKitchenCabinet_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\cb8f8db8_MinimalistKitchenCabinet_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Daino_Reale/Marble022_4K-PNG_LR_Color.jpg",
+        "name": "Marble022_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\33756218_Marble022_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Chevron_Two_Tone/WoodFloor020_4K-PNG_LR_Roughness.jpg",
+        "name": "WoodFloor020_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\beb1aded_WoodFloor020_4K-PNG_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Chevron_Two_Tone/WoodFloor020_4K-PNG_LR_Color.jpg",
+        "name": "WoodFloor020_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\cc8d7787_WoodFloor020_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Nordic_Window/Nordic_Window1_HP.glb",
+        "name": "Nordic_Window1_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\033b2c9e_Nordic_Window1_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/SlidingDoor/singleSlidingDoor_HP.glb",
+        "name": "singleSlidingDoor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\34696ffe_singleSlidingDoor_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 11
+  },
+  "timings": {
+    "asset_download_time_seconds": 155.672,
+    "glb_creation_time_seconds": 173.016,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.11,
+      "status_code": 200,
+      "timestamp": "2026-02-21T03:41:11.937507"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-21T03:44:04.958826"
+    }
+  ]
+}

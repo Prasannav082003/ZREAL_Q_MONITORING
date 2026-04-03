@@ -1,0 +1,13 @@
+Job ID: 3d4dae24-6751-4a2b-8264-17c185912867
+Type: video
+Project ID: 2445
+Gallery ID: 324
+User ID: 0
+Queued At: 2026-03-12T06:04:02.571311
+Started At: 2026-03-12T06:04:15.460983
+Completed At: -
+Status: failed
+Progress: 50%
+Message: Engine Connection Lost
+Current Step: rendering
+Engine: A5000 Server

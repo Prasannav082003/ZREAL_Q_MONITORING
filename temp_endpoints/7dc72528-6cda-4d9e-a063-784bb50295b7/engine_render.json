@@ -1,0 +1,102 @@
+{
+  "job_id": "7dc72528-6cda-4d9e-a063-784bb50295b7",
+  "project_id": 2445,
+  "gallery_id": 2799,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-20T02:44:19.122847",
+  "process_end_time": "2026-02-20T02:49:35.383197",
+  "total_duration_seconds": 316.26,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_Roughness.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\33ef8b61_WoodFloor007_4K-PNG_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_Displacement.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_Displacement.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8df39a53_WoodFloor007_4K-PNG_HR_Displacement.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_NormalGL.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_NormalGL.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\04a7a933_WoodFloor007_4K-PNG_HR_NormalGL.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Cabinet/Minimalist_Cabinet/MinimalistKitchenCabinet_HP.glb",
+        "name": "MinimalistKitchenCabinet_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\cb8f8db8_MinimalistKitchenCabinet_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_BaseColor.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\30afcf8b_WoodFloor007_4K-PNG_HR_BaseColor.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_AmbientOcclusion.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_AmbientOcclusion.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\660cd9f1_WoodFloor007_4K-PNG_HR_AmbientOcclusion.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Fridge/Modern_Fridge/Modern_Fridge_HP.glb",
+        "name": "Modern_Fridge_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\03a86edb_Modern_Fridge_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/Minimalistic_Window_HP.glb",
+        "name": "Minimalistic_Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\bf756f28_Minimalistic_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Doors/BedroomDoor_HP.glb",
+        "name": "BedroomDoor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\ac9c9bcc_BedroomDoor_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 9
+  },
+  "timings": {
+    "asset_download_time_seconds": 300.047,
+    "glb_creation_time_seconds": 313.515,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.093,
+      "status_code": 200,
+      "timestamp": "2026-02-20T02:44:19.233309"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-20T02:49:32.752625"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "job_id": "165d9615-ea01-475e-815f-5b38c142c485",
+  "project_id": 2445,
+  "gallery_id": 184,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-02-09T23:07:28.922506",
+  "process_end_time": "2026-02-09T23:10:00.336249",
+  "total_duration_seconds": 151.414,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Nordic_Window/Nordic_Window1_HP.glb",
+        "name": "Nordic_Window1_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\34d3b2f6_Nordic_Window1_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Doors/BedroomDoor_HP.glb",
+        "name": "BedroomDoor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\edd99722_BedroomDoor_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/WallPaper_Nordic_Bedroomwall/WhitePatterned_wall_LR_Normal.png",
+        "name": "WhitePatterned_wall_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\72525bfd_WhitePatterned_wall_HR_Normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Nordic_BedroomFloor/IvoryWalnutSolidWood_LR_Normal.png",
+        "name": "IvoryWalnutSolidWood_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\8d9ef210_IvoryWalnutSolidWood_HR_Normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Bed/Nordic_Bed/Nordic_Bed_HP.glb",
+        "name": "Nordic_Bed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\1980a801_Nordic_Bed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Nordic_SideTable/Nordic_SideTable_HP.glb",
+        "name": "Nordic_SideTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\9b590c11_Nordic_SideTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Nordic_BedroomFloor/IvoryWalnutSolidWood_LR_BaseColor.png",
+        "name": "IvoryWalnutSolidWood_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\ba718571_IvoryWalnutSolidWood_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Ceiling_Lamps/Nordic_CeilingLamp1/Nordic_CeilingLight_LP.glb",
+        "name": "Nordic_CeilingLight_LP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\16c23583_Nordic_CeilingLight_LP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Curtains/Nordic_Curtain/Nordic_Curtains_HP.glb",
+        "name": "Nordic_Curtains_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\1f4e863c_Nordic_Curtains_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/Nordic_Frames/Nordic_Frame1_HP.glb",
+        "name": "Nordic_Frame1_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\27c24141_Nordic_Frame1_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/WallPaper_Nordic_Bedroomwall/WhitePatterned_wall_LR_BaseColor.png",
+        "name": "WhitePatterned_wall_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\2613fc63_WhitePatterned_wall_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/WallPaper_Nordic_Bedroomwall/WhitePatterned_wall_LR_Metallic.png",
+        "name": "WhitePatterned_wall_LR_Metallic.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\3c359773_WhitePatterned_wall_HR_Metallic.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/AC/Nordic_AC/Nordic_AC_HP.glb",
+        "name": "Nordic_AC_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\d326342e_Nordic_AC_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/WallPaper_Nordic_Bedroomwall/WhitePatterned_wall_LR_Roughness.png",
+        "name": "WhitePatterned_wall_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\b553f1c8_WhitePatterned_wall_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/flowerpot/Nordic_FlowerPot/Nordic_Flowerpot_HP.glb",
+        "name": "Nordic_Flowerpot_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\ceefa02e_Nordic_Flowerpot_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/Nordic_Rug/Nordic_Rug_HP.glb",
+        "name": "Nordic_Rug_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e1658654_Nordic_Rug_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Nordic_Coffee table/Coffee table_HP.glb",
+        "name": "Coffee table_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\186a4717_Coffee table_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/WallPaper_Nordic_Bedroomwall/WhitePatterned_wall_LR_Height.png",
+        "name": "WhitePatterned_wall_LR_Height.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6ea1e80e_WhitePatterned_wall_HR_Height.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Nordic_Armchair/Nordic_ArmChair_HP.glb",
+        "name": "Nordic_ArmChair_HP.glb",
+        "local_path": "",
+        "cached": false
+      }
+    ],
+    "total_count": 19
+  },
+  "timings": {
+    "asset_download_time_seconds": 6.781,
+    "glb_creation_time_seconds": 44.953,
+    "python_script_creation_time_seconds": 0.016,
+    "render_time_seconds": 102.906
+  },
+  "status": "completed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": {
+      "position": {
+        "x": -155.0874,
+        "y": 80,
+        "z": 342.9127
+      },
+      "target": {
+        "x": -354.4992,
+        "y": 80,
+        "z": 327.5852
+      },
+      "rotation": {
+        "x": 1.5708,
+        "y": 0,
+        "z": 1.4941
+      },
+      "fov": 50
+    },
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-09T23:07:29.039573"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-09T23:07:29.075387"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-09T23:08:14.163448"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "job_id": "bdb67617-42d7-4eca-a806-41131b259a32",
+  "project_id": 2555,
+  "gallery_id": 2869,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-22T23:22:17.268821",
+  "process_end_time": "2026-02-22T23:22:19.469394",
+  "total_duration_seconds": 2.201,
+  "assets": {
+    "used_assets": [],
+    "total_count": 0
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.0,
+    "glb_creation_time_seconds": 0.0,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "failed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": "Unexpected error: unhashable type: 'list'",
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [
+    {
+      "type": "error",
+      "message": "Unexpected error: unhashable type: 'list'",
+      "timestamp": "2026-02-22T23:22:19.469394"
+    }
+  ],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.312,
+      "status_code": 200,
+      "timestamp": "2026-02-22T23:22:17.596999"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Job ID: 2b6c36d9-8600-4b53-bab8-c95d9a527e9a
+Type: image
+Project ID: 1842
+Gallery ID: 2493
+User ID: 0
+Queued At: 2026-02-05T02:52:09.259370
+Started At: 2026-02-05T02:52:16.655391
+Completed At: 2026-02-05T03:01:36.579382
+Status: completed
+Progress: 100%
+Message: Render completed successfully!
+Current Step: Completed

@@ -1,0 +1,6 @@
+{
+  "step": "error",
+  "progress": 0,
+  "message": "Engine Connection Lost: The rendering process was interrupted or the server stopped.",
+  "error": "All connection attempts failed"
+}

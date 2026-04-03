@@ -1,0 +1,60 @@
+{
+  "job_id": "44639a42-0301-4e0b-83e5-6ef54e1417e3",
+  "project_id": 2555,
+  "gallery_id": 2876,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-23T00:15:35.237809",
+  "process_end_time": "2026-02-23T00:16:42.686720",
+  "total_duration_seconds": 67.449,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\0d48d810_Wood091A_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Nordic_Armchair/Nordic_Armchair_HP.glb",
+        "name": "Nordic_Armchair_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\7c64eb79_Nordic_Armchair_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 2
+  },
+  "timings": {
+    "asset_download_time_seconds": 56.672,
+    "glb_creation_time_seconds": 64.609,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-23T00:15:35.334275"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-23T00:16:39.950486"
+    }
+  ]
+}

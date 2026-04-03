@@ -1,0 +1,54 @@
+{
+  "job_id": "0d211a20-6833-4d3e-8798-f11fde369c35",
+  "project_id": 2555,
+  "gallery_id": 2868,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-22T23:01:42.559097",
+  "process_end_time": "2026-02-22T23:01:56.996663",
+  "total_duration_seconds": 14.438,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Nordic_Armchair/Armchair_HP.glb",
+        "name": "Armchair_HP.glb",
+        "local_path": "",
+        "cached": false
+      }
+    ],
+    "total_count": 1
+  },
+  "timings": {
+    "asset_download_time_seconds": 6.578,
+    "glb_creation_time_seconds": 11.875,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-22T23:01:42.651505"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.188,
+      "status_code": 200,
+      "timestamp": "2026-02-22T23:01:54.676659"
+    }
+  ]
+}

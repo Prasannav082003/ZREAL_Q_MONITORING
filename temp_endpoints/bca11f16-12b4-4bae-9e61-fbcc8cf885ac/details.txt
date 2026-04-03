@@ -1,0 +1,17 @@
+Job ID: bca11f16-12b4-4bae-9e61-fbcc8cf885ac
+Type: video
+Project ID: 2983
+Gallery ID: 366
+User ID: 0
+Queued At: 2026-03-23T22:50:01.852811
+Started At: 2026-03-23T22:50:12.153605
+Completed At: 2026-03-23T22:52:11.793301
+Status: failed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 4.2 - 10.8
+Progress: 50%
+Message: Engine Connection Lost
+Current Step: rendering
+Engine: A5000 Server

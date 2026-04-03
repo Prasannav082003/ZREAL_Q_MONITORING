@@ -1,0 +1,111 @@
+{
+  "job_id": "10e0daa7-d755-4b41-afab-0bf29f5cd38c",
+  "project_id": 2555,
+  "gallery_id": 2882,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-23T02:03:42.593715",
+  "process_end_time": "2026-02-23T02:05:12.467078",
+  "total_duration_seconds": 89.873,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Classic_Sofa/Classic_Sofa_HP.glb",
+        "name": "Classic_Sofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\bf002679_Classic_Sofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_ambientocclusion.png",
+        "name": "4K_metal_frame_4_LR_ambientocclusion.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\07f84cfd_4K_metal_frame_4_HR_ambientocclusion.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_basecolor.png",
+        "name": "4K_metal_frame_4_LR_basecolor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\ee18cac6_4K_metal_frame_4_HR_basecolor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\be764fc2_Wood091A_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_normal.png",
+        "name": "4K_metal_frame_4_LR_normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\531e0ee6_4K_metal_frame_4_HR_normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/SlidingDoor/SlidingDoor_HP.glb",
+        "name": "SlidingDoor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\38837707_SlidingDoor_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_roughness.png",
+        "name": "4K_metal_frame_4_LR_roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\fc5576bb_4K_metal_frame_4_HR_roughness.png",
+        "cached": true
+      }
+    ],
+    "total_count": 7
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.125,
+    "glb_creation_time_seconds": 26.438,
+    "python_script_creation_time_seconds": 0.016,
+    "render_time_seconds": 60.218
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 212787148,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.109,
+      "status_code": 200,
+      "timestamp": "2026-02-23T02:03:42.721189"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.109,
+      "status_code": 200,
+      "timestamp": "2026-02-23T02:03:42.787655"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.11,
+      "status_code": 200,
+      "timestamp": "2026-02-23T02:04:09.214698"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.125,
+      "status_code": 200,
+      "timestamp": "2026-02-23T02:04:09.282035"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.14,
+      "status_code": 200,
+      "timestamp": "2026-02-23T02:04:09.354583"
+    }
+  ]
+}

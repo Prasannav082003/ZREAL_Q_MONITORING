@@ -1,0 +1,5 @@
+{
+  "step": "error",
+  "progress": 0,
+  "message": "Unexpected error: 500: Video GLB generation failed."
+}

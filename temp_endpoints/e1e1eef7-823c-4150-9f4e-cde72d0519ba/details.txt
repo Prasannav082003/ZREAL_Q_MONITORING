@@ -1,0 +1,17 @@
+Job ID: e1e1eef7-823c-4150-9f4e-cde72d0519ba
+Type: image
+Project ID: 30
+Gallery ID: 30
+User ID: 30
+Queued At: 2026-03-24T03:55:09.797093
+Started At: -
+Completed At: -
+Status: queued
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 0%
+Message: 
+Current Step: 

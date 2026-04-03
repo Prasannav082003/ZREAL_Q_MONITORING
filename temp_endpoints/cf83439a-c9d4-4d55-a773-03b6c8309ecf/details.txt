@@ -1,0 +1,12 @@
+Job ID: cf83439a-c9d4-4d55-a773-03b6c8309ecf
+Type: image
+Project ID: 2445
+Gallery ID: 2542
+User ID: 0
+Queued At: 2026-02-09T22:02:37.014912
+Started At: 2026-02-09T22:02:53.019964
+Completed At: 2026-02-09T22:09:42.268027
+Status: failed
+Progress: 0%
+Message: Engine Connection Lost: The rendering process was interrupted or the server stopped.
+Current Step: error

@@ -1,0 +1,13 @@
+Job ID: 4fc20353-3bf4-428b-b9d4-f8687db41683
+Type: image
+Project ID: 2773
+Gallery ID: 2972
+User ID: 0
+Queued At: 2026-03-03T01:52:33.922006
+Started At: 2026-03-03T01:55:27.208186
+Completed At: 2026-03-03T02:00:47.116806
+Status: completed
+Progress: 100%
+Message: Complete: Your masterpiece has been awakened.
+Current Step: Completed
+Engine: A5000 Server

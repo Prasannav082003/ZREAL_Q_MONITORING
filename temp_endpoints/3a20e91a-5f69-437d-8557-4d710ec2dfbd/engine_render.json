@@ -1,0 +1,366 @@
+{
+  "job_id": "3a20e91a-5f69-437d-8557-4d710ec2dfbd",
+  "project_id": 2445,
+  "gallery_id": 205,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-02-10T09:23:42.221386",
+  "process_end_time": "2026-02-10T09:29:25.206148",
+  "total_duration_seconds": 342.985,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Hanging_Light/Hanging_Light/Hanging%20Light1.svg",
+        "name": "Hanging%20Light1.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Minimalist_HangingLight/MinimalistHangingLight_HP.glb",
+        "name": "MinimalistHangingLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\f648fa6f_MinimalistHangingLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dresser/Minimalist_Dresser/MinimalistDresser_HP.glb",
+        "name": "MinimalistDresser_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\d999867f_MinimalistDresser_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Frame/officeroom_Frame/Svg_Frame.svg",
+        "name": "Svg_Frame.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Hanging_Light/Classic_Hanging_Light/Svg_Classic_HangingLight.svg",
+        "name": "Svg_Classic_HangingLight.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Dresser/Minimalist_Dresser/Svg_MinimalistDresser.svg",
+        "name": "Svg_MinimalistDresser.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Minimalist_Sofa/MinimalistSofa_HP.glb",
+        "name": "MinimalistSofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\3d807a12_MinimalistSofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Curtains/Minimalistic_Curtains/Minimalistic_Curtain_HP.glb",
+        "name": "Minimalistic_Curtain_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\8d43fdf0_Minimalistic_Curtain_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/Minimalistic_Window_HP.glb",
+        "name": "Minimalistic_Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\40fd95d8_Minimalistic_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Curtains/Minimalist_Curtains/Svg_MinimalistCurtains.svg",
+        "name": "Svg_MinimalistCurtains.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/Nordic_Frames/Nordic_Frames_HP.glb",
+        "name": "Nordic_Frames_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\79a8f9e1_Nordic_Frames_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/office_Frame/office%20Frame_HP.glb",
+        "name": "office%20Frame_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\d76c0d45_office%20Frame_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Frame/Nordic_Frame/Svg_Nordic_Frame.svg",
+        "name": "Svg_Nordic_Frame.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Single_door/Bedroom_Door/Svg_BedroomDoor1.svg",
+        "name": "Svg_BedroomDoor1.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Cupboard/Classic_Wardrobe/Classic_Wadrobe_HP.glb",
+        "name": "Classic_Wadrobe_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\5a7c6774_Classic_Wadrobe_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/TV/Minimalist_TV/MinimalistTV_HP.glb",
+        "name": "MinimalistTV_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\f2606743_MinimalistTV_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Chair/Modern_Armchair/Svg_ModernArmChair.svg",
+        "name": "Svg_ModernArmChair.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Windows/Minimalist_Window/Svg_MinimalistWinodw.svg",
+        "name": "Svg_MinimalistWinodw.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Cupboard/Classic_Wardrobe/Svg_Classic_Wardrobe.svg",
+        "name": "Svg_Classic_Wardrobe.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Wardrobe/Minimalist_Wardrobe/MinimalistWardrobe_HP.glb",
+        "name": "MinimalistWardrobe_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\d411665d_MinimalistWardrobe_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Ceiling_Lamps/Minimalistic_CeilingLight/Svg_MinimalisticCeilingLight.svg",
+        "name": "Svg_MinimalisticCeilingLight.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/AC/Minimalist_AC/MinimalistAC_HP.glb",
+        "name": "MinimalistAC_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\f9c71dcd_MinimalistAC_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/Minimalist_Frame/MinimalistFrame_HP.glb",
+        "name": "MinimalistFrame_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\0e6a5ada_MinimalistFrame_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/Minimalist_Rug/MinimalistRug_HP.glb",
+        "name": "MinimalistRug_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\25a2fab9_MinimalistRug_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/Minimalistic_CoffeeTable/Svg_MinimalistCoffeeTable.svg",
+        "name": "Svg_MinimalistCoffeeTable.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Ceiling_Lamps/HangingLamp/HangingLamp_HP.glb",
+        "name": "HangingLamp_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\2344d32d_HangingLamp_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Minimalist_Chair/MinimalistChair_HP.glb",
+        "name": "MinimalistChair_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\f9ad4123_MinimalistChair_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Chair/Minimalist_Chair/Svg_MinimalistChair.svg",
+        "name": "Svg_MinimalistChair.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Doors/BedroomDoor_HP.glb",
+        "name": "BedroomDoor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\6ac3699e_BedroomDoor_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/AC/Minimalist_AC/Svg_MinimalisticAC.svg",
+        "name": "Svg_MinimalisticAC.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Wall_Decor/WallPanel_HP/WallPanel_HP_low.glb",
+        "name": "WallPanel_HP_low.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\be6d83c9_WallPanel_HP_low.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Frame/Minimalist_Frame/Svg_MinimalistFrame.svg",
+        "name": "Svg_MinimalistFrame.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Beds/Minimalist_Wardrobe_/Svg_MinimalistWardrobe.svg",
+        "name": "Svg_MinimalistWardrobe.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Hanging_Light/Chandelier/Chandelier1.svg",
+        "name": "Chandelier1.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/WallMountedTable/WallMountedTable1.svg",
+        "name": "WallMountedTable1.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Beds/Minimalist_Bed/Svg_MinimalistBed.svg",
+        "name": "Svg_MinimalistBed.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Ceiling_Lamps/Chandelier/Chandelier_HP.glb",
+        "name": "Chandelier_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\d4936efa_Chandelier_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/WallMountedTable/WallMountedTable_HP.glb",
+        "name": "WallMountedTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\28d0c748_WallMountedTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Rug/Minimalist_Rug/Svg_MinimalistRug.svg",
+        "name": "Svg_MinimalistRug.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Hanging_Light/Minimalist_HangingLight/Svg_MinimalistHangingLight.svg",
+        "name": "Svg_MinimalistHangingLight.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Minimalist_CeilingLight/MinimalistCeilingLight_HP.glb",
+        "name": "MinimalistCeilingLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\cf5f111f_MinimalistCeilingLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Minimalist_TV_Table/MinimalistTVTable_HP.glb",
+        "name": "MinimalistTVTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\81aa2303_MinimalistTVTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/TV/Minimalistic_TV/Svg_MinimalisticTV.svg",
+        "name": "Svg_MinimalisticTV.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Sofas/Minimalistic_Sofa/Svg_MinimalisticSofa.svg",
+        "name": "Svg_MinimalisticSofa.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Bed/Minimalist_Bed/MinimalistBed_HP.glb",
+        "name": "MinimalistBed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\7c08f02e_MinimalistBed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Classic_Hanging_Light/Classic_HangingLight_HP.glb",
+        "name": "Classic_HangingLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\ed627195_Classic_HangingLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Modern_Armchair/Modern_ArmChair_HP.glb",
+        "name": "Modern_ArmChair_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\bc83367e_Modern_ArmChair_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Nordic_BedroomFloor/IvoryWalnutSolidWood_LR_Normal.png",
+        "name": "IvoryWalnutSolidWood_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\04887c62_IvoryWalnutSolidWood_HR_Normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Nordic_BedroomFloor/IvoryWalnutSolidWood_LR_BaseColor.png",
+        "name": "IvoryWalnutSolidWood_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - Copy\\asset_downloads\\775465e2_IvoryWalnutSolidWood_HR_BaseColor.png",
+        "cached": true
+      }
+    ],
+    "total_count": 49
+  },
+  "timings": {
+    "asset_download_time_seconds": 6.61,
+    "glb_creation_time_seconds": 155.282,
+    "python_script_creation_time_seconds": 0.015,
+    "render_time_seconds": 183.516
+  },
+  "status": "completed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": {
+      "position": {
+        "x": 284.8883,
+        "y": 80,
+        "z": -97.2688
+      },
+      "target": {
+        "x": 155.5718,
+        "y": 80,
+        "z": 55.3001
+      },
+      "rotation": {
+        "x": -1.5708,
+        "y": -3.1416,
+        "z": 0.7031
+      },
+      "fov": 50
+    },
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.079,
+      "status_code": 200,
+      "timestamp": "2026-02-10T09:23:42.316963"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-10T09:23:42.366791"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-10T09:26:17.767286"
+    }
+  ]
+}

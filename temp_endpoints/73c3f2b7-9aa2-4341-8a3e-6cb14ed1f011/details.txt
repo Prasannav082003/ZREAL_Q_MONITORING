@@ -1,0 +1,13 @@
+Job ID: 73c3f2b7-9aa2-4341-8a3e-6cb14ed1f011
+Type: image
+Project ID: 2627
+Gallery ID: 2725
+User ID: 0
+Queued At: 2026-02-19T04:36:15.126226
+Started At: 2026-02-19T04:36:22.791948
+Completed At: -
+Status: failed
+Progress: 34%
+Message: Engine Connection Lost
+Current Step: generating_glb
+Engine: A5000 Server

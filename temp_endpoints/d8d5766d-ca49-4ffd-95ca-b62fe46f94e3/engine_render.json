@@ -1,0 +1,139 @@
+{
+  "job_id": "d8d5766d-ca49-4ffd-95ca-b62fe46f94e3",
+  "project_id": 2555,
+  "gallery_id": 239,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-02-26T21:52:53.454742",
+  "process_end_time": "2026-02-26T21:54:48.168028",
+  "total_duration_seconds": 114.713,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\86bd02ef_Wood091A_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_ambientocclusion.png",
+        "name": "4K_metal_frame_4_LR_ambientocclusion.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6cba69cd_4K_metal_frame_4_HR_ambientocclusion.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric009/Fabric009_LR_Roughness.png",
+        "name": "Fabric009_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\87f23f0d_Fabric009_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_roughness.png",
+        "name": "4K_metal_frame_4_LR_roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\255950a4_4K_metal_frame_4_HR_roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric009/Fabric009_LR_NormalDX.png",
+        "name": "Fabric009_LR_NormalDX.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6ea7d4f0_Fabric009_HR_NormalDX.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Classic_Sofa/Classic_Sofa_HP.glb",
+        "name": "Classic_Sofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\fdcf3ac2_Classic_Sofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_normal.png",
+        "name": "4K_metal_frame_4_LR_normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\a15cc565_4K_metal_frame_4_HR_normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Default_Opening/Opening/Opening_HP.glb",
+        "name": "Opening_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\9c82f6cd_Opening_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric009/Fabric009_LR_BaseColor.png",
+        "name": "Fabric009_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\db608c1a_Fabric009_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_basecolor.png",
+        "name": "4K_metal_frame_4_LR_basecolor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\b4cf7c68_4K_metal_frame_4_HR_basecolor.png",
+        "cached": true
+      }
+    ],
+    "total_count": 10
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.047,
+    "glb_creation_time_seconds": 19.078,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 92.032
+  },
+  "status": "completed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": {
+      "position": {
+        "x": 501.7515,
+        "y": 80,
+        "z": 42.2136
+      },
+      "target": {
+        "x": 497.4019,
+        "y": 80,
+        "z": 242.1663
+      },
+      "rotation": {
+        "x": -1.5708,
+        "y": -3.1416,
+        "z": 0.0217
+      },
+      "fov": 50
+    },
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.109,
+      "status_code": 200,
+      "timestamp": "2026-02-26T21:52:53.577502"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-26T21:52:53.598811"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-26T21:53:12.813233"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-26T21:54:42.616121"
+    }
+  ]
+}

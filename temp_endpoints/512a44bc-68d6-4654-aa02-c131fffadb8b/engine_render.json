@@ -1,0 +1,81 @@
+{
+  "job_id": "512a44bc-68d6-4654-aa02-c131fffadb8b",
+  "project_id": 2480,
+  "gallery_id": 2649,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-12T02:37:53.366902",
+  "process_end_time": "2026-02-12T02:39:01.432823",
+  "total_duration_seconds": 68.066,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Double_Seater_Sofa/Nordic_Sofa_HP.glb",
+        "name": "Nordic_Sofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\daecf496_Nordic_Sofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Default_Window/Window_HP.glb",
+        "name": "Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\7624ea20_Window_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 2
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.032,
+    "glb_creation_time_seconds": 9.766,
+    "python_script_creation_time_seconds": 0.016,
+    "render_time_seconds": 54.375
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 39663896,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-12T02:37:53.451596"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-12T02:37:53.484765"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-12T02:38:03.277761"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-12T02:38:03.308624"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-12T02:38:03.355680"
+    }
+  ]
+}

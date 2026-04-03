@@ -1,0 +1,147 @@
+{
+  "job_id": "1c55ea0c-8b07-42ad-b6db-4597175a43a2",
+  "project_id": 2458,
+  "gallery_id": 2652,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-12T04:41:32.966427",
+  "process_end_time": "2026-02-12T04:50:45.503963",
+  "total_duration_seconds": 552.538,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Minimalist_CeilingLight/MinimalistCeilingLight_HP.glb",
+        "name": "MinimalistCeilingLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\72e6d290_MinimalistCeilingLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/BedroomWindow_HP.glb",
+        "name": "BedroomWindow_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\f93b88b0_BedroomWindow_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Nero_Marquina/Marble013_4K-PNG_LR_NormalGL.jpg",
+        "name": "Marble013_4K-PNG_LR_NormalGL.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\536fa2b1_Marble013_4K-PNG_HR_NormalGL.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/White%20Veined%20Marble/Marble021_4K-LR_NormalGL.png",
+        "name": "Marble021_4K-LR_NormalGL.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\5d9f92b6_Marble021_4K-LR_NormalGL.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Nero_Marquina/Marble013_4K-PNG_LR_Displacement.jpg",
+        "name": "Marble013_4K-PNG_LR_Displacement.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e0a2003e_Marble013_4K-PNG_HR_Displacement.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/White%20Veined%20Marble/Marble021_4K-LR_BaseColor.png",
+        "name": "Marble021_4K-LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\47f639a7_Marble021_4K-LR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Nero_Marquina/Marble013_4K-PNG_LR_Roughness.jpg",
+        "name": "Marble013_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\f2b0e6e3_Marble013_4K-PNG_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/White%20Veined%20Marble/Marble021_4K-LR_Roughness.png",
+        "name": "Marble021_4K-LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\12d5380b_Marble021_4K-LR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Nero_Marquina/Marble013_4K-PNG_LR_Color.jpg",
+        "name": "Marble013_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\f4386f4e_Marble013_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/White%20Veined%20Marble/Marble021_4K-LR_Displacement.png",
+        "name": "Marble021_4K-LR_Displacement.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\fd54b55a_Marble021_4K-LR_Displacement.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Doors/Modern_Door_HP.glb",
+        "name": "Modern_Door_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e5015629_Modern_Door_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/Nordic_Rug/Nordic_Rug_HP.glb",
+        "name": "Nordic_Rug_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6c42bbc0_Nordic_Rug_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dining_Set/Nordic_DiningSet/Nordic_DiningTable_HP.glb",
+        "name": "Nordic_DiningTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e2a71204_Nordic_DiningTable_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 13
+  },
+  "timings": {
+    "asset_download_time_seconds": 300.047,
+    "glb_creation_time_seconds": 414.766,
+    "python_script_creation_time_seconds": 0.016,
+    "render_time_seconds": 134.578
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 201948672,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-12T04:41:33.045685"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-12T04:41:33.061380"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 401,
+      "timestamp": "2026-02-12T04:48:27.860925"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 401,
+      "timestamp": "2026-02-12T04:48:27.860925"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 401,
+      "timestamp": "2026-02-12T04:48:27.860925"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Job ID: de5bfd00-2e91-4569-94e1-e9e0621f1cc1
+Type: image
+Project ID: 2983
+Gallery ID: 3281
+User ID: 0
+Queued At: 2026-03-23T03:15:34.777302
+Started At: 2026-03-23T03:15:59.583173
+Completed At: 2026-03-23T03:17:33.894656
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 8.1 - 26.7
+Progress: 100%
+Message: Rendering your design...
+Current Step: Completed
+Engine: A5000 Server

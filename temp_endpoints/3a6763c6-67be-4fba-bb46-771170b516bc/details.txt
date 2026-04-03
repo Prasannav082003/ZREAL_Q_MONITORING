@@ -1,0 +1,12 @@
+Job ID: 3a6763c6-67be-4fba-bb46-771170b516bc
+Type: video
+Project ID: 2445
+Gallery ID: 194
+User ID: 0
+Queued At: 2026-02-10T02:47:45.878876
+Started At: 2026-02-10T02:47:46.342025
+Completed At: 2026-02-10T02:48:21.347222
+Status: failed
+Progress: 0%
+Message: Unexpected error: 500: Video GLB generation failed.
+Current Step: error

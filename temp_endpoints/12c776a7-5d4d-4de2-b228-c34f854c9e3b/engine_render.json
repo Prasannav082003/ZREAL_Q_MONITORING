@@ -1,0 +1,93 @@
+{
+  "job_id": "12c776a7-5d4d-4de2-b228-c34f854c9e3b",
+  "project_id": 2568,
+  "gallery_id": 2710,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-18T05:35:59.300966",
+  "process_end_time": "2026-02-18T05:39:01.483195",
+  "total_duration_seconds": 182.182,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Shelves/Minimalist_Bookshelf/MinimalistBookshelf_HP.glb",
+        "name": "MinimalistBookshelf_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e4df82c6_MinimalistBookshelf_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\86bd02ef_Wood091A_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Uncategorized/Minimal_PatioTable/Minimal_PatioTable_high.glb",
+        "name": "Minimal_PatioTable_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\adca9ec4_Minimal_PatioTable_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Double_Seater_Sofa/Nordic_Sofa_HP.glb",
+        "name": "Nordic_Sofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\5a17030c_Nordic_Sofa_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 4
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.75,
+    "glb_creation_time_seconds": 26.438,
+    "python_script_creation_time_seconds": 0.016,
+    "render_time_seconds": 152.516
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 152424524,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-18T05:35:59.394624"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-18T05:35:59.447496"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-18T05:36:25.897345"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-18T05:36:25.980895"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-18T05:36:26.036770"
+    }
+  ]
+}

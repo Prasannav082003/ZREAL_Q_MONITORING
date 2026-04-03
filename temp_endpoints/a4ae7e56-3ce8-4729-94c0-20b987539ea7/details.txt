@@ -1,0 +1,16 @@
+Job ID: a4ae7e56-3ce8-4729-94c0-20b987539ea7
+Type: image
+Project ID: 2983
+Gallery ID: 3324
+User ID: 0
+Queued At: 2026-03-24T00:33:25.737658
+Started At: -
+Completed At: -
+Status: queued
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Progress: 0%
+Message: 
+Current Step: 

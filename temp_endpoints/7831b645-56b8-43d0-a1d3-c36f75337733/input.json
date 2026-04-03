@@ -1,0 +1,92 @@
+{
+  "blender_camera": {
+    "location": [
+      0,
+      -0.9144004424528781,
+      3.657601769811511
+    ],
+    "rotation_euler": [
+      -0.24497866312686462,
+      0,
+      3.141592653589793
+    ],
+    "rotation_mode": "XYZ",
+    "type": "PERSP",
+    "lens_unit": "FOV",
+    "lens": 45,
+    "clip_start": 0.1,
+    "clip_end": 450,
+    "sensor_width": 32,
+    "sensor_height": 18,
+    "sensor_fit": "AUTO",
+    "shift_x": 0,
+    "shift_y": 0
+  },
+  "blender_target": {
+    "location": [
+      0,
+      1.5109558079104568,
+      -6.043823231641809
+    ],
+    "rotation_euler": [
+      0,
+      0,
+      0
+    ],
+    "rotation_mode": "XYZ",
+    "type": "EMPTY",
+    "empty_display_type": "PLAIN_AXES",
+    "empty_display_size": 1
+  },
+  "threejs_camera": {
+    "position": {
+      "x": 0,
+      "y": 3.657601769811511,
+      "z": 0.9144004424528781
+    },
+    "rotation": {
+      "x": -1.3258176636680319,
+      "y": 0,
+      "z": 0
+    },
+    "target": {
+      "x": 0,
+      "y": -6.043823231641809,
+      "z": -1.5109558079104568
+    },
+    "fov": 45,
+    "near": 0.1,
+    "far": 450
+  },
+  "coordinate_system": "right_handed_y_up",
+  "target_coordinate_system": "right_handed_z_up",
+  "blender_script": "\nimport bpy\nimport bmesh\nfrom mathutils import Vector, Euler\n\n# Clear existing camera and target\nif \"Camera\" in bpy.data.objects:\n    bpy.data.objects.remove(bpy.data.objects[\"Camera\"], do_unlink=True)\nif \"CameraTarget\" in bpy.data.objects:\n    bpy.data.objects.remove(bpy.data.objects[\"CameraTarget\"], do_unlink=True)\n\n# Create camera\nbpy.ops.object.camera_add()\ncamera = bpy.context.object\ncamera.name = \"Camera\"\n\n# Set camera properties\ncamera.location = (0, -0.9144004424528781, 3.657601769811511)\ncamera.rotation_euler = (-0.24497866312686462, 0, 3.141592653589793)\ncamera.rotation_mode = 'XYZ'\ncamera.data.type = 'PERSP'\ncamera.data.lens_unit = 'FOV'\ncamera.data.lens = 45\ncamera.data.clip_start = 0.1\ncamera.data.clip_end = 450\ncamera.data.sensor_width = 32\ncamera.data.sensor_height = 18\ncamera.data.sensor_fit = 'AUTO'\ncamera.data.shift_x = 0\ncamera.data.shift_y = 0\n\n# Create camera target (Empty object)\nbpy.ops.object.empty_add(type='PLAIN_AXES')\ntarget = bpy.context.object\ntarget.name = \"CameraTarget\"\ntarget.location = (0, 1.5109558079104568, -6.043823231641809)\ntarget.rotation_euler = (0, 0, 0)\ntarget.empty_display_size = 1\n\n# Set camera to track target\ncamera.constraints.new(type='TRACK_TO')\ncamera.constraints[\"Track To\"].target = target\ncamera.constraints[\"Track To\"].track_axis = 'TRACK_NEGATIVE_Z'\ncamera.constraints[\"Track To\"].up_axis = 'UP_Y'\n\n# Set camera as active camera\nbpy.context.scene.camera = camera\n\nprint(\"Camera setup complete!\")\nprint(f\"Camera location: {camera.location}\")\nprint(f\"Camera rotation: {camera.rotation_euler}\")\nprint(f\"Target location: {target.location}\")\nprint(f\"Camera FOV: {camera.data.lens}\")\n",
+  "ambient_light": {
+    "intensity": 0.1
+  },
+  "directional_light": {
+    "intensity": 2.5,
+    "position": {
+      "x": 8.659560562354934e-15,
+      "y": 70.71067811865474,
+      "z": -69.80247499365476
+    },
+    "color": {
+      "r": 1,
+      "g": 0.9386857284565036,
+      "b": 0.7991027380100881
+    },
+    "target": {
+      "x": 0,
+      "y": 0,
+      "z": 0.908203125
+    },
+    "cast_shadow": true,
+    "shadow_map_size": 2048,
+    "shadow_bias": -0.0001
+  },
+  "floor_plan_data": "{\"unit\":\"m\",\"direction\":\"e\",\"layers\":{\"layer-1\":{\"id\":\"layer-1\",\"altitude\":0,\"order\":0,\"opacity\":1,\"name\":\"Ground Floor\",\"visible\":true,\"vertices\":{\"v-1770313228764-949mhzfd\":{\"id\":\"v-1770313228764-949mhzfd\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":-481.931348602803,\"y\":-481.931348602803,\"lines\":[],\"areas\":[],\"externalAreas\":[\"ea-1770313228764-arz96elo\"]},\"v-1770313228764-cfpl9b8a\":{\"id\":\"v-1770313228764-cfpl9b8a\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":481.931348602803,\"y\":-481.931348602803,\"lines\":[],\"areas\":[],\"externalAreas\":[\"ea-1770313228764-arz96elo\"]},\"v-1770313228764-wf7wqtft\":{\"id\":\"v-1770313228764-wf7wqtft\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":481.931348602803,\"y\":481.931348602803,\"lines\":[],\"areas\":[],\"externalAreas\":[\"ea-1770313228764-arz96elo\"]},\"v-1770313228764-6krlcz9g\":{\"id\":\"v-1770313228764-6krlcz9g\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":-481.931348602803,\"y\":481.931348602803,\"lines\":[],\"areas\":[],\"externalAreas\":[\"ea-1770313228764-arz96elo\"]},\"v-1770313228764-sr46q7a6\":{\"id\":\"v-1770313228764-sr46q7a6\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":-152.4000737421463,\"y\":-152.4000737421463,\"lines\":[\"l-1770313228764-nhy3p1pm\",\"l-1770313228764-p7dzo8do\"],\"areas\":[\"a-1770313228764-kykk41aq\"],\"externalAreas\":[]},\"v-1770313228764-b9fxzi1i\":{\"id\":\"v-1770313228764-b9fxzi1i\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":152.4000737421463,\"y\":-152.4000737421463,\"lines\":[\"l-1770313228764-p7dzo8do\",\"l-1770313228764-si81e378\"],\"areas\":[\"a-1770313228764-kykk41aq\"],\"externalAreas\":[]},\"v-1770313228764-3gczw29w\":{\"id\":\"v-1770313228764-3gczw29w\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":152.4000737421463,\"y\":152.4000737421463,\"lines\":[\"l-1770313228764-si81e378\",\"l-1770313228764-ojrhwof9\"],\"areas\":[\"a-1770313228764-kykk41aq\"],\"externalAreas\":[]},\"v-1770313228764-4sb1tzco\":{\"id\":\"v-1770313228764-4sb1tzco\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":-152.4000737421463,\"y\":152.4000737421463,\"lines\":[\"l-1770313228764-ojrhwof9\",\"l-1770313228764-nhy3p1pm\"],\"areas\":[\"a-1770313228764-kykk41aq\"],\"externalAreas\":[]}},\"lines\":{\"l-1770313228764-p7dzo8do\":{\"id\":\"l-1770313228764-p7dzo8do\",\"type\":\"wall\",\"prototype\":\"lines\",\"name\":\"Wall\",\"misc\":{\"_unitLength\":\"cm\"},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"visible\":true,\"vertices\":[\"v-1770313228764-sr46q7a6\",\"v-1770313228764-b9fxzi1i\"],\"holes\":[],\"asset_urls\":{\"inner\":{\"fallback_color\":\"#ffffff\",\"textures\":null},\"outer\":{\"fallback_color\":\"#ffffff\",\"textures\":null}}},\"l-1770313228764-si81e378\":{\"id\":\"l-1770313228764-si81e378\",\"type\":\"wall\",\"prototype\":\"lines\",\"name\":\"Wall\",\"misc\":{\"_unitLength\":\"cm\"},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"visible\":true,\"vertices\":[\"v-1770313228764-b9fxzi1i\",\"v-1770313228764-3gczw29w\"],\"holes\":[],\"asset_urls\":{\"inner\":{\"fallback_color\":\"#ffffff\",\"textures\":null},\"outer\":{\"fallback_color\":\"#ffffff\",\"textures\":null}}},\"l-1770313228764-ojrhwof9\":{\"id\":\"l-1770313228764-ojrhwof9\",\"type\":\"wall\",\"prototype\":\"lines\",\"name\":\"Wall\",\"misc\":{\"_unitLength\":\"cm\"},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"visible\":true,\"vertices\":[\"v-1770313228764-3gczw29w\",\"v-1770313228764-4sb1tzco\"],\"holes\":[],\"asset_urls\":{\"inner\":{\"fallback_color\":\"#ffffff\",\"textures\":null},\"outer\":{\"fallback_color\":\"#ffffff\",\"textures\":null}}},\"l-1770313228764-nhy3p1pm\":{\"id\":\"l-1770313228764-nhy3p1pm\",\"type\":\"wall\",\"prototype\":\"lines\",\"name\":\"Wall\",\"misc\":{\"_unitLength\":\"cm\"},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"visible\":true,\"vertices\":[\"v-1770313228764-4sb1tzco\",\"v-1770313228764-sr46q7a6\"],\"holes\":[],\"asset_urls\":{\"inner\":{\"fallback_color\":\"#ffffff\",\"textures\":null},\"outer\":{\"fallback_color\":\"#ffffff\",\"textures\":null}}}},\"holes\":{},\"areas\":{\"a-1770313228764-kykk41aq\":{\"id\":\"a-1770313228764-kykk41aq\",\"type\":\"area\",\"prototype\":\"areas\",\"name\":\"Room\",\"misc\":{},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8}},\"visible\":true,\"vertices\":[\"v-1770313228764-sr46q7a6\",\"v-1770313228764-b9fxzi1i\",\"v-1770313228764-3gczw29w\",\"v-1770313228764-4sb1tzco\"],\"holes\":[],\"ceiling_properties\":{\"isvisible\":true,\"thickness\":0,\"height\":304.8,\"material\":{\"color\":\"#ffffff\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"floor_properties\":{\"isvisible\":true,\"thickness\":0,\"height\":0,\"material\":{\"color\":\"#f5f4f4\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}}}},\"items\":{},\"externalAreas\":{\"ea-1770313228764-arz96elo\":{\"id\":\"ea-1770313228764-arz96elo\",\"type\":\"externalArea\",\"prototype\":\"externalAreas\",\"name\":\"External Area\",\"misc\":{},\"selected\":false,\"properties\":{\"thickness\":{\"length\":2}},\"visible\":true,\"vertices\":[\"v-1770313228764-949mhzfd\",\"v-1770313228764-cfpl9b8a\",\"v-1770313228764-wf7wqtft\",\"v-1770313228764-6krlcz9g\"],\"material\":{\"color\":\"8B9A46\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}}},\"structures\":{},\"selected\":{\"vertices\":[],\"lines\":[],\"holes\":[],\"areas\":[],\"items\":[],\"externalAreas\":[],\"structures\":[]}}},\"grids\":{},\"selectedLayer\":\"layer-1\",\"groups\":{},\"width\":963.862697205606,\"height\":963.862697205606,\"meta\":{\"export_timestamp\":\"2026-02-05T17:40:28.764Z\",\"format_version\":\"2.1\",\"generated_by\":\"Site_Area_Generator\",\"session_id\":1770313228764},\"guides\":{\"horizontal\":{},\"vertical\":{},\"circular\":{}},\"undoStack\":[],\"redoStack\":[],\"showAllFloors\":false}",
+  "timestamp": 1770313256863,
+  "aspect_ratio": "16:9",
+  "render_quality": "Full HD"
+}

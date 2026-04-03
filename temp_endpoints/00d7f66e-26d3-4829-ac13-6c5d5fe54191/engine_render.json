@@ -1,0 +1,231 @@
+{
+  "job_id": "00d7f66e-26d3-4829-ac13-6c5d5fe54191",
+  "project_id": 2456,
+  "gallery_id": 2572,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-10T22:59:35.867651",
+  "process_end_time": "2026-02-10T23:03:58.592332",
+  "total_duration_seconds": 262.725,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Minimalist_Sofa/MinimalistSofa_HP.glb",
+        "name": "MinimalistSofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\f84e50da_MinimalistSofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dresser/Modern_Dresser/ModernDresser_HP.glb",
+        "name": "ModernDresser_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\856d322e_ModernDresser_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/TV/Classic_TV/Classic_Tv_HP.glb",
+        "name": "Classic_Tv_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e058d848_Classic_Tv_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Shelves/Minimalist_Bookshelf/MinimalistBookshelf_HP.glb",
+        "name": "MinimalistBookshelf_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\a39d5a26_MinimalistBookshelf_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Lamp/Modern_StandingLamp/Modern_StandingLamp_HP.glb",
+        "name": "Modern_StandingLamp_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\94e1a5f4_Modern_StandingLamp_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Panels/Minimalist_Bedroom_Panel/MinimalistBedRoomPanel_HP.glb",
+        "name": "MinimalistBedRoomPanel_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\d460b6cd_MinimalistBedRoomPanel_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "asset-library/Curtains/Nordic_Curtain1/Nordic_Curtains_HP.glb",
+        "name": "Nordic_Curtains_HP.glb",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Panels/Nordic_LivingroomPanel/Nordic_Livingroom_Panel_HP.glb",
+        "name": "Nordic_Livingroom_Panel_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\a1cd3504_Nordic_Livingroom_Panel_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/Minimalist_Frame/MinimalistFrame_HP.glb",
+        "name": "MinimalistFrame_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\decc4c86_MinimalistFrame_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/IndoorPlants/Nordic_IndoorPlants/Nordic_IndoorPlant1_LP.glb",
+        "name": "Nordic_IndoorPlant1_LP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6ffa16c7_Nordic_IndoorPlant1_LP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Country_Wood_Cabinet/Wood051_LR_Normal.jpg",
+        "name": "Wood051_LR_Normal.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\f6329b54_Wood051_HR_Normal.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Country_Wood_Cabinet/Wood051_LR_BaseColor.jpg",
+        "name": "Wood051_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6cd65698_Wood051_HR_BaseColor.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Bed_Wood/Wood051_LR_BaseColor.jpg",
+        "name": "Wood051_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\32465619_Wood051_HR_BaseColor.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Bed_Wood/Wood051_LR_Roughness.jpg",
+        "name": "Wood051_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\907c8727_Wood051_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/Rug/rug_HP.glb",
+        "name": "rug_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\ce79b72b_rug_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Country_Wood_Cabinet/Wood051_LR_Roughness.jpg",
+        "name": "Wood051_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\102c665b_Wood051_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Woodplank_36/woodplank_LR_Normal.png",
+        "name": "woodplank_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\eabcf3a8_woodplank_HR_Normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Stone/Stone_Stonewall28/stonewall_28_LR_BaseColor-4K.png",
+        "name": "stonewall_28_LR_BaseColor-4K.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\8435defb_stonewall_28_HR_BaseColor-4K.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Woodplank_36/woodplank_LR_BaseColor.png",
+        "name": "woodplank_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\f1db07d9_woodplank_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/Frame/Frame_HP.glb",
+        "name": "Frame_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\2892d6ab_Frame_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Terlenka_Beige/terlenka_LR_diff.jpg",
+        "name": "terlenka_LR_diff.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\d7f33474_terlenka_HR_diff.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Bed_Wood/Wood051_LR_NormalDX.jpg",
+        "name": "Wood051_LR_NormalDX.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\5a70689f_Wood051_HR_NormalDX.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Stone/Stone_Stonewall28/stonewall_28_LR_Normal-4K.png",
+        "name": "stonewall_28_LR_Normal-4K.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\141c8b27_stonewall_28_HR_Normal-4K.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Stone/Stone_Stonewall28/stonewall_28_LR_Roughness-4K.png",
+        "name": "stonewall_28_LR_Roughness-4K.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\86df0bb7_stonewall_28_HR_Roughness-4K.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Woodplank_36/woodplank_LR_Roughness.png",
+        "name": "woodplank_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6385fd82_woodplank_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Mirror/Mirror1/Mirror1_HP.glb",
+        "name": "Mirror1_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\cd62fc7f_Mirror1_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Nordic_Coffee_Table/Nordic_CoffeeTable_HP.glb",
+        "name": "Nordic_CoffeeTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\8168fcf8_Nordic_CoffeeTable_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 27
+  },
+  "timings": {
+    "asset_download_time_seconds": 60.093,
+    "glb_creation_time_seconds": 149.156,
+    "python_script_creation_time_seconds": 0.031,
+    "render_time_seconds": 110.328
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 484395448,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.109,
+      "status_code": 200,
+      "timestamp": "2026-02-10T22:59:36.025988"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-10T22:59:36.040523"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.079,
+      "status_code": 200,
+      "timestamp": "2026-02-10T23:02:05.181373"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-10T23:02:05.236715"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-10T23:02:05.328219"
+    }
+  ]
+}

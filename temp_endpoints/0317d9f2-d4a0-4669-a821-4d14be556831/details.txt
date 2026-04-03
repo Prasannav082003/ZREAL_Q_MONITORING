@@ -1,0 +1,12 @@
+Job ID: 0317d9f2-d4a0-4669-a821-4d14be556831
+Type: video
+Project ID: 2445
+Gallery ID: 195
+User ID: 0
+Queued At: 2026-02-10T02:50:08.201722
+Started At: 2026-02-10T02:50:26.396747
+Completed At: 2026-02-10T02:56:03.928589
+Status: failed
+Progress: 0%
+Message: Engine Connection Lost: The rendering process was interrupted or the server stopped.
+Current Step: error

@@ -1,0 +1,86 @@
+{
+  "job_id": "766d2304-96b7-4f5b-8f68-2bed3de41f08",
+  "project_id": 2172,
+  "gallery_id": 3049,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-03-06T23:40:37.635208",
+  "process_end_time": "2026-03-06T23:40:54.980617",
+  "total_duration_seconds": 17.345,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Furniture/Bedroom_Furniture/Beds/Kids_Bed_HP/Kids_Bed_HP_high.glb",
+        "name": "Kids_Bed_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\cc863bea_Kids_Bed_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Stone/Stone_Paving146/PavingStones146_4K-PNG_LR_Roughness.png",
+        "name": "PavingStones146_4K-PNG_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\3db4369f_PavingStones146_4K-PNG_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Stone/Stone_Paving146/PavingStones146_4K-PNG_LR_NormalDX.png",
+        "name": "PavingStones146_4K-PNG_LR_NormalDX.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\e14d535f_PavingStones146_4K-PNG_HR_NormalDX.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Stone/Stone_Paving146/PavingStones146_4K-PNG_LR_BaseColor.png",
+        "name": "PavingStones146_4K-PNG_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\fa272442_PavingStones146_4K-PNG_HR_BaseColor.png",
+        "cached": true
+      }
+    ],
+    "total_count": 4
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.812,
+    "glb_creation_time_seconds": 14.5,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.079,
+      "status_code": 200,
+      "timestamp": "2026-03-06T23:40:37.738810"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-03-06T23:40:37.758103"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-03-06T23:40:37.785198"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-03-06T23:40:52.267229"
+    }
+  ]
+}

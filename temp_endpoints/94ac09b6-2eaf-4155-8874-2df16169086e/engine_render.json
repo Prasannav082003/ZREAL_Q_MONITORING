@@ -1,0 +1,273 @@
+{
+  "job_id": "94ac09b6-2eaf-4155-8874-2df16169086e",
+  "project_id": 20,
+  "gallery_id": 20,
+  "user_id": 20,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-04T23:35:38.565718",
+  "process_end_time": "2026-02-04T23:43:50.750289",
+  "total_duration_seconds": 492.185,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Default_Window/Window_HP.glb",
+        "name": "Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\9a93dc55_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Cupboard/Modern_Wardrobe/Svg_ModernWardrobe.svg",
+        "name": "Svg_ModernWardrobe.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Default_Door/Closed_Door/DoorClosed_HP.glb",
+        "name": "DoorClosed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\d7673417_DoorClosed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Ceiling_Lamps/Chandelier/Chandelier_HP.glb",
+        "name": "Chandelier_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\16dd26af_Chandelier_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/SideTable_Book/Svg_SideTableLeft.svg",
+        "name": "Svg_SideTableLeft.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Beds/Master_Bed_/Svg_MasterBed.svg",
+        "name": "Svg_MasterBed.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/TV/Modern_TV/Svg_ModernTV.svg",
+        "name": "Svg_ModernTV.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/SideTable_Right/Svg_SideTableRight.svg",
+        "name": "Svg_SideTableRight.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/WallMountedTable/WallMountedTable_HP.glb",
+        "name": "WallMountedTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\82f24cb4_WallMountedTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Dresser/Modern_Dresser/Svg_Modern_Dresser.svg",
+        "name": "Svg_Modern_Dresser.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Beds/Wall_Decor/Svg_WallDecor.svg",
+        "name": "Svg_WallDecor.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Doors/Door/Svg_Door.svg",
+        "name": "Svg_Door.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/WheelArmchair/WheelArmChair_HP.glb",
+        "name": "WheelArmChair_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\c23e2c51_WheelArmChair_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Chair/WheelArmchair/Svg_WheelArmchair.svg",
+        "name": "Svg_WheelArmchair.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/WallMountedTable/Svg_WallMountedTable.svg",
+        "name": "Svg_WallMountedTable.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Hanging_Light/Chandelier/Chandelier1.svg",
+        "name": "Chandelier1.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Windows/Window/Svg_Window.svg",
+        "name": "Svg_Window.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Rug/MasterBedroomRug/Svg_MasterBedRoomRug.svg",
+        "name": "Svg_MasterBedRoomRug.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Panels/Wall Decor/WallDecor_HP.glb",
+        "name": "WallDecor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\dfd14345_WallDecor_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/TV/Modern_TV/Modern_TV_HP.glb",
+        "name": "Modern_TV_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\dcaae4e7_Modern_TV_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Plaster_Painted_Dark_Grey/PaintedPlaster017_4K-PNG_LR_Color.jpg",
+        "name": "PaintedPlaster017_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\2523508b_PaintedPlaster017_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Plaster_Painted_Dark_Grey/PaintedPlaster017_4K-PNG_LR_Roughness.jpg",
+        "name": "PaintedPlaster017_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\9d4d16ed_PaintedPlaster017_4K-PNG_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Bedroom_Wall/PlasterWall_LR_BaseColor.jpg",
+        "name": "PlasterWall_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\cec3a4c1_PlasterWall_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Modern Mirror Tiles/Tiles075_LR_BaseColor.jpg",
+        "name": "Tiles075_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\8180ad42_Tiles075_HR_BaseColor.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Brick/Modern Red Brick Wall/Bricks101_4K-PNG_LR_NormalGL.jpg",
+        "name": "Bricks101_4K-PNG_LR_NormalGL.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\799b6d52_Bricks101_4K-PNG_HR_NormalGL.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Brick/Modern Red Brick Wall/Bricks101_4K-PNG_LR_AmbientOcclusion.jpg",
+        "name": "Bricks101_4K-PNG_LR_AmbientOcclusion.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\b14e09f6_Bricks101_4K-PNG_HR_AmbientOcclusion.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/MasterBedroomRug/Rug_HP.glb",
+        "name": "Rug_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\20078477_Rug_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Brick/Modern Red Brick Wall/Bricks101_4K-PNG_LR_Roughness.jpg",
+        "name": "Bricks101_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\d28b4ccb_Bricks101_4K-PNG_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Brick/Modern Red Brick Wall/Bricks101_4K-PNG_LR_Color.jpg",
+        "name": "Bricks101_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\eecd31dd_Bricks101_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Brick/Modern Red Brick Wall/Bricks101_4K-PNG_LR_Displacement.jpg",
+        "name": "Bricks101_4K-PNG_LR_Displacement.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e8268ff8_Bricks101_4K-PNG_HR_Displacement.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Sidetable/SideTable_HP.glb",
+        "name": "SideTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\56fade72_SideTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Plaster_Painted_Dark_Grey/PaintedPlaster017_4K-PNG_LR_NormalGL.jpg",
+        "name": "PaintedPlaster017_4K-PNG_LR_NormalGL.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\d0a1a01e_PaintedPlaster017_4K-PNG_HR_NormalGL.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Cupboard/Modern_Wardrobe/ModernWardrobe_HP.glb",
+        "name": "ModernWardrobe_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\7dcb896c_ModernWardrobe_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dresser/Modern_Dresser/ModernDresser_HP.glb",
+        "name": "ModernDresser_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\1b9f9574_ModernDresser_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 34
+  },
+  "timings": {
+    "asset_download_time_seconds": 300.032,
+    "glb_creation_time_seconds": 374.344,
+    "python_script_creation_time_seconds": 0.016,
+    "render_time_seconds": 114.547
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 522907472,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.14,
+      "status_code": 400,
+      "timestamp": "2026-02-04T23:35:38.730042"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.172,
+      "status_code": 400,
+      "timestamp": "2026-02-04T23:35:38.787530"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 400,
+      "timestamp": "2026-02-04T23:41:53.052858"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 400,
+      "timestamp": "2026-02-04T23:41:53.110075"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 400,
+      "timestamp": "2026-02-04T23:41:53.131806"
+    }
+  ]
+}

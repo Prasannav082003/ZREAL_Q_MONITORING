@@ -1,0 +1,13 @@
+Job ID: 18865205-d9a6-4e34-b4a3-e8aa40c2a1df
+Type: video
+Project ID: 2959
+Gallery ID: 333
+User ID: 0
+Queued At: 2026-03-15T23:43:50.677241
+Started At: 2026-03-15T23:43:57.166906
+Completed At: 2026-03-15T23:44:50.872752
+Status: completed
+Progress: 100%
+Message: Creating your video...
+Current Step: Completed
+Engine: A5000 Server

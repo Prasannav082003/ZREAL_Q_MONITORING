@@ -1,0 +1,243 @@
+{
+  "job_id": "dcaae30c-0565-42cb-ab51-938aab7d741c",
+  "project_id": 1809,
+  "gallery_id": 2508,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-06T00:18:08.315048",
+  "process_end_time": "2026-02-06T00:21:09.805937",
+  "total_duration_seconds": 181.491,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Lamp/Modern_Standing_Lamp/Svg_Modern_StandingLamp.svg",
+        "name": "Svg_Modern_StandingLamp.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Lamp/Modern_StandingLamp/Modern_StandingLamp_HP.glb",
+        "name": "Modern_StandingLamp_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\502fc253_Modern_StandingLamp_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/Nordic_Frames/Nordic_Frames_HP.glb",
+        "name": "Nordic_Frames_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\397ac22a_Nordic_Frames_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Bookshelf/Minimalistic_BookShelf/Svg_Minimalistic_Bookshelf.svg",
+        "name": "Svg_Minimalistic_Bookshelf.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Minimalist_CeilingLight/MinimalistCeilingLight_HP.glb",
+        "name": "MinimalistCeilingLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\999bf5e2_MinimalistCeilingLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/Minimalistic_CoffeeTable/Svg_MinimalistCoffeeTable.svg",
+        "name": "Svg_MinimalistCoffeeTable.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Nordic_Livingroom_PendantLight/Nordic_Livingroom_PendentLight_HP.glb",
+        "name": "Nordic_Livingroom_PendentLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\f3247b67_Nordic_Livingroom_PendentLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/flowerpot/Nordic_IndoorPlant1/Svg_Nordic_IndoorPlant.svg",
+        "name": "Svg_Nordic_IndoorPlant.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/TV/Nordic_TV/Svg_Nordic_TV.svg",
+        "name": "Svg_Nordic_TV.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/AC/Nordic_AC/Nordic_AC_HP.glb",
+        "name": "Nordic_AC_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\8a336fa3_Nordic_AC_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Minimalist_TV_Table/MinimalistTVTable_HP.glb",
+        "name": "MinimalistTVTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\99b79293_MinimalistTVTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Ceiling_Lamps/Minimalistic_CeilingLight/Svg_MinimalisticCeilingLight.svg",
+        "name": "Svg_MinimalisticCeilingLight.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Frame/Nordic_Frame/Svg_Nordic_Frame.svg",
+        "name": "Svg_Nordic_Frame.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Double_Seater_Sofa/Nordic_Sofa_HP.glb",
+        "name": "Nordic_Sofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\c27e1c25_Nordic_Sofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/IndoorPlants/Nordic_IndoorPlants/Nordic_IndoorPlant1_HP.glb",
+        "name": "Nordic_IndoorPlant1_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\e8b911ac_Nordic_IndoorPlant1_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Ceiling_Lamps/Nordic_Ceiling_Light/Svg_Nordic_CeilingLight.svg",
+        "name": "Svg_Nordic_CeilingLight.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Lamp/Nordic_Standinglight1/Svg_Nordic_Standinglight.svg",
+        "name": "Svg_Nordic_Standinglight.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/AC/Nordic_AC/Svg_Nordic_AC.svg",
+        "name": "Svg_Nordic_AC.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/Modern_TV_Table/Svg_Modern_TVTable.svg",
+        "name": "Svg_Modern_TVTable.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Lamp/Nordic_StandingLamp/Nordic_StandingLamp_HP.glb",
+        "name": "Nordic_StandingLamp_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\1bfa0695_Nordic_StandingLamp_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Shelves/Minimalist_Bookshelf/MinimalistBookshelf_HP.glb",
+        "name": "MinimalistBookshelf_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\91947710_MinimalistBookshelf_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Furniture/Living_Room_Furniture/flowerpot/flower_in_flower_pot_modified/flower_in_flower_pot_modified_low.glb",
+        "name": "flower_in_flower_pot_modified_low.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6f3b718d_flower_in_flower_pot_modified_low.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/TV/Nordic_TV/Nordic_TV_HP.glb",
+        "name": "Nordic_TV_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\669cba75_Nordic_TV_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Sofas/Nordic_Sofa/Svg_Nordic_Sofa.svg",
+        "name": "Svg_Nordic_Sofa.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Modern_TVTable/Modern_TVTable_HP.glb",
+        "name": "Modern_TVTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\93ada8bc_Modern_TVTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/White%20Veined%20Marble/Marble021_4K-LR_BaseColor.png",
+        "name": "Marble021_4K-LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\ea62c093_Marble021_4K-HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/White%20Veined%20Marble/Marble021_4K-LR_Roughness.png",
+        "name": "Marble021_4K-LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\64553f54_Marble021_4K-HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/White%20Veined%20Marble/Marble021_4K-LR_NormalGL.png",
+        "name": "Marble021_4K-LR_NormalGL.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\060d13eb_Marble021_4K-HR_NormalGL.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/White%20Veined%20Marble/Marble021_4K-LR_Displacement.png",
+        "name": "Marble021_4K-LR_Displacement.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\8996cd23_Marble021_4K-HR_Displacement.png",
+        "cached": true
+      }
+    ],
+    "total_count": 29
+  },
+  "timings": {
+    "asset_download_time_seconds": 6.61,
+    "glb_creation_time_seconds": 68.328,
+    "python_script_creation_time_seconds": 0.016,
+    "render_time_seconds": 110.156
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 459869464,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.11,
+      "status_code": 200,
+      "timestamp": "2026-02-06T00:18:08.440462"
+    },
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.141,
+      "status_code": 200,
+      "timestamp": "2026-02-06T00:18:08.471335"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-06T00:19:16.735796"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-06T00:19:16.735796"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-06T00:19:16.751489"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "job_id": "2b6c36d9-8600-4b53-bab8-c95d9a527e9a",
+  "project_id": 1842,
+  "gallery_id": 2493,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-05T02:52:17.125334",
+  "process_end_time": "2026-02-05T03:01:34.591281",
+  "total_duration_seconds": 557.466,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Bookshelf/officeroom_wallshelf/Svg_FloatingShelf.svg",
+        "name": "Svg_FloatingShelf.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Default_Opening/Opening/Opening_HP.glb",
+        "name": "Opening_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\9307bf07_Opening_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/_Dining_set/Nordic_DiningTable/Svg_Nordic_DiningTable.svg",
+        "name": "Svg_Nordic_DiningTable.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Windows/Nordic_Bathroom_Ventilator/Svg_Bathroom_Ventilator.svg",
+        "name": "Svg_Bathroom_Ventilator.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Ventilator/Ventilator_compressed.glb",
+        "name": "Ventilator_compressed.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6558a235_Ventilator_compressed.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Lamp/Nordic_StandingLamp/Nordic_StandingLamp_HP.glb",
+        "name": "Nordic_StandingLamp_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\1bfa0695_Nordic_StandingLamp_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Bed/Master_Bed/MasterBed_HP.glb",
+        "name": "MasterBed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\a4f6a85f_MasterBed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Windows/Bedroom_Window/BedroomWindow.svg",
+        "name": "BedroomWindow.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Lamp/Nordic_Standinglight1/Svg_Nordic_Standinglight.svg",
+        "name": "Svg_Nordic_Standinglight.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Beds/Master_Bed/MasterBed1.svg",
+        "name": "MasterBed1.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Opening/OpeningWall/Svg_Opening%20door.svg",
+        "name": "Svg_Opening%20door.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/BookSelf/office_wallshelf/office%20wallshelf_HP.glb",
+        "name": "office%20wallshelf_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\14f0abd3_office%20wallshelf_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/Modern%20Wall%20WallPaper/WallPlain_LR_Displacement.jpg",
+        "name": "WallPlain_LR_Displacement.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\7db57155_WallPlain_HR_Displacement.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/Modern%20Wall%20WallPaper/WallPlain_LR_NormalGL.jpg",
+        "name": "WallPlain_LR_NormalGL.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\72b0e287_WallPlain_HR_NormalGL.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Kitchen_Wall1/PlasterWall_LR_Displacement.png",
+        "name": "PlasterWall_LR_Displacement.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\56415b7a_PlasterWall_HR_Displacement.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Kitchen_Wall1/PlasterWall_LR_BaseColor.jpg",
+        "name": "PlasterWall_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\29475e9d_PlasterWall_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Nordic_BedroomFloor/IvoryWalnutSolidWood_LR_Normal.png",
+        "name": "IvoryWalnutSolidWood_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\0c813185_IvoryWalnutSolidWood_HR_Normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\5ca24e05_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Nordic_BedroomFloor/IvoryWalnutSolidWood_LR_BaseColor.png",
+        "name": "IvoryWalnutSolidWood_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\61db820e_IvoryWalnutSolidWood_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/Modern%20Wall%20WallPaper/WallPlain_LR_BaseColor.jpg",
+        "name": "WallPlain_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\b02a6163_WallPlain_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Kitchen_Wall1/PlasterWall_LR_Normal.png",
+        "name": "PlasterWall_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\92f97441_PlasterWall_HR_Normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Kitchen_Wall1/PlasterWall_LR_Roughness.png",
+        "name": "PlasterWall_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\0bf93838_PlasterWall_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wallpaper/Modern%20Wall%20WallPaper/WallPlain_LR_Roughness.jpg",
+        "name": "WallPlain_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\79458ad7_WallPlain_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Brick/Brick%20Crosswalk/brick_crosswalk_LR_disp.jpg",
+        "name": "brick_crosswalk_LR_disp.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\864da9eb_brick_crosswalk_HR_disp.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Brick/Brick%20Crosswalk/brick_crosswalk_LR_diff.jpg",
+        "name": "brick_crosswalk_LR_diff.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\82d5bf12_brick_crosswalk_HR_diff.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dining_Set/Nordic_DiningSet/Nordic_DiningTable_HP.glb",
+        "name": "Nordic_DiningTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\c6b17aa3_Nordic_DiningTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/BedroomWindow_HP.glb",
+        "name": "BedroomWindow_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\059b54cb_BedroomWindow_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 27
+  },
+  "timings": {
+    "asset_download_time_seconds": 127.953,
+    "glb_creation_time_seconds": 337.765,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 216.672
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 1070660636,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-05T02:52:17.203320"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-05T02:52:17.218991"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-05T02:57:54.965892"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-05T02:57:54.981570"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-05T02:57:54.981570"
+    }
+  ]
+}

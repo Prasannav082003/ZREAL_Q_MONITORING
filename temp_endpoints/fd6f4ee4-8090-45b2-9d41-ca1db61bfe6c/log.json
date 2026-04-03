@@ -1,0 +1,9 @@
+{
+  "step": "Completed",
+  "progress": 100,
+  "message": "Your render is ready!",
+  "queue_reason": "job_finalized",
+  "jobs_ahead": 0,
+  "estimated_start_at": "2026-03-17T23:58:43.867755",
+  "engine_name": "A5000 Server"
+}

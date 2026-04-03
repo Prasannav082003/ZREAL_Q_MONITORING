@@ -1,0 +1,75 @@
+{
+  "job_id": "abeef962-8887-4307-9ea1-2e9f865d9e4a",
+  "project_id": 2568,
+  "gallery_id": 2669,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-17T00:57:27.974553",
+  "process_end_time": "2026-02-17T00:58:43.081269",
+  "total_duration_seconds": 75.107,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Bed/Minimalist_Bed/MinimalistBed_HP.glb",
+        "name": "MinimalistBed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\587abc54_MinimalistBed_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 1
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.032,
+    "glb_creation_time_seconds": 21.688,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 50.218
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 125949956,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-17T00:57:28.044688"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-17T00:57:28.075341"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-17T00:57:49.755211"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-17T00:57:49.766716"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-17T00:57:49.791587"
+    }
+  ]
+}

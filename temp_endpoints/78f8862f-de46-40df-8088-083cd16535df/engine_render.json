@@ -1,0 +1,80 @@
+{
+  "job_id": "78f8862f-de46-40df-8088-083cd16535df",
+  "project_id": 2172,
+  "gallery_id": 3027,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-03-05T23:24:23.357121",
+  "process_end_time": "2026-03-05T23:24:36.976037",
+  "total_duration_seconds": 13.619,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric058/Fabric058_LR_BaseColor.png",
+        "name": "Fabric058_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\b7d2a353_Fabric058_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric058/Fabric058_LR_NormalDX.png",
+        "name": "Fabric058_LR_NormalDX.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\b00f0bb8_Fabric058_HR_NormalDX.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric058/Fabric058_LR_Roughness.png",
+        "name": "Fabric058_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\b511474f_Fabric058_HR_Roughness.png",
+        "cached": true
+      }
+    ],
+    "total_count": 3
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.016,
+    "glb_creation_time_seconds": 10.766,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.047,
+      "status_code": 200,
+      "timestamp": "2026-03-05T23:24:23.424063"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-03-05T23:24:23.434245"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-03-05T23:24:23.454413"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-03-05T23:24:34.205716"
+    }
+  ]
+}

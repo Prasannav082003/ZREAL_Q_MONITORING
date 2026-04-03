@@ -1,0 +1,13 @@
+Job ID: 833976eb-c270-4190-81c8-daada495c3b9
+Type: image
+Project ID: 2959
+Gallery ID: 3150
+User ID: 0
+Queued At: 2026-03-12T04:16:52.540047
+Started At: 2026-03-12T04:16:59.150665
+Completed At: -
+Status: failed
+Progress: 50%
+Message: Engine Connection Lost
+Current Step: rendering
+Engine: A5000 Server

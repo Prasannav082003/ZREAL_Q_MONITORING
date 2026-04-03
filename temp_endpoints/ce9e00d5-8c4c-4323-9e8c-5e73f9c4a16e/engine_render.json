@@ -1,0 +1,54 @@
+{
+  "job_id": "ce9e00d5-8c4c-4323-9e8c-5e73f9c4a16e",
+  "project_id": 2555,
+  "gallery_id": 2872,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-22T23:50:14.934897",
+  "process_end_time": "2026-02-22T23:52:03.758724",
+  "total_duration_seconds": 108.824,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Exterior/Vehicle/Car4_HP_modified/Car4_HP_modified_high.glb",
+        "name": "Car4_HP_modified_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8faac707_Car4_HP_modified_high.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 1
+  },
+  "timings": {
+    "asset_download_time_seconds": 100.062,
+    "glb_creation_time_seconds": 106.281,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.125,
+      "status_code": 200,
+      "timestamp": "2026-02-22T23:50:15.091158"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-22T23:52:01.323047"
+    }
+  ]
+}

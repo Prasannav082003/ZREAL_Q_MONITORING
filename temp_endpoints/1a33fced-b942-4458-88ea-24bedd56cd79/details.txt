@@ -1,0 +1,17 @@
+Job ID: 1a33fced-b942-4458-88ea-24bedd56cd79
+Type: image
+Project ID: 2834
+Gallery ID: 3254
+User ID: 0
+Queued At: 2026-03-23T00:54:40.822628
+Started At: 2026-03-23T00:55:02.979901
+Completed At: 2026-03-23T00:55:18.055873
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 8.7 - 26.7
+Progress: 100%
+Message: Job allocated to engine A5000 Server
+Current Step: Completed
+Engine: A5000 Server

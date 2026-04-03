@@ -1,0 +1,67 @@
+{
+  "job_id": "6d449cc9-1a5a-47c9-ab4d-fac46b31f378",
+  "project_id": 2893,
+  "gallery_id": 304,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-03-10T00:45:53.775356",
+  "process_end_time": "2026-03-10T00:45:54.789176",
+  "total_duration_seconds": 1.014,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      }
+    ],
+    "total_count": 1
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.0,
+    "glb_creation_time_seconds": 0.031,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "failed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": "Unexpected error: FFmpeg AVI to MP4 conversion failed",
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [
+    {
+      "type": "error",
+      "message": "Unexpected error: FFmpeg AVI to MP4 conversion failed",
+      "timestamp": "2026-03-10T00:45:54.789176"
+    }
+  ],
+  "status_updates": [
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-03-10T00:45:53.884930"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.125,
+      "status_code": 200,
+      "timestamp": "2026-03-10T00:45:53.933735"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.125,
+      "status_code": 200,
+      "timestamp": "2026-03-10T00:45:53.933735"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Job ID: 78881e3f-379a-4e13-ba96-d0d5706c7d0a
+Type: image
+Project ID: 2983
+Gallery ID: 3280
+User ID: 0
+Queued At: 2026-03-23T03:10:36.698405
+Started At: 2026-03-23T03:10:40.230002
+Completed At: 2026-03-23T03:12:44.864159
+Status: failed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 8.1 - 26.7
+Progress: 50%
+Message: Engine Connection Lost
+Current Step: rendering
+Engine: A5000 Server

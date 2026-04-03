@@ -1,0 +1,12 @@
+Job ID: 368a0d80-925e-471a-be3d-e5f75e691aa2
+Type: image
+Project ID: 2445
+Gallery ID: 2549
+User ID: 0
+Queued At: 2026-02-09T23:43:01.768904
+Started At: 2026-02-09T23:43:10.466105
+Completed At: 2026-02-09T23:45:25.111226
+Status: completed
+Progress: 100%
+Message: Render completed successfully!
+Current Step: Completed

@@ -1,0 +1,13 @@
+Job ID: 71f1f199-66f2-4cb6-94c6-ca85442aa6eb
+Type: video
+Project ID: 2445
+Gallery ID: 321
+User ID: 0
+Queued At: 2026-03-12T05:58:45.031725
+Started At: 2026-03-12T05:58:46.921130
+Completed At: 2026-03-12T06:00:33.897083
+Status: completed
+Progress: 100%
+Message: Creating your video...
+Current Step: Completed
+Engine: A5000 Server

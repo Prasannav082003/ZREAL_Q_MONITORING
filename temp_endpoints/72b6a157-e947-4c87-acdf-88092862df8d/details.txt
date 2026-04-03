@@ -1,0 +1,13 @@
+Job ID: 72b6a157-e947-4c87-acdf-88092862df8d
+Type: video
+Project ID: 2555
+Gallery ID: 227
+User ID: 0
+Queued At: 2026-02-23T04:38:17.501488
+Started At: 2026-02-23T04:38:20.205529
+Completed At: 2026-02-23T04:40:34.932734
+Status: completed
+Progress: 100%
+Message: Complete: Your masterpiece has been awakened.
+Current Step: Completed
+Engine: A5000 Server

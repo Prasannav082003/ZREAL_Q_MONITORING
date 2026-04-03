@@ -1,0 +1,93 @@
+{
+  "job_id": "3ae48630-30fc-4c71-aea0-30c82b2736a8",
+  "project_id": 2039,
+  "gallery_id": 2536,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-09T04:24:19.112421",
+  "process_end_time": "2026-02-09T04:26:22.494399",
+  "total_duration_seconds": 123.382,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Opening/OpeningWall/Svg_Opening%20door.svg",
+        "name": "Svg_Opening%20door.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Default_Opening/Opening/Opening_HP.glb",
+        "name": "Opening_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\9307bf07_Opening_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Roof/Roof/Roof_HP.glb",
+        "name": "Roof_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\fc3fd60f_Roof_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Exterior/Vehicle/Car2_HP_modified/Car2_HP_modified_low.glb",
+        "name": "Car2_HP_modified_low.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\d53bde35_Car2_HP_modified_low.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 4
+  },
+  "timings": {
+    "asset_download_time_seconds": 35.468,
+    "glb_creation_time_seconds": 55.203,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 64.25
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 127494004,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-09T04:24:19.202977"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-09T04:24:19.213322"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-09T04:25:14.429957"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-09T04:25:14.460848"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.125,
+      "status_code": 200,
+      "timestamp": "2026-02-09T04:25:14.476526"
+    }
+  ]
+}

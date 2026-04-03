@@ -1,0 +1,102 @@
+{
+  "job_id": "63566261-b80c-4961-bcbc-0a2144550a8c",
+  "project_id": 2555,
+  "gallery_id": 2912,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-03-02T00:22:05.383815",
+  "process_end_time": "2026-03-02T00:22:17.461986",
+  "total_duration_seconds": 12.078,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_normal.png",
+        "name": "4K_metal_frame_4_LR_normal.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\4da16e67_4K_metal_frame_4_HR_normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric009/Fabric009_LR_Roughness.png",
+        "name": "Fabric009_LR_Roughness.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\93d3a686_Fabric009_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric009/Fabric009_LR_NormalDX.png",
+        "name": "Fabric009_LR_NormalDX.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\b871a5c5_Fabric009_HR_Displacement.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_basecolor.png",
+        "name": "4K_metal_frame_4_LR_basecolor.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\7545564f_4K_metal_frame_4_HR_basecolor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Fabric/Fabric009/Fabric009_LR_BaseColor.png",
+        "name": "Fabric009_LR_BaseColor.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\aa3629f2_Fabric009_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_roughness.png",
+        "name": "4K_metal_frame_4_LR_roughness.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\e43afa90_4K_metal_frame_4_HR_roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/Minimalistic_Window_HP.glb",
+        "name": "Minimalistic_Window_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\6539d990_Minimalistic_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_ambientocclusion.png",
+        "name": "4K_metal_frame_4_LR_ambientocclusion.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\ff92b33a_4K_metal_frame_4_HR_ambientocclusion.png",
+        "cached": true
+      }
+    ],
+    "total_count": 9
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.062,
+    "glb_creation_time_seconds": 9.234,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-03-02T00:22:05.499630"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-03-02T00:22:14.763561"
+    }
+  ]
+}

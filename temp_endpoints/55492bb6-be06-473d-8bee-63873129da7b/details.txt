@@ -1,0 +1,12 @@
+Job ID: 55492bb6-be06-473d-8bee-63873129da7b
+Type: image
+Project ID: 2445
+Gallery ID: 2551
+User ID: 0
+Queued At: 2026-02-10T00:11:07.205607
+Started At: 2026-02-10T00:11:10.450199
+Completed At: -
+Status: failed
+Progress: 0%
+Message: 
+Current Step: 

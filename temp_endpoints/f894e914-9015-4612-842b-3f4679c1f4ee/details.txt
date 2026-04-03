@@ -1,0 +1,13 @@
+Job ID: f894e914-9015-4612-842b-3f4679c1f4ee
+Type: video
+Project ID: 2555
+Gallery ID: 231
+User ID: 0
+Queued At: 2026-02-24T22:08:08.364881
+Started At: 2026-02-24T22:08:15.338515
+Completed At: 2026-02-24T22:09:22.923659
+Status: completed
+Progress: 100%
+Message: Building Scene: Sculpting the flow of your story...
+Current Step: Completed
+Engine: A5000 Server

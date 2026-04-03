@@ -1,0 +1,13 @@
+Job ID: 89ac5a4f-f7de-488b-a7c9-d6bc9c5eee36
+Type: video
+Project ID: 2555
+Gallery ID: 221
+User ID: 0
+Queued At: 2026-02-23T03:30:33.855624
+Started At: 2026-02-23T03:30:35.037337
+Completed At: 2026-02-23T03:30:43.064842
+Status: completed
+Progress: 100%
+Message: Process error: Command '['C:\\Program Files\\Blender Foundation\\Blender 5.0\\blender.exe', '--background', '--python', 'C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\blender_video_converter.py', '--', 'C:\\Users\\AIADMIN\\AppData\\Local\\Temp\\2\\zrealty_backend_runtime\\89ac5a4f-f7de-488b-a7c9-d6bc9c5eee36_video_input.json', 'C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\output_glb\\89ac5a4f-f7de-488b-a7c9-d6bc9c5eee36.glb']' returned non-zero exit status 1.
+Current Step: Completed
+Engine: A5000 Server

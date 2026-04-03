@@ -1,0 +1,133 @@
+{
+  "job_id": "3aabd1e9-dba7-4a79-a5f5-6fc7736e7c68",
+  "project_id": 2445,
+  "gallery_id": 2563,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-10T08:07:51.021127",
+  "process_end_time": "2026-02-10T08:38:20.691341",
+  "total_duration_seconds": 1829.67,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_AmbientOcclusion.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_AmbientOcclusion.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\bf6c2030_WoodFloor007_4K-PNG_HR_AmbientOcclusion.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_Displacement.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_Displacement.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\df92aade_WoodFloor007_4K-PNG_HR_Displacement.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Bed/Minimalist_Bed/MinimalistBed_HP.glb",
+        "name": "MinimalistBed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\18e3a18b_MinimalistBed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_Roughness.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6ba7f766_WoodFloor007_4K-PNG_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/Minimalistic_Window_HP.glb",
+        "name": "Minimalistic_Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\b6813938_Minimalistic_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_NormalGL.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_NormalGL.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\09901365_WoodFloor007_4K-PNG_HR_NormalGL.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Doors/BedroomDoor_HP.glb",
+        "name": "BedroomDoor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\edd99722_BedroomDoor_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood_Minimalist_BedRoom_Floor/WoodFloor007_4K-PNG_LR_BaseColor.jpg",
+        "name": "WoodFloor007_4K-PNG_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\6ef6c74a_WoodFloor007_4K-PNG_HR_BaseColor.jpg",
+        "cached": true
+      }
+    ],
+    "total_count": 8
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.781,
+    "glb_creation_time_seconds": 28.61,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 1800.781
+  },
+  "status": "failed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 259309844,
+  "error": "Unexpected error: Render file not found after 1800s: C:\\Zlendo2026\\4k_Unreal_Engine_v1\\output_renders\\3aabd1e9-dba7-4a79-a5f5-6fc7736e7c68_render.png",
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [
+    {
+      "type": "timeout",
+      "message": "Render timeout after 1800s",
+      "timestamp": "2026-02-10T08:38:20.578724"
+    },
+    {
+      "type": "error",
+      "message": "Render error: Render file not found after 1800s: C:\\Zlendo2026\\4k_Unreal_Engine_v1\\output_renders\\3aabd1e9-dba7-4a79-a5f5-6fc7736e7c68_render.png",
+      "timestamp": "2026-02-10T08:38:20.585276"
+    },
+    {
+      "type": "timeout",
+      "message": "Unexpected error: Render file not found after 1800s: C:\\Zlendo2026\\4k_Unreal_Engine_v1\\output_renders\\3aabd1e9-dba7-4a79-a5f5-6fc7736e7c68_render.png",
+      "timestamp": "2026-02-10T08:38:20.691341"
+    }
+  ],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-10T08:07:51.120101"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.141,
+      "status_code": 200,
+      "timestamp": "2026-02-10T08:07:51.225414"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-10T08:08:19.788224"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-10T08:08:19.849048"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-10T08:08:19.899366"
+    }
+  ]
+}

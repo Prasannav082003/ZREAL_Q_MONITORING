@@ -1,0 +1,92 @@
+{
+  "blender_camera": {
+    "location": [
+      -13.037186822789181,
+      -14.675185757839657,
+      7.870704484494294
+    ],
+    "rotation_euler": [
+      -0.7311743964008591,
+      0,
+      2.009378277369814
+    ],
+    "rotation_mode": "XYZ",
+    "type": "PERSP",
+    "lens_unit": "FOV",
+    "lens": 60,
+    "clip_start": 0.1,
+    "clip_end": 450,
+    "sensor_width": 32,
+    "sensor_height": 18,
+    "sensor_fit": "AUTO",
+    "shift_x": 0,
+    "shift_y": 0
+  },
+  "blender_target": {
+    "location": [
+      -6.297810037717976,
+      -7.997742707208561,
+      4.709604224391521
+    ],
+    "rotation_euler": [
+      0,
+      0,
+      0
+    ],
+    "rotation_mode": "XYZ",
+    "type": "EMPTY",
+    "empty_display_type": "PLAIN_AXES",
+    "empty_display_size": 1
+  },
+  "threejs_camera": {
+    "position": {
+      "x": -13.037186822789181,
+      "y": 7.870704484494294,
+      "z": 14.675185757839657
+    },
+    "rotation": {
+      "x": -0.4421419141539271,
+      "y": -0.7395258331197637,
+      "z": -0.3088336607580994
+    },
+    "target": {
+      "x": -6.297810037717976,
+      "y": 4.709604224391521,
+      "z": 7.997742707208561
+    },
+    "fov": 60,
+    "near": 0.1,
+    "far": 450
+  },
+  "coordinate_system": "right_handed_y_up",
+  "target_coordinate_system": "right_handed_z_up",
+  "blender_script": "\nimport bpy\nimport bmesh\nfrom mathutils import Vector, Euler\n\n# Clear existing camera and target\nif \"Camera\" in bpy.data.objects:\n    bpy.data.objects.remove(bpy.data.objects[\"Camera\"], do_unlink=True)\nif \"CameraTarget\" in bpy.data.objects:\n    bpy.data.objects.remove(bpy.data.objects[\"CameraTarget\"], do_unlink=True)\n\n# Create camera\nbpy.ops.object.camera_add()\ncamera = bpy.context.object\ncamera.name = \"Camera\"\n\n# Set camera properties\ncamera.location = (-13.037186822789181, -14.675185757839657, 7.870704484494294)\ncamera.rotation_euler = (-0.7311743964008591, 0, 2.009378277369814)\ncamera.rotation_mode = 'XYZ'\ncamera.data.type = 'PERSP'\ncamera.data.lens_unit = 'FOV'\ncamera.data.lens = 60\ncamera.data.clip_start = 0.1\ncamera.data.clip_end = 450\ncamera.data.sensor_width = 32\ncamera.data.sensor_height = 18\ncamera.data.sensor_fit = 'AUTO'\ncamera.data.shift_x = 0\ncamera.data.shift_y = 0\n\n# Create camera target (Empty object)\nbpy.ops.object.empty_add(type='PLAIN_AXES')\ntarget = bpy.context.object\ntarget.name = \"CameraTarget\"\ntarget.location = (-6.297810037717976, -7.997742707208561, 4.709604224391521)\ntarget.rotation_euler = (0, 0, 0)\ntarget.empty_display_size = 1\n\n# Set camera to track target\ncamera.constraints.new(type='TRACK_TO')\ncamera.constraints[\"Track To\"].target = target\ncamera.constraints[\"Track To\"].track_axis = 'TRACK_NEGATIVE_Z'\ncamera.constraints[\"Track To\"].up_axis = 'UP_Y'\n\n# Set camera as active camera\nbpy.context.scene.camera = camera\n\nprint(\"Camera setup complete!\")\nprint(f\"Camera location: {camera.location}\")\nprint(f\"Camera rotation: {camera.rotation_euler}\")\nprint(f\"Target location: {target.location}\")\nprint(f\"Camera FOV: {camera.data.lens}\")\n",
+  "ambient_light": {
+    "intensity": 0.1
+  },
+  "directional_light": {
+    "intensity": 2.5,
+    "position": {
+      "x": -13.037109374999991,
+      "y": 70.71067811865474,
+      "z": -56.032943743654755
+    },
+    "color": {
+      "r": 1,
+      "g": 0.9386857284565036,
+      "b": 0.7991027380100881
+    },
+    "target": {
+      "x": -13.037109375,
+      "y": 0,
+      "z": 14.677734375
+    },
+    "cast_shadow": true,
+    "shadow_map_size": 2048,
+    "shadow_bias": -0.0001
+  },
+  "floor_plan_data": "{\"unit\":\"m\",\"direction\":\"n\",\"directionangle\":0,\"layers\":{\"layer-1\":{\"id\":\"layer-1\",\"altitude\":0,\"order\":0,\"opacity\":1,\"name\":\"Ground Floor\",\"visible\":true,\"vertices\":{\"v-1771310548549-uqmzr699\":{\"id\":\"v-1771310548549-uqmzr699\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":-366.40007374214633,\"y\":-471.40007374214633,\"lines\":[\"l-1771310548549-uyjcx9sl\",\"l-1771310548549-k8mpel55\"],\"areas\":[\"a-1771310548549-d75u7kgi\"],\"externalAreas\":[]},\"v-1771310548549-15e6tcv6\":{\"id\":\"v-1771310548549-15e6tcv6\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":763.4000737421463,\"y\":-471.40007374214633,\"lines\":[\"l-1771310548549-k8mpel55\",\"l-1771310548549-jaumqxrr\"],\"areas\":[\"a-1771310548549-d75u7kgi\"],\"externalAreas\":[]},\"v-1771310548549-8t8ew9qe\":{\"id\":\"v-1771310548549-8t8ew9qe\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":763.4000737421463,\"y\":491.40007374214633,\"lines\":[\"l-1771310548549-jaumqxrr\",\"l-1771310548549-rhxkd2t4\"],\"areas\":[\"a-1771310548549-d75u7kgi\"],\"externalAreas\":[]},\"v-1771310548549-brgs8kdj\":{\"id\":\"v-1771310548549-brgs8kdj\",\"type\":\"\",\"prototype\":\"vertices\",\"name\":\"Vertex\",\"misc\":{},\"selected\":false,\"properties\":{},\"visible\":true,\"x\":-366.40007374214633,\"y\":491.40007374214633,\"lines\":[\"l-1771310548549-rhxkd2t4\",\"l-1771310548549-uyjcx9sl\"],\"areas\":[\"a-1771310548549-d75u7kgi\"],\"externalAreas\":[]}},\"lines\":{\"l-1771310548549-k8mpel55\":{\"id\":\"l-1771310548549-k8mpel55\",\"type\":\"wall\",\"prototype\":\"lines\",\"name\":\"Wall\",\"misc\":{\"_unitLength\":\"cm\"},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"visible\":true,\"vertices\":[\"v-1771310548549-uqmzr699\",\"v-1771310548549-15e6tcv6\"],\"holes\":[],\"asset_urls\":{\"inner\":{\"fallback_color\":\"#ffffff\",\"textures\":null},\"outer\":{\"fallback_color\":\"#ffffff\",\"textures\":null}}},\"l-1771310548549-jaumqxrr\":{\"id\":\"l-1771310548549-jaumqxrr\",\"type\":\"wall\",\"prototype\":\"lines\",\"name\":\"Wall\",\"misc\":{\"_unitLength\":\"cm\"},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"visible\":true,\"vertices\":[\"v-1771310548549-15e6tcv6\",\"v-1771310548549-8t8ew9qe\"],\"holes\":[],\"asset_urls\":{\"inner\":{\"fallback_color\":\"#ffffff\",\"textures\":null},\"outer\":{\"fallback_color\":\"#ffffff\",\"textures\":null}}},\"l-1771310548549-rhxkd2t4\":{\"id\":\"l-1771310548549-rhxkd2t4\",\"type\":\"wall\",\"prototype\":\"lines\",\"name\":\"Wall\",\"misc\":{\"_unitLength\":\"cm\"},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"visible\":true,\"vertices\":[\"v-1771310548549-8t8ew9qe\",\"v-1771310548549-brgs8kdj\"],\"holes\":[],\"asset_urls\":{\"inner\":{\"fallback_color\":\"#ffffff\",\"textures\":null},\"outer\":{\"fallback_color\":\"#ffffff\",\"textures\":null}}},\"l-1771310548549-uyjcx9sl\":{\"id\":\"l-1771310548549-uyjcx9sl\",\"type\":\"wall\",\"prototype\":\"lines\",\"name\":\"Wall\",\"misc\":{\"_unitLength\":\"cm\"},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"visible\":true,\"vertices\":[\"v-1771310548549-brgs8kdj\",\"v-1771310548549-uqmzr699\"],\"holes\":[],\"asset_urls\":{\"inner\":{\"fallback_color\":\"#ffffff\",\"textures\":null},\"outer\":{\"fallback_color\":\"#ffffff\",\"textures\":null}}}},\"holes\":{},\"areas\":{\"a-1771310548549-d75u7kgi\":{\"id\":\"a-1771310548549-d75u7kgi\",\"type\":\"area\",\"prototype\":\"areas\",\"name\":\"Room\",\"misc\":{},\"selected\":false,\"properties\":{\"height\":{\"length\":304.8}},\"visible\":true,\"vertices\":[\"v-1771310548549-uqmzr699\",\"v-1771310548549-15e6tcv6\",\"v-1771310548549-8t8ew9qe\",\"v-1771310548549-brgs8kdj\"],\"holes\":[],\"ceiling_properties\":{\"isvisible\":true,\"thickness\":0,\"height\":304.8,\"material\":{\"color\":\"#ffffff\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"floor_properties\":{\"isvisible\":true,\"thickness\":0,\"height\":0,\"material\":{\"color\":\"#f5f4f4\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}}}},\"items\":{\"i-1771832988605-w6l1sly6\":{\"id\":\"i-1771832988605-w6l1sly6\",\"type\":\"vehicle\",\"prototype\":\"items\",\"name\":\"Grey Premium SUV Car\",\"misc\":{},\"selected\":false,\"properties\":{\"width\":{\"length\":182},\"height\":{\"length\":168},\"depth\":{\"length\":455},\"altitude\":{\"length\":0}},\"visible\":true,\"x\":210,\"y\":-137,\"rotation\":0,\"mounting_type\":\"floor_mount\",\"asset_urls\":{\"assetId_3D\":341,\"OBJ_File_URL\":\"\",\"MTL_File_URL\":\"\",\"GLB_File_URL\":\"glb-assets/Exterior/Vehicle/Car4_HP_modified/Car4_HP_modified_low.glb\",\"SVG_URL\":\"asset-library/Vehicle/Grey_Premium_SUV_Car/GreyPremiumCar.svg\"},\"materials\":{}}},\"externalAreas\":{},\"structures\":{},\"selected\":{\"vertices\":[],\"lines\":[],\"holes\":[],\"areas\":[],\"items\":[],\"externalAreas\":[],\"structures\":[]}}},\"grids\":{},\"selectedLayer\":\"layer-1\",\"groups\":{},\"width\":1293.1575071568188,\"height\":1293.1575071568188,\"meta\":{\"export_timestamp\":\"2026-02-17T06:42:28.550Z\",\"format_version\":\"2.1\",\"generated_by\":\"Site_Area_Generator\",\"session_id\":1771310548550},\"guides\":{\"horizontal\":{},\"vertical\":{},\"circular\":{}},\"undoStack\":[],\"redoStack\":[],\"showAllFloors\":false,\"suspendUndo\":false,\"pendingSnapshot\":null}",
+  "timestamp": 1771834005568,
+  "aspect_ratio": "16:9",
+  "render_quality": "4K"
+}

@@ -1,0 +1,84 @@
+{
+  "job_id": "5c5ad313-1663-4385-9800-c86c5648162d",
+  "project_id": 2555,
+  "gallery_id": 2909,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-03-02T00:14:01.765029",
+  "process_end_time": "2026-03-02T00:14:13.298929",
+  "total_duration_seconds": 11.534,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_roughness.png",
+        "name": "4K_metal_frame_4_LR_roughness.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\e43afa90_4K_metal_frame_4_HR_roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_basecolor.png",
+        "name": "4K_metal_frame_4_LR_basecolor.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\7545564f_4K_metal_frame_4_HR_basecolor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/Minimalistic_Window_HP.glb",
+        "name": "Minimalistic_Window_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\6539d990_Minimalistic_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_normal.png",
+        "name": "4K_metal_frame_4_LR_normal.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\4da16e67_4K_metal_frame_4_HR_normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/MetalFrame/4K_metal_frame_4_LR_ambientocclusion.png",
+        "name": "4K_metal_frame_4_LR_ambientocclusion.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\ff92b33a_4K_metal_frame_4_HR_ambientocclusion.png",
+        "cached": true
+      }
+    ],
+    "total_count": 6
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.078,
+    "glb_creation_time_seconds": 8.5,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-03-02T00:14:01.871382"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-03-02T00:14:10.365491"
+    }
+  ]
+}

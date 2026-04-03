@@ -1,0 +1,13 @@
+{
+  "step": "Completed",
+  "progress": 100,
+  "message": "Your render is ready!",
+  "queue_reason": "job_queued",
+  "jobs_ahead": 0,
+  "estimated_start_at": "2026-03-18T00:16:22.943807",
+  "estimated_wait_min_minutes": 0.0,
+  "estimated_wait_max_minutes": 0.0,
+  "estimated_duration_min_minutes": 9.1,
+  "estimated_duration_max_minutes": 26.6,
+  "engine_name": "A5000 Server"
+}

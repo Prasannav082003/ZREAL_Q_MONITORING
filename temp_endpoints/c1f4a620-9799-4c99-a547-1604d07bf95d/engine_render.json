@@ -1,0 +1,75 @@
+{
+  "job_id": "c1f4a620-9799-4c99-a547-1604d07bf95d",
+  "project_id": 2472,
+  "gallery_id": 2602,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-11T21:49:18.957698",
+  "process_end_time": "2026-02-11T21:50:05.566433",
+  "total_duration_seconds": 46.609,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/AC/AC/AC_HP.glb",
+        "name": "AC_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\05ec5c07_AC_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 1
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.016,
+    "glb_creation_time_seconds": 3.797,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 40.172
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 3001700,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-11T21:49:19.033686"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.079,
+      "status_code": 200,
+      "timestamp": "2026-02-11T21:49:19.060483"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-11T21:49:22.873392"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-11T21:49:22.891883"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-11T21:49:22.922165"
+    }
+  ]
+}

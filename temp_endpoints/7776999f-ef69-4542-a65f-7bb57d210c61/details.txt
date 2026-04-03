@@ -1,0 +1,13 @@
+Job ID: 7776999f-ef69-4542-a65f-7bb57d210c61
+Type: image
+Project ID: 2445
+Gallery ID: 2765
+User ID: 0
+Queued At: 2026-02-19T23:52:49.466934
+Started At: 2026-02-19T23:52:55.803575
+Completed At: -
+Status: failed
+Progress: 10%
+Message: Engine Connection Lost
+Current Step: rendering
+Engine: A5000 Server

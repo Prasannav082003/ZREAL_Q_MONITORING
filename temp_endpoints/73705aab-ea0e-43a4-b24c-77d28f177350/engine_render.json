@@ -1,0 +1,110 @@
+{
+  "job_id": "73705aab-ea0e-43a4-b24c-77d28f177350",
+  "project_id": 2795,
+  "gallery_id": 2984,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-03-04T21:50:21.795379",
+  "process_end_time": "2026-03-04T21:50:33.921748",
+  "total_duration_seconds": 12.126,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Security_Devices/Other_Devices/Biometric_HP/Biometric_HP_high.glb",
+        "name": "Biometric_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\bff882cd_Biometric_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Doors/Open_Doors/GateOpen_HP/GateOpen_HP_high.glb",
+        "name": "GateOpen_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\f40c3545_GateOpen_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dining_Set/Country_Diningtable/Country_Diningtable_HP.glb",
+        "name": "Country_Diningtable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\90e83886_Country_Diningtable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Interior/Walls/GlassWall_HP/GlassWall_HP_high.glb",
+        "name": "GlassWall_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\09d8d134_GlassWall_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Interior/Walls/GlassWall2_HP/GlassWall2_HP_high.glb",
+        "name": "GlassWall2_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\29e8a19d_GlassWall2_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Security_Devices/Other_Devices/FireAlarm_HP/FireAlarm_HP_high.glb",
+        "name": "FireAlarm_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\2c19552e_FireAlarm_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Interior/Walls/GlassWall_HP1/GlassWall_HP1_high.glb",
+        "name": "GlassWall_HP1_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\3a923ed1_GlassWall_HP1_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - r&d\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      }
+    ],
+    "total_count": 8
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.046,
+    "glb_creation_time_seconds": 9.296,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-03-04T21:50:21.878937"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-03-04T21:50:21.878937"
+    },
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-03-04T21:50:21.889882"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-03-04T21:50:31.193377"
+    }
+  ]
+}

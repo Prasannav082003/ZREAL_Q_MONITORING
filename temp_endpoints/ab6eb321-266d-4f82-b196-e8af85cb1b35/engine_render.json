@@ -1,0 +1,87 @@
+{
+  "job_id": "ab6eb321-266d-4f82-b196-e8af85cb1b35",
+  "project_id": 2555,
+  "gallery_id": 2877,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-23T00:32:29.847679",
+  "process_end_time": "2026-02-23T00:35:30.584292",
+  "total_duration_seconds": 180.737,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\86bd02ef_Wood091A_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Furniture/Bedroom_Furniture/Chair/Kids_Chair_HP/Kids_Chair_HP_high.glb",
+        "name": "Kids_Chair_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\7dbfc78c_Kids_Chair_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Nordic_Armchair/Nordic_Armchair_HP.glb",
+        "name": "Nordic_Armchair_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\d10f9439_Nordic_Armchair_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 3
+  },
+  "timings": {
+    "asset_download_time_seconds": 55.703,
+    "glb_creation_time_seconds": 71.046,
+    "python_script_creation_time_seconds": 0.047,
+    "render_time_seconds": 106.375
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 33444844,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.218,
+      "status_code": 200,
+      "timestamp": "2026-02-23T00:32:30.107899"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.234,
+      "status_code": 200,
+      "timestamp": "2026-02-23T00:32:30.168207"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.11,
+      "status_code": 200,
+      "timestamp": "2026-02-23T00:33:41.182713"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.219,
+      "status_code": 200,
+      "timestamp": "2026-02-23T00:33:41.211840"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-23T00:33:41.246787"
+    }
+  ]
+}

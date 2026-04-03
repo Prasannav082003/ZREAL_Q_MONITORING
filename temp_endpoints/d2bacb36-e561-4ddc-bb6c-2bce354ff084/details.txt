@@ -1,0 +1,13 @@
+Job ID: d2bacb36-e561-4ddc-bb6c-2bce354ff084
+Type: image
+Project ID: 2555
+Gallery ID: 2904
+User ID: 0
+Queued At: 2026-02-27T03:31:40.846102
+Started At: 2026-02-27T03:31:41.200432
+Completed At: -
+Status: failed
+Progress: 34%
+Message: Engine Connection Lost
+Current Step: generating_glb
+Engine: A5000 Server

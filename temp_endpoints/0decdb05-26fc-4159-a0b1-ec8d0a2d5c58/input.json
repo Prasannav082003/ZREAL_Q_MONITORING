@@ -1,0 +1,92 @@
+{
+  "blender_camera": {
+    "location": [
+      -3.5830352218777968,
+      0.49766276143917776,
+      1.7041526476338795
+    ],
+    "rotation_euler": [
+      -0.824953076306387,
+      0,
+      -2.017238535506748
+    ],
+    "rotation_mode": "XYZ",
+    "type": "PERSP",
+    "lens_unit": "FOV",
+    "lens": 45,
+    "clip_start": 0.1,
+    "clip_end": 450,
+    "sensor_width": 32,
+    "sensor_height": 18,
+    "sensor_fit": "AUTO",
+    "shift_x": 0,
+    "shift_y": 0
+  },
+  "blender_target": {
+    "location": [
+      -9.703854734076,
+      7.842822171826783,
+      -1.225728192108269
+    ],
+    "rotation_euler": [
+      0,
+      0,
+      0
+    ],
+    "rotation_mode": "XYZ",
+    "type": "EMPTY",
+    "empty_display_type": "PLAIN_AXES",
+    "empty_display_size": 1
+  },
+  "threejs_camera": {
+    "position": {
+      "x": -3.5830352218777968,
+      "y": 1.7041526476338795,
+      "z": -0.49766276143917776
+    },
+    "rotation": {
+      "x": -0.3795456145746802,
+      "y": 0.6586906510648061,
+      "z": 0.23946608409900688
+    },
+    "target": {
+      "x": -9.703854734076,
+      "y": -1.225728192108269,
+      "z": -7.842822171826783
+    },
+    "fov": 45,
+    "near": 0.1,
+    "far": 450
+  },
+  "coordinate_system": "right_handed_y_up",
+  "target_coordinate_system": "right_handed_z_up",
+  "blender_script": "\nimport bpy\nimport bmesh\nfrom mathutils import Vector, Euler\n\n# Clear existing camera and target\nif \"Camera\" in bpy.data.objects:\n    bpy.data.objects.remove(bpy.data.objects[\"Camera\"], do_unlink=True)\nif \"CameraTarget\" in bpy.data.objects:\n    bpy.data.objects.remove(bpy.data.objects[\"CameraTarget\"], do_unlink=True)\n\n# Create camera\nbpy.ops.object.camera_add()\ncamera = bpy.context.object\ncamera.name = \"Camera\"\n\n# Set camera properties\ncamera.location = (-3.5830352218777968, 0.49766276143917776, 1.7041526476338795)\ncamera.rotation_euler = (-0.824953076306387, 0, -2.017238535506748)\ncamera.rotation_mode = 'XYZ'\ncamera.data.type = 'PERSP'\ncamera.data.lens_unit = 'FOV'\ncamera.data.lens = 45\ncamera.data.clip_start = 0.1\ncamera.data.clip_end = 450\ncamera.data.sensor_width = 32\ncamera.data.sensor_height = 18\ncamera.data.sensor_fit = 'AUTO'\ncamera.data.shift_x = 0\ncamera.data.shift_y = 0\n\n# Create camera target (Empty object)\nbpy.ops.object.empty_add(type='PLAIN_AXES')\ntarget = bpy.context.object\ntarget.name = \"CameraTarget\"\ntarget.location = (-9.703854734076, 7.842822171826783, -1.225728192108269)\ntarget.rotation_euler = (0, 0, 0)\ntarget.empty_display_size = 1\n\n# Set camera to track target\ncamera.constraints.new(type='TRACK_TO')\ncamera.constraints[\"Track To\"].target = target\ncamera.constraints[\"Track To\"].track_axis = 'TRACK_NEGATIVE_Z'\ncamera.constraints[\"Track To\"].up_axis = 'UP_Y'\n\n# Set camera as active camera\nbpy.context.scene.camera = camera\n\nprint(\"Camera setup complete!\")\nprint(f\"Camera location: {camera.location}\")\nprint(f\"Camera rotation: {camera.rotation_euler}\")\nprint(f\"Target location: {target.location}\")\nprint(f\"Camera FOV: {camera.data.lens}\")\n",
+  "ambient_light": {
+    "intensity": 0.1
+  },
+  "directional_light": {
+    "intensity": 2.5,
+    "position": {
+      "x": -3.5742187499999916,
+      "y": 70.71067811865474,
+      "z": -71.20872499365476
+    },
+    "color": {
+      "r": 1,
+      "g": 0.9386857284565036,
+      "b": 0.7991027380100881
+    },
+    "target": {
+      "x": -3.57421875,
+      "y": 0,
+      "z": -0.498046875
+    },
+    "cast_shadow": true,
+    "shadow_map_size": 2048,
+    "shadow_bias": -0.0001
+  },
+  "floor_plan_data": "{\"unit\":\"ft\",\"layers\":{\"layer-1\":{\"vertices\":{\"v-1769877625568-397k8yf9\":{\"id\":\"v-1769877625568-397k8yf9\",\"x\":-616.4,\"y\":-502.4,\"lines\":[],\"areas\":[]},\"v-1769877625568-896h3kba\":{\"id\":\"v-1769877625568-896h3kba\",\"x\":-193.6,\"y\":-502.4,\"lines\":[],\"areas\":[]},\"v-1769877625568-sesxw8ld\":{\"id\":\"v-1769877625568-sesxw8ld\",\"x\":-193.6,\"y\":-51.6,\"lines\":[],\"areas\":[]},\"v-1769877625568-iehnaojz\":{\"id\":\"v-1769877625568-iehnaojz\",\"x\":-616.4,\"y\":-51.6,\"lines\":[],\"areas\":[]}},\"lines\":{\"l-1769877625568-s9kee6ez\":{\"id\":\"l-1769877625568-s9kee6ez\",\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"vertices\":[\"v-1769877625568-397k8yf9\",\"v-1769877625568-896h3kba\"],\"visible\":true,\"inner_properties\":{\"material\":{\"color\":\"#626b70\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"outer_properties\":{\"material\":{\"color\":\"#7c8eae\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"type\":\"wall\",\"prototype\":\"lines\",\"holes\":[]},\"l-1769877625568-sq64dsx6\":{\"id\":\"l-1769877625568-sq64dsx6\",\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"vertices\":[\"v-1769877625568-896h3kba\",\"v-1769877625568-sesxw8ld\"],\"visible\":true,\"inner_properties\":{\"material\":{\"color\":\"#626b70\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"outer_properties\":{\"material\":{\"color\":\"#7c8eae\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"type\":\"wall\",\"prototype\":\"lines\",\"holes\":[]},\"l-1769877625568-rhj4dj7b\":{\"id\":\"l-1769877625568-rhj4dj7b\",\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"vertices\":[\"v-1769877625568-sesxw8ld\",\"v-1769877625568-iehnaojz\"],\"visible\":false,\"inner_properties\":{\"material\":{\"color\":\"#626b70\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"outer_properties\":{\"material\":{\"color\":\"#7c8eae\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"type\":\"wall\",\"prototype\":\"lines\",\"holes\":[]},\"l-1769877625568-c3qeg0rb\":{\"id\":\"l-1769877625568-c3qeg0rb\",\"properties\":{\"height\":{\"length\":304.8},\"thickness\":{\"length\":22.86}},\"vertices\":[\"v-1769877625568-iehnaojz\",\"v-1769877625568-397k8yf9\"],\"visible\":true,\"inner_properties\":{\"material\":{\"color\":\"#ff4545\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"outer_properties\":{\"material\":{\"color\":\"#7c8eae\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"type\":\"wall\",\"prototype\":\"lines\",\"holes\":[]}},\"holes\":{},\"areas\":{\"a-1769877625568-lng8yb0a\":{\"id\":\"a-1769877625568-lng8yb0a\",\"vertices\":[\"v-1769877625568-397k8yf9\",\"v-1769877625568-896h3kba\",\"v-1769877625568-sesxw8ld\",\"v-1769877625568-iehnaojz\"],\"misc\":{\"area_sqm\":null},\"type\":\"area\",\"prototype\":\"areas\",\"name\":\"Room\",\"selected\":false,\"visible\":true,\"properties\":{},\"ceiling_properties\":{\"isvisible\":true,\"height\":300,\"thickness\":2,\"material\":{\"color\":\"#626b70\",\"textureId\":null,\"mapUrl\":null,\"normalUrl\":null,\"roughnessUrl\":null,\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":null,\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}},\"floor_properties\":{\"isvisible\":true,\"height\":0,\"thickness\":5,\"material\":{\"color\":\"#ffffff\",\"textureId\":407,\"mapUrl\":\"https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_Office_Floor/Marble_LR_BaseColor.png\",\"normalUrl\":\"https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_Office_Floor/Marble_LR_Normal.png\",\"roughnessUrl\":\"https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_Office_Floor/Marble_LR_Roughness.png\",\"metalnessUrl\":null,\"aoUrl\":null,\"emissionUrl\":null,\"displacementUrl\":\"https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_Office_Floor/Marble_LR_Height.png\",\"repeat\":[1,1],\"rotation\":0,\"flipY\":false}}}},\"id\":\"layer-1\",\"altitude\":0,\"order\":0,\"opacity\":1,\"name\":\"default\",\"visible\":true,\"items\":{\"f68a509a-a6b8-40a3-9b3a-115f863848b5\":{\"x\":-534.97,\"y\":-198.81921382835117,\"id\":\"f68a509a-a6b8-40a3-9b3a-115f863848b5\",\"misc\":{},\"name\":\"officeroom_Table\",\"type\":\"officeroom_Table\",\"mounting_type\":\"floor_mount\",\"visible\":true,\"rotation\":-90,\"selected\":false,\"prototype\":\"items\",\"properties\":{\"width\":{\"length\":241},\"depth\":{\"length\":136},\"height\":{\"length\":124},\"altitude\":{\"length\":0}},\"asset_urls\":{\"assetId_3D\":216,\"GLB_File_URL\":\"glb-assets/Table/Office_Table/Office%20Table_LP.glb\",\"MTL_File_URL\":null,\"OBJ_File_URL\":null,\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Office_Table/officeroom_Table/Thumbnail_Thumbnail.png\",\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Office_Table/officeroom_Table/Svg_Workstation.svg\",\"texture_url\":null},\"materials\":{}},\"5bc58a18-b61e-4406-b232-10480a247c20\":{\"x\":-397.1362074320961,\"y\":-467.07,\"id\":\"5bc58a18-b61e-4406-b232-10480a247c20\",\"misc\":{},\"name\":\"officeroom_cabinet\",\"type\":\"officeroom_cabinet\",\"mounting_type\":\"floor_mount\",\"visible\":true,\"rotation\":0,\"selected\":false,\"prototype\":\"items\",\"properties\":{\"width\":{\"length\":215},\"depth\":{\"length\":43.8},\"height\":{\"length\":112},\"altitude\":{\"length\":0}},\"asset_urls\":{\"assetId_3D\":215,\"GLB_File_URL\":\"glb-assets/Table/Office_Storage%20Cabinet/Office%20Storage%20Cabinet_LP.glb\",\"MTL_File_URL\":null,\"OBJ_File_URL\":null,\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/officeroom_cabinet/Thumbnail_Thumbnail.png\",\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Table/officeroom_cabinet/Svg_StorageCabinet.svg\",\"texture_url\":null},\"materials\":{}},\"e5d9bb1b-fcee-4604-9ce0-764ef5b03b54\":{\"x\":-397.1362074320961,\"y\":-488.31,\"id\":\"e5d9bb1b-fcee-4604-9ce0-764ef5b03b54\",\"misc\":{},\"name\":\"officeroom_Frame\",\"type\":\"officeroom_Frame\",\"mounting_type\":\"wall_mount\",\"visible\":true,\"rotation\":0,\"selected\":false,\"prototype\":\"items\",\"properties\":{\"width\":{\"length\":85.3},\"depth\":{\"length\":1.32},\"height\":{\"length\":62.2},\"altitude\":{\"length\":120}},\"asset_urls\":{\"assetId_3D\":213,\"GLB_File_URL\":\"glb-assets/Frame/office_Frame/office%20Frame_LP.glb\",\"MTL_File_URL\":null,\"OBJ_File_URL\":null,\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Frame/officeroom_Frame/Thumbnail_Thumbnail.png\",\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Frame/officeroom_Frame/Svg_Frame.svg\",\"texture_url\":null},\"materials\":{}},\"75fb9c25-435d-4e92-919b-255661ab0baa\":{\"x\":-584.77,\"y\":-198.8192138283512,\"id\":\"75fb9c25-435d-4e92-919b-255661ab0baa\",\"misc\":{},\"name\":\"officeroom_wallshelf\",\"type\":\"officeroom_wallshelf\",\"mounting_type\":\"wall_mount\",\"visible\":true,\"rotation\":-90,\"selected\":false,\"prototype\":\"items\",\"properties\":{\"width\":{\"length\":193},\"depth\":{\"length\":36.4},\"height\":{\"length\":58.7},\"altitude\":{\"length\":150}},\"asset_urls\":{\"assetId_3D\":214,\"GLB_File_URL\":\"glb-assets/BookSelf/office_wallshelf/office%20wallshelf_LP.glb\",\"MTL_File_URL\":null,\"OBJ_File_URL\":null,\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Bookshelf/officeroom_wallshelf/Thumbnail_Thumbnail.png\",\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Bookshelf/officeroom_wallshelf/Svg_FloatingShelf.svg\",\"texture_url\":null},\"materials\":{}},\"85e45c5a-f451-4dfb-bf93-329486f96231\":{\"x\":-240.4862074320961,\"y\":-437.07,\"id\":\"85e45c5a-f451-4dfb-bf93-329486f96231\",\"misc\":{},\"name\":\"officeroom_flowerpot\",\"type\":\"officeroom_flowerpot\",\"mounting_type\":\"floor_mount\",\"visible\":true,\"rotation\":180,\"selected\":false,\"prototype\":\"items\",\"properties\":{\"width\":{\"length\":88.3},\"depth\":{\"length\":87.5},\"height\":{\"length\":122},\"altitude\":{\"length\":0}},\"asset_urls\":{\"assetId_3D\":212,\"GLB_File_URL\":\"glb-assets/flowerpot/office_flowerpot/office%20flowerpot_LP.glb\",\"MTL_File_URL\":null,\"OBJ_File_URL\":null,\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/flowerpot/officeroom_flowerpot/Thumbnail_Thumbnail%201.png\",\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/flowerpot/officeroom_flowerpot/Svg_officeflowerpot.svg\",\"texture_url\":null},\"materials\":{}},\"afc2d2a9-d908-40cf-afa2-47b1d2e7b0f6\":{\"x\":-225.38,\"y\":-120.37711019348654,\"id\":\"afc2d2a9-d908-40cf-afa2-47b1d2e7b0f6\",\"misc\":{},\"name\":\"Minimalistic_BookShelf\",\"type\":\"Minimalistic_BookShelf\",\"mounting_type\":\"floor_mount\",\"visible\":true,\"rotation\":90,\"selected\":false,\"prototype\":\"items\",\"properties\":{\"width\":{\"length\":126},\"depth\":{\"length\":36.7},\"height\":{\"length\":214},\"altitude\":{\"length\":0}},\"asset_urls\":{\"assetId_3D\":156,\"GLB_File_URL\":\"glb-assets/Shelves/Minimalist_Bookshelf/MinimalistBookshelf_LP.glb\",\"MTL_File_URL\":null,\"OBJ_File_URL\":null,\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Bookshelf/Minimalistic_BookShelf/Thumbnail_MinimalistBookshelf.png\",\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Bookshelf/Minimalistic_BookShelf/Svg_Minimalistic_Bookshelf.svg\",\"texture_url\":null},\"materials\":{}},\"0d143bf1-cc5f-4c82-b96d-4e67161da960\":{\"x\":-219.98,\"y\":-275.3852192776178,\"id\":\"0d143bf1-cc5f-4c82-b96d-4e67161da960\",\"misc\":{},\"name\":\"Floating_Bookshelf\",\"type\":\"Floating_Bookshelf\",\"mounting_type\":\"wall_mount\",\"visible\":true,\"rotation\":90,\"selected\":false,\"prototype\":\"items\",\"properties\":{\"width\":{\"length\":174},\"depth\":{\"length\":25.9},\"height\":{\"length\":91.9},\"altitude\":{\"length\":100}},\"asset_urls\":{\"assetId_3D\":178,\"GLB_File_URL\":\"glb-assets/Shelves/FloatingShelf/Shelf_LP.glb\",\"MTL_File_URL\":null,\"OBJ_File_URL\":null,\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Bookshelf/Floating_Bookshelf/Thumbnail_FloatingBookshelf.png\",\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Bookshelf/Floating_Bookshelf/Svg_Floating_Shelf.svg\",\"texture_url\":null},\"materials\":{}}}}},\"grids\":{\"h1\":{\"id\":\"h1\",\"type\":\"horizontal-streak\",\"properties\":{\"step\":20,\"colors\":[\"#808080\",\"#ddd\",\"#ddd\",\"#ddd\",\"#ddd\"]}},\"v1\":{\"id\":\"v1\",\"type\":\"vertical-streak\",\"properties\":{\"step\":20,\"colors\":[\"#808080\",\"#ddd\",\"#ddd\",\"#ddd\",\"#ddd\"]}}},\"selectedLayer\":\"layer-1\",\"groups\":{},\"width\":40000,\"height\":40000,\"meta\":{\"processing_id\":\"266cf334-ada4-424f-8004-410f864737e4\",\"generated_layout\":true,\"room_type\":\"Office Room\",\"room_style\":\"modern_office\",\"style_name\":\"modern_office\",\"style_id\":\"45\",\"furniture_mapping_used\":\"modern_office\",\"format_version\":\"3.2\",\"generated_by\":\"Universal_Room_Engine_Zrealty_Converter_v2.0\",\"canvas_size\":{\"width\":40000,\"height\":40000,\"padding\":100}},\"undoStack\":[],\"redoStack\":[]}",
+  "timestamp": 1770803545145,
+  "aspect_ratio": "16:9",
+  "render_quality": "4K"
+}

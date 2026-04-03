@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+requests
+python-dotenv
+httpx
+pydantic[email]
+sqlalchemy
+pymysql
+passlib
+bcrypt==3.2.2
+email-validator
+python-jose[cryptography]
+numpy
+matplotlib
+openai
+azure-storage-blob
+python-multipart

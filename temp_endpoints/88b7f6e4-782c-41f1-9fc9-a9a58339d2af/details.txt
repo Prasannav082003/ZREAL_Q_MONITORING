@@ -1,0 +1,13 @@
+Job ID: 88b7f6e4-782c-41f1-9fc9-a9a58339d2af
+Type: image
+Project ID: 2896
+Gallery ID: 3087
+User ID: 0
+Queued At: 2026-03-10T00:30:36.622373
+Started At: 2026-03-10T00:30:46.095029
+Completed At: 2026-03-10T00:36:06.605365
+Status: completed
+Progress: 100%
+Message: Something went wrong. Please try again.
+Current Step: Completed
+Engine: A5000 Server

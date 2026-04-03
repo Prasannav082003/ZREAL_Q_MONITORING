@@ -1,0 +1,17 @@
+Job ID: 76079426-e232-42e4-887d-5b6bcacc0e55
+Type: image
+Project ID: 3011
+Gallery ID: 3404
+User ID: 0
+Queued At: 2026-03-31T11:54:05.220586
+Started At: -
+Completed At: -
+Status: queued
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 0%
+Message: 
+Current Step: 

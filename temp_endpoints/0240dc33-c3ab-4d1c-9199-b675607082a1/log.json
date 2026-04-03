@@ -1,0 +1,12 @@
+{
+  "step": "Completed",
+  "progress": 100,
+  "message": "Your video is ready!",
+  "queue_reason": "job_finalized",
+  "estimated_start_at": "2026-03-18T23:55:00.842187",
+  "estimated_wait_min_minutes": 7.0,
+  "estimated_wait_max_minutes": 7.0,
+  "estimated_duration_min_minutes": 4.1,
+  "estimated_duration_max_minutes": 10.8,
+  "engine_name": "A5000 Server"
+}

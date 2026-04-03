@@ -1,0 +1,6 @@
+{
+  "engine_name": "A5000 Server",
+  "step": "Completed",
+  "progress": 100,
+  "message": "Process error: Command '['C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.0\\\\blender.exe', '--background', '--python', 'C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - r&d\\\\blender_video_converter.py', '--', 'C:\\\\Users\\\\AIADMIN\\\\AppData\\\\Local\\\\Temp\\\\2\\\\zrealty_backend_runtime\\\\3367a578-40ea-4b4f-982f-d9875014fc62_video_input.json', 'C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - r&d\\\\output_glb\\\\3367a578-40ea-4b4f-982f-d9875014fc62.glb']' returned non-zero exit status 1."
+}

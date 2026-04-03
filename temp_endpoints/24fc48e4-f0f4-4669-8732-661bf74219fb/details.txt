@@ -1,0 +1,13 @@
+Job ID: 24fc48e4-f0f4-4669-8732-661bf74219fb
+Type: video
+Project ID: 2983
+Gallery ID: 330
+User ID: 0
+Queued At: 2026-03-15T23:27:55.208721
+Started At: 2026-03-15T23:28:02.116539
+Completed At: 2026-03-15T23:28:48.528109
+Status: completed
+Progress: 100%
+Message: Your video is ready!
+Current Step: Completed
+Engine: A5000 Server

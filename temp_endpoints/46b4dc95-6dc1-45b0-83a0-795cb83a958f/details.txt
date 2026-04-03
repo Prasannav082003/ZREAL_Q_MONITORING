@@ -1,0 +1,13 @@
+Job ID: 46b4dc95-6dc1-45b0-83a0-795cb83a958f
+Type: video
+Project ID: 2959
+Gallery ID: 332
+User ID: 0
+Queued At: 2026-03-15T23:32:54.105282
+Started At: 2026-03-15T23:33:00.112370
+Completed At: -
+Status: failed
+Progress: 50%
+Message: Engine Connection Lost
+Current Step: rendering
+Engine: A5000 Server

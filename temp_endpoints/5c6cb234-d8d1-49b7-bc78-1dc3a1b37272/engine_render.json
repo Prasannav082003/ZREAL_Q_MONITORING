@@ -1,0 +1,60 @@
+{
+  "job_id": "5c6cb234-d8d1-49b7-bc78-1dc3a1b37272",
+  "project_id": 2555,
+  "gallery_id": 2870,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-22T23:24:53.531238",
+  "process_end_time": "2026-02-22T23:25:10.956288",
+  "total_duration_seconds": 17.425,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Nordic_Armchair/Nordic_ArmChair_LP.glb",
+        "name": "Nordic_ArmChair_LP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\6bcfc334_Nordic_ArmChair_LP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Nordic_Armchair/Nordic_ArmChair_HP.glb",
+        "name": "Nordic_ArmChair_HP.glb",
+        "local_path": "",
+        "cached": false
+      }
+    ],
+    "total_count": 2
+  },
+  "timings": {
+    "asset_download_time_seconds": 9.203,
+    "glb_creation_time_seconds": 14.937,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-22T23:24:53.653413"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.219,
+      "status_code": 200,
+      "timestamp": "2026-02-22T23:25:08.739089"
+    }
+  ]
+}

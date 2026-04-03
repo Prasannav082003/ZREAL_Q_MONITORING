@@ -1,0 +1,13 @@
+Job ID: 708384a4-a747-4722-9e18-03d61b0d816d
+Type: image
+Project ID: 2834
+Gallery ID: 3044
+User ID: 0
+Queued At: 2026-03-06T22:52:26.661371
+Started At: 2026-03-06T22:52:28.613381
+Completed At: -
+Status: failed
+Progress: 50%
+Message: Engine Connection Lost
+Current Step: rendering
+Engine: A5000 Server

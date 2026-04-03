@@ -1,0 +1,12 @@
+Job ID: 618a8ffd-039b-4340-8aba-1114f7d272a4
+Type: video
+Project ID: 2445
+Gallery ID: 182
+User ID: 0
+Queued At: 2026-02-09T09:04:16.029581
+Started At: 2026-02-09T09:04:29.137555
+Completed At: 2026-02-09T09:10:59.741385
+Status: completed
+Progress: 100%
+Message: Video render completed successfully!
+Current Step: Completed

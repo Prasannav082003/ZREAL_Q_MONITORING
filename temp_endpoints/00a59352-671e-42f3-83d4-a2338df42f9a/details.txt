@@ -1,0 +1,12 @@
+Job ID: 00a59352-671e-42f3-83d4-a2338df42f9a
+Type: image
+Project ID: 2473
+Gallery ID: 2592
+User ID: 0
+Queued At: 2026-02-11T21:18:30.288460
+Started At: 2026-02-11T21:18:50.173570
+Completed At: -
+Status: failed
+Progress: 0%
+Message: 
+Current Step: 

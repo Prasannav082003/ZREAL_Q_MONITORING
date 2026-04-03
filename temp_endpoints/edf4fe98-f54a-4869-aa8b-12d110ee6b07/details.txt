@@ -1,0 +1,13 @@
+Job ID: edf4fe98-f54a-4869-aa8b-12d110ee6b07
+Type: image
+Project ID: 2445
+Gallery ID: 2828
+User ID: 0
+Queued At: 2026-02-20T22:51:14.187437
+Started At: 2026-02-20T22:51:20.581904
+Completed At: 2026-02-20T22:52:01.447340
+Status: completed
+Progress: 100%
+Message: Error: Unexpected error: Godot did not produce an output image.
+Current Step: Completed
+Engine: A5000 Server

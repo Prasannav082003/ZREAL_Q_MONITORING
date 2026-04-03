@@ -1,0 +1,13 @@
+Job ID: 6f77ca24-9c6b-4da0-ba20-1c01e5693ec0
+Type: video
+Project ID: 2962
+Gallery ID: 326
+User ID: 0
+Queued At: 2026-03-12T06:11:47.502656
+Started At: 2026-03-12T06:11:56.097201
+Completed At: 2026-03-12T06:12:48.533755
+Status: completed
+Progress: 100%
+Message: Your video is ready!
+Current Step: Completed
+Engine: A5000 Server

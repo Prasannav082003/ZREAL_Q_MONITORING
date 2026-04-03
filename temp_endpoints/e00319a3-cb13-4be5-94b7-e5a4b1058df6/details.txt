@@ -1,0 +1,18 @@
+Job ID: e00319a3-cb13-4be5-94b7-e5a4b1058df6
+Type: image
+Project ID: 3035
+Gallery ID: 3412
+User ID: 0
+Subscription: Free (ID: 1)
+Queued At: 2026-03-31T12:30:05.518322
+Started At: -
+Completed At: -
+Status: queued
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 0%
+Message: 
+Current Step: 

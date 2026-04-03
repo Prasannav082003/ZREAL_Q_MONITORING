@@ -1,0 +1,16 @@
+Job ID: ff88ffad-d90c-44b8-8f0e-65bdc79b94cd
+Type: image
+Project ID: 2959
+Gallery ID: 3190
+User ID: 0
+Queued At: 2026-03-18T01:13:05.334088
+Started At: -
+Completed At: -
+Status: queued
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Progress: 0%
+Message: 
+Current Step: 

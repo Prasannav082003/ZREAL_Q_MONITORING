@@ -1,0 +1,12 @@
+Job ID: e05ab94c-f7d9-4626-85f3-c82855950340
+Type: image
+Project ID: 2473
+Gallery ID: 2591
+User ID: 0
+Queued At: 2026-02-11T21:18:24.249916
+Started At: 2026-02-11T21:18:29.146376
+Completed At: -
+Status: failed
+Progress: 0%
+Message: 
+Current Step: 

@@ -1,0 +1,13 @@
+Job ID: 387a0ba7-b93a-43d3-ba60-73be57676d13
+Type: video
+Project ID: 2800
+Gallery ID: 295
+User ID: 0
+Queued At: 2026-03-10T00:10:59.307243
+Started At: 2026-03-10T00:11:06.555890
+Completed At: 2026-03-10T00:12:09.711278
+Status: completed
+Progress: 100%
+Message: Your video is ready!
+Current Step: Completed
+Engine: A5000 Server

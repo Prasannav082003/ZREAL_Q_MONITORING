@@ -1,0 +1,68 @@
+{
+  "job_id": "21f87eab-03e8-4ff3-bb1a-c8aa1dc198ab",
+  "project_id": 2411,
+  "gallery_id": 2497,
+  "user_id": 0,
+  "render_quality": "Quad HD",
+  "process_start_time": "2026-02-05T09:40:50.838534",
+  "process_end_time": "2026-02-05T09:41:36.012128",
+  "total_duration_seconds": 45.174,
+  "assets": {
+    "used_assets": [],
+    "total_count": 0
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.0,
+    "glb_creation_time_seconds": 2.594,
+    "python_script_creation_time_seconds": 0.015,
+    "render_time_seconds": 40.172
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 12632,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-02-05T09:40:50.947782"
+    },
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.109,
+      "status_code": 200,
+      "timestamp": "2026-02-05T09:40:50.947782"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-05T09:40:53.527697"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-02-05T09:40:53.527697"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-05T09:40:53.543374"
+    }
+  ]
+}

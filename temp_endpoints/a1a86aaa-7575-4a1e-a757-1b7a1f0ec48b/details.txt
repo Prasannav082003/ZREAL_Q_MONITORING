@@ -1,0 +1,12 @@
+Job ID: a1a86aaa-7575-4a1e-a757-1b7a1f0ec48b
+Type: video
+Project ID: 2458
+Gallery ID: 212
+User ID: 0
+Queued At: 2026-02-11T01:36:20.385445
+Started At: 2026-02-11T01:36:25.131513
+Completed At: 2026-02-11T01:36:53.584067
+Status: completed
+Progress: 100%
+Message: Unexpected error: [WinError 216] This version of %1 is not compatible with the version of Windows you're running. Check your computer's system information and then contact the software publisher
+Current Step: Completed

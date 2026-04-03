@@ -1,0 +1,73 @@
+{
+  "job_id": "50786a16-16a0-4c51-8fa1-e93c2bfee109",
+  "project_id": 2894,
+  "gallery_id": 301,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-03-10T00:44:46.460601",
+  "process_end_time": "2026-03-10T00:44:47.551613",
+  "total_duration_seconds": 1.091,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Security_Devices/Other_Devices/Biometric_HP/Biometric_HP_high.glb",
+        "name": "Biometric_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\bff882cd_Biometric_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      }
+    ],
+    "total_count": 2
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.031,
+    "glb_creation_time_seconds": 0.031,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "failed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": "Unexpected error: FFmpeg AVI to MP4 conversion failed",
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [
+    {
+      "type": "error",
+      "message": "Unexpected error: FFmpeg AVI to MP4 conversion failed",
+      "timestamp": "2026-03-10T00:44:47.551613"
+    }
+  ],
+  "status_updates": [
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-03-10T00:44:46.536754"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-03-10T00:44:46.551514"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.109,
+      "status_code": 200,
+      "timestamp": "2026-03-10T00:44:46.584764"
+    }
+  ]
+}

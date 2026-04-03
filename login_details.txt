@@ -1,0 +1,9 @@
+{
+  "email": "zlendorealty@gmail.com",
+  "password": "Zlendo@123"
+}
+
+{
+  "api_key": "794c9e5d221077152edb54bf3a9dab216ba8e310e3ee08148a3e835a3aebd426"
+}
+

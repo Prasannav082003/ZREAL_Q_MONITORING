@@ -1,0 +1,19 @@
+Job ID: baacba93-1f90-48ca-8192-020db8631ef8
+Type: video
+Project ID: 3035
+Gallery ID: 379
+User ID: 0
+Subscription: Free (ID: 1)
+Queued At: 2026-04-01T16:04:32.290167
+Started At: 2026-04-01T16:04:32.845842
+Completed At: 2026-04-01T16:05:57.123002
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 3.5 - 10.8
+Estimated Completion Minutes: 3.9
+Progress: 100%
+Message: Your video is ready!
+Current Step: Completed
+Engine: A5000 Server

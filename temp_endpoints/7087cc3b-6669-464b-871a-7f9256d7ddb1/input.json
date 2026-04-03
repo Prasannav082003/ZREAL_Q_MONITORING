@@ -1,0 +1,2285 @@
+{
+  "video_animation": {
+    "_DEBUGFixApplied": "v3_undo_canvas_z_flip",
+    "duration_seconds": 1.1,
+    "fps": 30,
+    "fov": 60,
+    "keyframes": [
+      {
+        "frame": 0,
+        "position": {
+          "x": -105.18,
+          "y": 80,
+          "z": -95.9024
+        },
+        "target": {
+          "x": -105.18,
+          "y": 80,
+          "z": -295.9024
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -105.18,
+          "y": -95.9024,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -105.18,
+            "y": 80,
+            "z": -95.9024
+          },
+          "lookAt": {
+            "x": -105.18,
+            "y": 80,
+            "z": -295.9024
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 1,
+        "position": {
+          "x": -101.1045,
+          "y": 80,
+          "z": -95.9546
+        },
+        "target": {
+          "x": -101.1045,
+          "y": 80,
+          "z": -295.9546
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -101.1045,
+          "y": -95.9546,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.0152,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -101.1045,
+            "y": 80,
+            "z": -95.9546
+          },
+          "lookAt": {
+            "x": -101.1045,
+            "y": 80,
+            "z": -295.9546
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 2,
+        "position": {
+          "x": -97.0289,
+          "y": 80,
+          "z": -96.0068
+        },
+        "target": {
+          "x": -97.0289,
+          "y": 80,
+          "z": -296.0068
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -97.0289,
+          "y": -96.0068,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.0303,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -97.0289,
+            "y": 80,
+            "z": -96.0068
+          },
+          "lookAt": {
+            "x": -97.0289,
+            "y": 80,
+            "z": -296.0068
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 3,
+        "position": {
+          "x": -92.9534,
+          "y": 80,
+          "z": -96.0591
+        },
+        "target": {
+          "x": -92.9534,
+          "y": 80,
+          "z": -296.0591
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -92.9534,
+          "y": -96.0591,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.0455,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -92.9534,
+            "y": 80,
+            "z": -96.0591
+          },
+          "lookAt": {
+            "x": -92.9534,
+            "y": 80,
+            "z": -296.0591
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 4,
+        "position": {
+          "x": -88.8779,
+          "y": 80,
+          "z": -96.1113
+        },
+        "target": {
+          "x": -88.8779,
+          "y": 80,
+          "z": -296.1113
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -88.8779,
+          "y": -96.1113,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.0606,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -88.8779,
+            "y": 80,
+            "z": -96.1113
+          },
+          "lookAt": {
+            "x": -88.8779,
+            "y": 80,
+            "z": -296.1113
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 5,
+        "position": {
+          "x": -84.8024,
+          "y": 80,
+          "z": -96.1635
+        },
+        "target": {
+          "x": -84.8024,
+          "y": 80,
+          "z": -296.1635
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -84.8024,
+          "y": -96.1635,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.0758,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -84.8024,
+            "y": 80,
+            "z": -96.1635
+          },
+          "lookAt": {
+            "x": -84.8024,
+            "y": 80,
+            "z": -296.1635
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 6,
+        "position": {
+          "x": -80.7268,
+          "y": 80,
+          "z": -96.2158
+        },
+        "target": {
+          "x": -80.7268,
+          "y": 80,
+          "z": -296.2158
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -80.7268,
+          "y": -96.2158,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.0909,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -80.7268,
+            "y": 80,
+            "z": -96.2158
+          },
+          "lookAt": {
+            "x": -80.7268,
+            "y": 80,
+            "z": -296.2158
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 7,
+        "position": {
+          "x": -76.6513,
+          "y": 80,
+          "z": -96.268
+        },
+        "target": {
+          "x": -76.6513,
+          "y": 80,
+          "z": -296.268
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -76.6513,
+          "y": -96.268,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.1061,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -76.6513,
+            "y": 80,
+            "z": -96.268
+          },
+          "lookAt": {
+            "x": -76.6513,
+            "y": 80,
+            "z": -296.268
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 8,
+        "position": {
+          "x": -72.5758,
+          "y": 80,
+          "z": -96.3202
+        },
+        "target": {
+          "x": -72.5758,
+          "y": 80,
+          "z": -296.3202
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -72.5758,
+          "y": -96.3202,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.1212,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -72.5758,
+            "y": 80,
+            "z": -96.3202
+          },
+          "lookAt": {
+            "x": -72.5758,
+            "y": 80,
+            "z": -296.3202
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 9,
+        "position": {
+          "x": -68.5002,
+          "y": 80,
+          "z": -96.3724
+        },
+        "target": {
+          "x": -68.5002,
+          "y": 80,
+          "z": -296.3724
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -68.5002,
+          "y": -96.3724,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.1364,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -68.5002,
+            "y": 80,
+            "z": -96.3724
+          },
+          "lookAt": {
+            "x": -68.5002,
+            "y": 80,
+            "z": -296.3724
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 10,
+        "position": {
+          "x": -64.4247,
+          "y": 80,
+          "z": -96.4247
+        },
+        "target": {
+          "x": -64.4247,
+          "y": 80,
+          "z": -296.4247
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -64.4247,
+          "y": -96.4247,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.1515,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -64.4247,
+            "y": 80,
+            "z": -96.4247
+          },
+          "lookAt": {
+            "x": -64.4247,
+            "y": 80,
+            "z": -296.4247
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 11,
+        "position": {
+          "x": -60.3492,
+          "y": 80,
+          "z": -96.4769
+        },
+        "target": {
+          "x": -60.3492,
+          "y": 80,
+          "z": -296.4769
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -60.3492,
+          "y": -96.4769,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.1667,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -60.3492,
+            "y": 80,
+            "z": -96.4769
+          },
+          "lookAt": {
+            "x": -60.3492,
+            "y": 80,
+            "z": -296.4769
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 12,
+        "position": {
+          "x": -56.2737,
+          "y": 80,
+          "z": -96.5291
+        },
+        "target": {
+          "x": -56.2737,
+          "y": 80,
+          "z": -296.5291
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -56.2737,
+          "y": -96.5291,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.1818,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -56.2737,
+            "y": 80,
+            "z": -96.5291
+          },
+          "lookAt": {
+            "x": -56.2737,
+            "y": 80,
+            "z": -296.5291
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 13,
+        "position": {
+          "x": -52.1981,
+          "y": 80,
+          "z": -96.5814
+        },
+        "target": {
+          "x": -52.1981,
+          "y": 80,
+          "z": -296.5814
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -52.1981,
+          "y": -96.5814,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.197,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -52.1981,
+            "y": 80,
+            "z": -96.5814
+          },
+          "lookAt": {
+            "x": -52.1981,
+            "y": 80,
+            "z": -296.5814
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 14,
+        "position": {
+          "x": -48.1226,
+          "y": 80,
+          "z": -96.6336
+        },
+        "target": {
+          "x": -48.1226,
+          "y": 80,
+          "z": -296.6336
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -48.1226,
+          "y": -96.6336,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.2121,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -48.1226,
+            "y": 80,
+            "z": -96.6336
+          },
+          "lookAt": {
+            "x": -48.1226,
+            "y": 80,
+            "z": -296.6336
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 15,
+        "position": {
+          "x": -44.0471,
+          "y": 80,
+          "z": -96.6858
+        },
+        "target": {
+          "x": -44.0471,
+          "y": 80,
+          "z": -296.6858
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -44.0471,
+          "y": -96.6858,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.2273,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -44.0471,
+            "y": 80,
+            "z": -96.6858
+          },
+          "lookAt": {
+            "x": -44.0471,
+            "y": 80,
+            "z": -296.6858
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 16,
+        "position": {
+          "x": -39.9715,
+          "y": 80,
+          "z": -96.7381
+        },
+        "target": {
+          "x": -39.9715,
+          "y": 80,
+          "z": -296.7381
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -39.9715,
+          "y": -96.7381,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.2424,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -39.9715,
+            "y": 80,
+            "z": -96.7381
+          },
+          "lookAt": {
+            "x": -39.9715,
+            "y": 80,
+            "z": -296.7381
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 17,
+        "position": {
+          "x": -35.896,
+          "y": 80,
+          "z": -96.7903
+        },
+        "target": {
+          "x": -35.896,
+          "y": 80,
+          "z": -296.7903
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -35.896,
+          "y": -96.7903,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.2576,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -35.896,
+            "y": 80,
+            "z": -96.7903
+          },
+          "lookAt": {
+            "x": -35.896,
+            "y": 80,
+            "z": -296.7903
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 18,
+        "position": {
+          "x": -31.8205,
+          "y": 80,
+          "z": -96.8425
+        },
+        "target": {
+          "x": -31.8205,
+          "y": 80,
+          "z": -296.8425
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -31.8205,
+          "y": -96.8425,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.2727,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -31.8205,
+            "y": 80,
+            "z": -96.8425
+          },
+          "lookAt": {
+            "x": -31.8205,
+            "y": 80,
+            "z": -296.8425
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 19,
+        "position": {
+          "x": -27.7449,
+          "y": 80,
+          "z": -96.8947
+        },
+        "target": {
+          "x": -27.7449,
+          "y": 80,
+          "z": -296.8947
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -27.7449,
+          "y": -96.8947,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.2879,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -27.7449,
+            "y": 80,
+            "z": -96.8947
+          },
+          "lookAt": {
+            "x": -27.7449,
+            "y": 80,
+            "z": -296.8947
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 20,
+        "position": {
+          "x": -23.6694,
+          "y": 80,
+          "z": -96.947
+        },
+        "target": {
+          "x": -23.6694,
+          "y": 80,
+          "z": -296.947
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -23.6694,
+          "y": -96.947,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.303,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -23.6694,
+            "y": 80,
+            "z": -96.947
+          },
+          "lookAt": {
+            "x": -23.6694,
+            "y": 80,
+            "z": -296.947
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 21,
+        "position": {
+          "x": -19.5939,
+          "y": 80,
+          "z": -96.9992
+        },
+        "target": {
+          "x": -19.5939,
+          "y": 80,
+          "z": -296.9992
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -19.5939,
+          "y": -96.9992,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.3182,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -19.5939,
+            "y": 80,
+            "z": -96.9992
+          },
+          "lookAt": {
+            "x": -19.5939,
+            "y": 80,
+            "z": -296.9992
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 22,
+        "position": {
+          "x": -15.5184,
+          "y": 80,
+          "z": -97.0514
+        },
+        "target": {
+          "x": -15.5184,
+          "y": 80,
+          "z": -297.0514
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -15.5184,
+          "y": -97.0514,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.3333,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -15.5184,
+            "y": 80,
+            "z": -97.0514
+          },
+          "lookAt": {
+            "x": -15.5184,
+            "y": 80,
+            "z": -297.0514
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 23,
+        "position": {
+          "x": -11.4428,
+          "y": 80,
+          "z": -97.1037
+        },
+        "target": {
+          "x": -11.4428,
+          "y": 80,
+          "z": -297.1037
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -11.4428,
+          "y": -97.1037,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.3485,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -11.4428,
+            "y": 80,
+            "z": -97.1037
+          },
+          "lookAt": {
+            "x": -11.4428,
+            "y": 80,
+            "z": -297.1037
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 24,
+        "position": {
+          "x": -7.3673,
+          "y": 80,
+          "z": -97.1559
+        },
+        "target": {
+          "x": -7.3673,
+          "y": 80,
+          "z": -297.1559
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -7.3673,
+          "y": -97.1559,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.3636,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -7.3673,
+            "y": 80,
+            "z": -97.1559
+          },
+          "lookAt": {
+            "x": -7.3673,
+            "y": 80,
+            "z": -297.1559
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 25,
+        "position": {
+          "x": -3.2918,
+          "y": 80,
+          "z": -97.2081
+        },
+        "target": {
+          "x": -3.2918,
+          "y": 80,
+          "z": -297.2081
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": -3.2918,
+          "y": -97.2081,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.3788,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": -3.2918,
+            "y": 80,
+            "z": -97.2081
+          },
+          "lookAt": {
+            "x": -3.2918,
+            "y": 80,
+            "z": -297.2081
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 26,
+        "position": {
+          "x": 0.7838,
+          "y": 80,
+          "z": -97.2603
+        },
+        "target": {
+          "x": 0.7838,
+          "y": 80,
+          "z": -297.2603
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": 0.7838,
+          "y": -97.2603,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.3939,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": 0.7838,
+            "y": 80,
+            "z": -97.2603
+          },
+          "lookAt": {
+            "x": 0.7838,
+            "y": 80,
+            "z": -297.2603
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 27,
+        "position": {
+          "x": 4.8593,
+          "y": 80,
+          "z": -97.3126
+        },
+        "target": {
+          "x": 4.8593,
+          "y": 80,
+          "z": -297.3126
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": 4.8593,
+          "y": -97.3126,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.4091,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": 4.8593,
+            "y": 80,
+            "z": -97.3126
+          },
+          "lookAt": {
+            "x": 4.8593,
+            "y": 80,
+            "z": -297.3126
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 28,
+        "position": {
+          "x": 8.9348,
+          "y": 80,
+          "z": -97.3648
+        },
+        "target": {
+          "x": 8.9348,
+          "y": 80,
+          "z": -297.3648
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": 8.9348,
+          "y": -97.3648,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.4242,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": 8.9348,
+            "y": 80,
+            "z": -97.3648
+          },
+          "lookAt": {
+            "x": 8.9348,
+            "y": 80,
+            "z": -297.3648
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 29,
+        "position": {
+          "x": 13.0103,
+          "y": 80,
+          "z": -97.417
+        },
+        "target": {
+          "x": 13.0103,
+          "y": 80,
+          "z": -297.417
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": 13.0103,
+          "y": -97.417,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.4394,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": 13.0103,
+            "y": 80,
+            "z": -97.417
+          },
+          "lookAt": {
+            "x": 13.0103,
+            "y": 80,
+            "z": -297.417
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 30,
+        "position": {
+          "x": 17.0859,
+          "y": 80,
+          "z": -97.4693
+        },
+        "target": {
+          "x": 17.0859,
+          "y": 80,
+          "z": -297.4693
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": 17.0859,
+          "y": -97.4693,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.4545,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": 17.0859,
+            "y": 80,
+            "z": -97.4693
+          },
+          "lookAt": {
+            "x": 17.0859,
+            "y": 80,
+            "z": -297.4693
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 31,
+        "position": {
+          "x": 21.1614,
+          "y": 80,
+          "z": -97.5215
+        },
+        "target": {
+          "x": 21.1614,
+          "y": 80,
+          "z": -297.5215
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": 21.1614,
+          "y": -97.5215,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.4697,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": 21.1614,
+            "y": 80,
+            "z": -97.5215
+          },
+          "lookAt": {
+            "x": 21.1614,
+            "y": 80,
+            "z": -297.5215
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 32,
+        "position": {
+          "x": 25.2369,
+          "y": 80,
+          "z": -97.5737
+        },
+        "target": {
+          "x": 25.2369,
+          "y": 80,
+          "z": -297.5737
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": 25.2369,
+          "y": -97.5737,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.4848,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": 25.2369,
+            "y": 80,
+            "z": -97.5737
+          },
+          "lookAt": {
+            "x": 25.2369,
+            "y": 80,
+            "z": -297.5737
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      },
+      {
+        "frame": 33,
+        "position": {
+          "x": 29.3125,
+          "y": 80,
+          "z": -97.626
+        },
+        "target": {
+          "x": 29.3125,
+          "y": 80,
+          "z": -297.626
+        },
+        "rotation": {
+          "x": 1.5708,
+          "y": 0,
+          "z": 0
+        },
+        "fov": 50,
+        "unreal_position": {
+          "x": 29.3125,
+          "y": -97.626,
+          "z": 80
+        },
+        "unreal_rotation": {
+          "roll": 0,
+          "pitch": -90.5,
+          "yaw": 0
+        },
+        "threejs_camera_data": {
+          "position": {
+            "x": 29.3125,
+            "y": 80,
+            "z": -97.626
+          },
+          "lookAt": {
+            "x": 29.3125,
+            "y": 80,
+            "z": -297.626
+          },
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "euler": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "fov": 50
+        }
+      }
+    ]
+  },
+  "threejs_camera": {
+    "position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 1.5708,
+      "y": 0,
+      "z": 0
+    },
+    "target": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "unreal_position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "unreal_rotation": {
+      "pitch": 0,
+      "yaw": 180,
+      "roll": 0
+    },
+    "fov": 60,
+    "near": 0.1,
+    "far": 450,
+    "_DEBUGFixApplied": "v4_add_unreal_keys"
+  },
+  "units": "cm",
+  "coordinate_system": "threejs_rh_y_up",
+  "target_coordinate_system": "unreal_lh_z_up",
+  "ambient_light": {
+    "intensity": 0.5
+  },
+  "directional_light": {
+    "intensity": 1.5,
+    "position": {
+      "x": 5,
+      "y": 10,
+      "z": 5
+    },
+    "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1
+    },
+    "target": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "cast_shadow": false,
+    "shadow_map_size": 512,
+    "shadow_bias": 0
+  },
+  "aspect_ratio": "16:9",
+  "render_quality": "4k",
+  "timestamp": 1773136198993,
+  "floor_plan_data": {
+    "vertices": [
+      {
+        "id": "v-1773062047921-s5yvpkds",
+        "type": "",
+        "prototype": "vertices",
+        "name": "Vertex",
+        "misc": {},
+        "selected": false,
+        "properties": {},
+        "visible": true,
+        "x": -481.931348602803,
+        "y": -481.931348602803,
+        "lines": [],
+        "areas": [],
+        "externalAreas": [
+          "ea-1773062047922-5r36p7tc"
+        ],
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "v-1773062047921-1nzkd9sl",
+        "type": "",
+        "prototype": "vertices",
+        "name": "Vertex",
+        "misc": {},
+        "selected": false,
+        "properties": {},
+        "visible": true,
+        "x": 481.931348602803,
+        "y": -481.931348602803,
+        "lines": [],
+        "areas": [],
+        "externalAreas": [
+          "ea-1773062047922-5r36p7tc"
+        ],
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "v-1773062047921-c6w5uxvj",
+        "type": "",
+        "prototype": "vertices",
+        "name": "Vertex",
+        "misc": {},
+        "selected": false,
+        "properties": {},
+        "visible": true,
+        "x": 481.931348602803,
+        "y": 481.931348602803,
+        "lines": [],
+        "areas": [],
+        "externalAreas": [
+          "ea-1773062047922-5r36p7tc"
+        ],
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "v-1773062047921-9mmkhs81",
+        "type": "",
+        "prototype": "vertices",
+        "name": "Vertex",
+        "misc": {},
+        "selected": false,
+        "properties": {},
+        "visible": true,
+        "x": -481.931348602803,
+        "y": 481.931348602803,
+        "lines": [],
+        "areas": [],
+        "externalAreas": [
+          "ea-1773062047922-5r36p7tc"
+        ],
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "v-1773062047921-sc6qeodl",
+        "type": "",
+        "prototype": "vertices",
+        "name": "Vertex",
+        "misc": {},
+        "selected": false,
+        "properties": {},
+        "visible": true,
+        "x": -152.4000737421463,
+        "y": -152.4000737421463,
+        "lines": [
+          "l-1773062047921-s0qww9aj",
+          "l-1773062047921-5yhiu2k7"
+        ],
+        "areas": [
+          "a-1773062047922-3huubndn"
+        ],
+        "externalAreas": [],
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "v-1773062047921-44h557rk",
+        "type": "",
+        "prototype": "vertices",
+        "name": "Vertex",
+        "misc": {},
+        "selected": false,
+        "properties": {},
+        "visible": true,
+        "x": 152.4000737421463,
+        "y": -152.4000737421463,
+        "lines": [
+          "l-1773062047921-5yhiu2k7",
+          "l-1773062047921-84r0afpz"
+        ],
+        "areas": [
+          "a-1773062047922-3huubndn"
+        ],
+        "externalAreas": [],
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "v-1773062047921-hyya02mg",
+        "type": "",
+        "prototype": "vertices",
+        "name": "Vertex",
+        "misc": {},
+        "selected": false,
+        "properties": {},
+        "visible": true,
+        "x": 152.4000737421463,
+        "y": 152.4000737421463,
+        "lines": [
+          "l-1773062047921-84r0afpz",
+          "l-1773062047921-3je9ts9i"
+        ],
+        "areas": [
+          "a-1773062047922-3huubndn"
+        ],
+        "externalAreas": [],
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "v-1773062047921-rljk7yc1",
+        "type": "",
+        "prototype": "vertices",
+        "name": "Vertex",
+        "misc": {},
+        "selected": false,
+        "properties": {},
+        "visible": true,
+        "x": -152.4000737421463,
+        "y": 152.4000737421463,
+        "lines": [
+          "l-1773062047921-3je9ts9i",
+          "l-1773062047921-s0qww9aj"
+        ],
+        "areas": [
+          "a-1773062047922-3huubndn"
+        ],
+        "externalAreas": [],
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      }
+    ],
+    "lines": [
+      {
+        "id": "l-1773062047921-5yhiu2k7",
+        "type": "wall",
+        "prototype": "lines",
+        "name": "Wall",
+        "misc": {
+          "_unitLength": "cm"
+        },
+        "selected": false,
+        "properties": {
+          "height": {
+            "length": 304.8
+          },
+          "thickness": {
+            "length": 22.86
+          }
+        },
+        "visible": true,
+        "vertices": [
+          "v-1773062047921-sc6qeodl",
+          "v-1773062047921-44h557rk"
+        ],
+        "holes": [],
+        "asset_urls": {
+          "inner": {
+            "fallback_color": "#ffffff",
+            "textures": null
+          },
+          "outer": {
+            "fallback_color": "#ffffff",
+            "textures": null
+          }
+        },
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "l-1773062047921-84r0afpz",
+        "type": "wall",
+        "prototype": "lines",
+        "name": "Wall",
+        "misc": {
+          "_unitLength": "cm"
+        },
+        "selected": false,
+        "properties": {
+          "height": {
+            "length": 304.8
+          },
+          "thickness": {
+            "length": 22.86
+          }
+        },
+        "visible": true,
+        "vertices": [
+          "v-1773062047921-44h557rk",
+          "v-1773062047921-hyya02mg"
+        ],
+        "holes": [],
+        "asset_urls": {
+          "inner": {
+            "fallback_color": "#ffffff",
+            "textures": null
+          },
+          "outer": {
+            "fallback_color": "#ffffff",
+            "textures": null
+          }
+        },
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "l-1773062047921-3je9ts9i",
+        "type": "wall",
+        "prototype": "lines",
+        "name": "Wall",
+        "misc": {
+          "_unitLength": "cm"
+        },
+        "selected": false,
+        "properties": {
+          "height": {
+            "length": 304.8
+          },
+          "thickness": {
+            "length": 22.86
+          }
+        },
+        "visible": true,
+        "vertices": [
+          "v-1773062047921-hyya02mg",
+          "v-1773062047921-rljk7yc1"
+        ],
+        "holes": [],
+        "asset_urls": {
+          "inner": {
+            "fallback_color": "#ffffff",
+            "textures": null
+          },
+          "outer": {
+            "fallback_color": "#ffffff",
+            "textures": null
+          }
+        },
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      },
+      {
+        "id": "l-1773062047921-s0qww9aj",
+        "type": "wall",
+        "prototype": "lines",
+        "name": "Wall",
+        "misc": {
+          "_unitLength": "cm"
+        },
+        "selected": false,
+        "properties": {
+          "height": {
+            "length": 304.8
+          },
+          "thickness": {
+            "length": 22.86
+          }
+        },
+        "visible": true,
+        "vertices": [
+          "v-1773062047921-rljk7yc1",
+          "v-1773062047921-sc6qeodl"
+        ],
+        "holes": [],
+        "asset_urls": {
+          "inner": {
+            "fallback_color": "#ffffff",
+            "textures": null
+          },
+          "outer": {
+            "fallback_color": "#ffffff",
+            "textures": null
+          }
+        },
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      }
+    ],
+    "holes": [],
+    "areas": [
+      {
+        "id": "a-1773062047922-3huubndn",
+        "type": "area",
+        "prototype": "areas",
+        "name": "Room",
+        "misc": {},
+        "selected": false,
+        "properties": {
+          "height": {
+            "length": 304.8
+          }
+        },
+        "visible": true,
+        "vertices": [
+          "v-1773062047921-sc6qeodl",
+          "v-1773062047921-44h557rk",
+          "v-1773062047921-hyya02mg",
+          "v-1773062047921-rljk7yc1"
+        ],
+        "holes": [],
+        "ceiling_properties": {
+          "isvisible": true,
+          "thickness": 0,
+          "height": 304.8,
+          "material": {
+            "color": "#ffffff",
+            "textureId": null,
+            "mapUrl": null,
+            "normalUrl": null,
+            "roughnessUrl": null,
+            "metalnessUrl": null,
+            "repeat": [
+              1,
+              1
+            ],
+            "rotation": 0,
+            "flipY": false
+          }
+        },
+        "floor_properties": {
+          "isvisible": true,
+          "thickness": 10,
+          "height": 0,
+          "material": {
+            "mapUrl": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+            "normalUrl": "",
+            "roughnessUrl": "",
+            "metalnessUrl": "",
+            "color": "#ffffff",
+            "aoUrl": "",
+            "emissionUrl": "",
+            "displacementUrl": "",
+            "repeat": [
+              1,
+              1
+            ],
+            "rotation": 0,
+            "flipY": false
+          }
+        },
+        "polygonPoints": [
+          {
+            "x": -140.9700737421463,
+            "y": -140.9700737421463
+          },
+          {
+            "x": 140.9700737421463,
+            "y": -140.9700737421463
+          },
+          {
+            "x": 140.9700737421463,
+            "y": 140.9700737421463
+          },
+          {
+            "x": -140.9700737421463,
+            "y": 140.9700737421463
+          }
+        ],
+        "area": 7.949024676346466,
+        "centroid": {
+          "x": 0,
+          "y": 0
+        },
+        "boundingBox": {
+          "minX": -152.4000737421463,
+          "maxX": 152.4000737421463,
+          "minY": -152.4000737421463,
+          "maxY": 152.4000737421463
+        },
+        "layerId": "layer-1",
+        "layerAltitude": 0
+      }
+    ],
+    "items": []
+  },
+  "day_render": true,
+  "night_render": false
+}

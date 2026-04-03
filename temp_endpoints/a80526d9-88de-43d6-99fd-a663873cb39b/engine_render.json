@@ -1,0 +1,162 @@
+{
+  "job_id": "a80526d9-88de-43d6-99fd-a663873cb39b",
+  "project_id": 2555,
+  "gallery_id": 243,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-03-02T02:08:09.332878",
+  "process_end_time": "2026-03-02T02:08:56.055836",
+  "total_duration_seconds": 46.723,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Country_Sofa/Country_Sofa_HP.glb",
+        "name": "Country_Sofa_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\97584631_Country_Sofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_LivingRoom_Floor/Tiling_LR_AmbientOcclusion.png",
+        "name": "Tiling_LR_AmbientOcclusion.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\1d787147_Tiling_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/IndoorPlants/Country_Plant/Country_Plant_HP.glb",
+        "name": "Country_Plant_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\e4e9adcf_Country_Plant_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/AC/Country_AC/Ac_HP.glb",
+        "name": "Ac_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\e4ef199f_Ac_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Doors/Open_Doors/ModernDoorOpen_HP/ModernDoorOpen_HP_high.glb",
+        "name": "ModernDoorOpen_HP_high.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\36f356d5_ModernDoorOpen_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_LivingRoom_Floor/Tiling_LR_BaseColor.png",
+        "name": "Tiling_LR_BaseColor.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\6343031a_Tiling_HR_Height.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/BedroomWindow_HP.glb",
+        "name": "BedroomWindow_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\0aa36263_BedroomWindow_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/Country_Frame/Country_Frame_HP.glb",
+        "name": "Country_Frame_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\5a3d2eb6_Country_Frame_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_LivingRoom_Floor/Tiling_LR_Height.png",
+        "name": "Tiling_LR_Height.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\e9272eb4_Tiling_HR_mortar.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Ceiling_Lamps/Country_Lamp/Country_Lamp_HP.glb",
+        "name": "Country_Lamp_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\44c8d7bf_Country_Lamp_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_LivingRoom_Floor/Tiling_LR_Normal.png",
+        "name": "Tiling_LR_Normal.png",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\b0cb7ea5_Tiling_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Cupboard/Country_Cupboard/Country_Cupboard_HP.glb",
+        "name": "Country_Cupboard_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\e66ea6cb_Country_Cupboard_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Country_Coffeetable1/Country_Coffeetable_HP.glb",
+        "name": "Country_Coffeetable_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\4400a3db_Country_Coffeetable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_LivingRoom_Floor/Tiling_LR_Roughness.png",
+        "name": "Tiling_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\b48d6163_Tiling_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Curtains/Nordic_Curtain/Nordic_Curtains_HP.glb",
+        "name": "Nordic_Curtains_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\97f16fd4_Nordic_Curtains_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/BookSelf/Country_Bookshelf/Country_BookSelf_HP.glb",
+        "name": "Country_BookSelf_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\b4843a75_Country_BookSelf_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/Country_Rug/Country_Rug_HP.glb",
+        "name": "Country_Rug_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\e136c1cb_Country_Rug_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dresser/Country_Dresser/Country_Drsser_HP.glb",
+        "name": "Country_Drsser_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\11373706_Country_Drsser_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Mirror/Country_Mirror/Country_mirror_HP.glb",
+        "name": "Country_mirror_HP.glb",
+        "local_path": "C:\\\\Zlendo2026\\\\4k_Unreal_Engine_v1 - godot\\\\asset_downloads\\60cef1f9_Country_mirror_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 19
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.125,
+    "glb_creation_time_seconds": 0.125,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-03-02T02:08:09.453400"
+    },
+    {
+      "step": "uploading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-03-02T02:08:51.953607"
+    }
+  ]
+}

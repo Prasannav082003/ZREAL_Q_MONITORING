@@ -1,0 +1,81 @@
+{
+  "job_id": "c16d7c71-bb6e-42bb-91ae-62dc504ca61e",
+  "project_id": 2472,
+  "gallery_id": 2617,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-02-11T22:53:58.450041",
+  "process_end_time": "2026-02-11T22:54:52.468485",
+  "total_duration_seconds": 54.018,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/AC/AC/AC_HP.glb",
+        "name": "AC_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\05ec5c07_AC_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Lamp/Nordic_StandingLamp/Nordic_StandingLamp_HP.glb",
+        "name": "Nordic_StandingLamp_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1\\asset_downloads\\1956c6a4_Nordic_StandingLamp_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 2
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.015,
+    "glb_creation_time_seconds": 6.969,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 44.125
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 37391564,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "asset_processing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-02-11T22:53:58.543693"
+    },
+    {
+      "step": "generating_glb",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-02-11T22:53:58.543693"
+    },
+    {
+      "step": "camera_lighting_setup",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.125,
+      "status_code": 200,
+      "timestamp": "2026-02-11T22:54:05.574645"
+    },
+    {
+      "step": "applying_camera",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.14,
+      "status_code": 200,
+      "timestamp": "2026-02-11T22:54:05.574645"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.156,
+      "status_code": 200,
+      "timestamp": "2026-02-11T22:54:05.606049"
+    }
+  ]
+}
