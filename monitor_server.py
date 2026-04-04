@@ -873,27 +873,40 @@ async def push_external_status_update(
         return
 
     payload_details = dict(details or {})
-    if job.estimated_wait_minutes is not None:
-        payload_details.setdefault("estimated_wait_minutes", job.estimated_wait_minutes)
-        payload_details.setdefault("estimated_eta_minutes", job.estimated_wait_minutes)
-    if job.estimated_wait_min_minutes is not None:
-        payload_details.setdefault("estimated_wait_min_minutes", job.estimated_wait_min_minutes)
-    if job.estimated_wait_max_minutes is not None:
-        payload_details.setdefault("estimated_wait_max_minutes", job.estimated_wait_max_minutes)
-    if job.estimated_duration_minutes is not None:
-        payload_details.setdefault("estimated_duration_minutes", job.estimated_duration_minutes)
-    if job.estimated_completion_minutes is not None:
-        payload_details.setdefault("estimated_completion_minutes", job.estimated_completion_minutes)
-    if job.estimated_duration_min_minutes is not None:
-        payload_details.setdefault("estimated_duration_min_minutes", job.estimated_duration_min_minutes)
-    if job.estimated_duration_max_minutes is not None:
-        payload_details.setdefault("estimated_duration_max_minutes", job.estimated_duration_max_minutes)
+
+    # For AI render jobs: the per-job ETA comes from Details (set by ai_render_worker).
+    # Do NOT overwrite it with job.estimated_wait_minutes which is the 4K queue ETA
+    # shared across all jobs — that's why all AI jobs showed the same ETA.
+    is_ai_job = _is_ai_render_type(job.type)
+    if not is_ai_job:
+        if job.estimated_wait_minutes is not None:
+            payload_details.setdefault("estimated_wait_minutes", job.estimated_wait_minutes)
+            payload_details.setdefault("estimated_eta_minutes", job.estimated_wait_minutes)
+        if job.estimated_wait_min_minutes is not None:
+            payload_details.setdefault("estimated_wait_min_minutes", job.estimated_wait_min_minutes)
+        if job.estimated_wait_max_minutes is not None:
+            payload_details.setdefault("estimated_wait_max_minutes", job.estimated_wait_max_minutes)
+        if job.estimated_duration_minutes is not None:
+            payload_details.setdefault("estimated_duration_minutes", job.estimated_duration_minutes)
+        if job.estimated_completion_minutes is not None:
+            payload_details.setdefault("estimated_completion_minutes", job.estimated_completion_minutes)
+        if job.estimated_duration_min_minutes is not None:
+            payload_details.setdefault("estimated_duration_min_minutes", job.estimated_duration_min_minutes)
+        if job.estimated_duration_max_minutes is not None:
+            payload_details.setdefault("estimated_duration_max_minutes", job.estimated_duration_max_minutes)
     if job.result and job.result.get("engine_name"):
         payload_details.setdefault("engine_name", job.result.get("engine_name"))
 
     eta_minutes = _eta_minutes_from_details(payload_details)
     display_message = message
-    if _is_ai_render_type(job.type) and status_name.lower() in {"queued", "processing", "in_progress"} and eta_minutes is not None:
+    # Only reformat if we have ETA data AND the message doesn't already contain
+    # the formatted ETA (prevents "Access granted, Access granted" duplication)
+    if (
+        _is_ai_render_type(job.type)
+        and status_name.lower() in {"queued", "processing", "in_progress"}
+        and eta_minutes is not None
+        and "Access granted" not in (message or "")
+    ):
         display_message = _format_ai_eta_message(eta_minutes)
 
     signature_payload = {
@@ -2121,6 +2134,8 @@ async def _poll_external_ai_render_engine() -> None:
                         external_ai_render_state.online = False
 
                 if not external_ai_render_state.online:
+                    # Tell ai_render_worker so new Free-user jobs go to local queue
+                    ai_render_worker.external_engine_online = False
                     render_lock_manager.unlock_host(external_host, external_lock_id)
                     await asyncio.sleep(AI_RENDER_POLL_INTERVAL)
                     continue
@@ -2137,7 +2152,7 @@ async def _poll_external_ai_render_engine() -> None:
                         jobs_list = data.get("jobs", [])
 
                         # Host-level mutual exclusion: lock host if external AI render is processing
-                        processing_jobs = [rjob for rjob in jobs_list if rjob.get("status") in ("processing", "waiting_for_engine")]
+                        processing_jobs = [rjob for rjob in jobs_list if rjob.get("status") == "processing"]
                         if processing_jobs:
                             if not render_lock_manager.is_host_busy(external_host):
                                 render_lock_manager.lock_host(external_host, external_lock_id)
@@ -2148,6 +2163,8 @@ async def _poll_external_ai_render_engine() -> None:
                             external_ai_render_state.online = True
                             external_ai_render_state.last_check = datetime.now()
                             external_ai_render_state.is_paused = data.get("is_paused", False)
+                            # Tell ai_render_worker engine is back online
+                            ai_render_worker.external_engine_online = True
 
                             remote_ids = set()
                             for rjob in jobs_list:
@@ -2337,7 +2354,7 @@ def get_status():
     
     # Mirror AI processing jobs into the active jobs list so dashboard displays them
     for jid, aj in ai_render_jobs.items():
-        if aj.get("status") in ("processing", "waiting_for_engine"):
+        if aj.get("status") == "processing":
             active_jobs_list.append({
                 "id": jid,
                 "type": aj.get("type", "ai_render"),
@@ -2385,7 +2402,28 @@ def get_status():
         "completed_count": completed_count,
         "failed_count": failed_count,
         "is_busy": is_monitor_paused, 
-        "queued_jobs": _get_priority_sorted_jobs(),
+        "queued_jobs": _get_priority_sorted_jobs() + [
+            {
+                "id": aj.get("job_id"),
+                "type": aj.get("display_type") or aj.get("type", "ai_render"),
+                "project_id": aj.get("project_id"),
+                "gallery_id": aj.get("gallery_id"),
+                "user_id": aj.get("user_id"),
+                "plan_id": aj.get("plan_id", 1),
+                "plan_name": aj.get("plan_name", "Free"),
+                "status": aj.get("status", "queued"),
+                "created_at": aj.get("queued_at"),
+                "started_at": aj.get("started_at"),
+                "estimated_wait_minutes": aj.get("estimated_wait_minutes"),
+                "estimated_eta_minutes": aj.get("estimated_eta_minutes"),
+                "result": {
+                    "progress": aj.get("progress", 0),
+                    "step": aj.get("current_step", "Queued"),
+                    "message": aj.get("message", "Waiting in AI queue...")
+                }
+            }
+            for aj in queued_ai_sorted
+        ],
         "engines": engine_statuses, 
         # --- AI Render Engine Section ---
         "ai_render_engine": {
@@ -2565,6 +2603,38 @@ async def receive_status_update(
             target_job = engine.active_job
             target_engine = engine
             break
+
+    # If Not Found in Unreal Engine monitors, check AI render job dictionaries
+    if not target_job:
+        with ai_render_worker.ai_queue_lock:
+            # Check both internal and external-mirrored AI job lists
+            ai_job_data = ai_render_worker.active_chatgpt_jobs.get(JobId) or ai_render_worker.active_convert_day_jobs.get(JobId)
+            if not ai_job_data:
+                ai_job_data = ai_render_jobs.get(JobId) or external_ai_render_jobs.get(JobId)
+            
+            if ai_job_data:
+                # Wrap AI job in a RenderJob-like object for push_external_status_update
+                target_job = RenderJob(
+                    id=JobId,
+                    type=ai_job_data.get("type", "ai_render"),
+                    project_id=int(ProjectId) if ProjectId else ai_job_data.get("project_id", 0),
+                    gallery_id=int(Id) if Id else ai_job_data.get("gallery_id", 0),
+                    user_id=int(UserId) if UserId else ai_job_data.get("user_id", 0),
+                    payload={},
+                    status=ai_job_data.get("status", "processing"),
+                    created_at=ai_job_data.get("queued_at") or datetime.now().isoformat(),
+                    plan_id=ai_job_data.get("plan_id", 1),
+                    plan_name=ai_job_data.get("plan_name", "Free")
+                )
+                # Sync results and other metadata
+                target_job.result = {
+                    "message": ai_job_data.get("message", ""),
+                    "progress": ai_job_data.get("progress", 0),
+                    "step": ai_job_data.get("current_step", ""),
+                    "image_url": ai_job_data.get("image_url") or ai_job_data.get("day_url")
+                }
+                # Preserve existing signature to avoid duplicate pushes
+                target_job.last_external_status_signature = ai_job_data.get("last_external_status_signature")
             
     if target_job:
         # Map numeric status code to text status
@@ -2595,7 +2665,9 @@ async def receive_status_update(
              target_job.result["message"] = FAILED_RENDER_MESSAGE
         else:
              if render_type_is_ai and eta_from_details is not None and target_job.status in {"queued", "processing"}:
-                 target_job.result["message"] = _format_ai_eta_message(eta_from_details)
+                 # Use ETA-formatted message but never double-append "Access granted"
+                 formatted = _format_ai_eta_message(eta_from_details)
+                 target_job.result["message"] = formatted
              else:
                  target_job.result["message"] = StatusMessage or Step or "Processing update received"
 
@@ -2619,12 +2691,26 @@ async def receive_status_update(
             push_external_status_update(
                 target_job,
                 status_name=target_job.status,
-                step=Step or "processing",
-                progress=int(Progress) if Progress else 0,
+                step=Step or target_job.result.get("step", "processing"),
+                progress=int(Progress) if Progress else target_job.result.get("progress", 0),
                 message=target_job.result["message"],
                 details=extra_details,
             )
         )
+        
+        # If this was an AI job, mirror the final signature back to the dictionary to avoid duplicates
+        if render_type_is_ai:
+            with ai_render_worker.ai_queue_lock:
+                ai_job_data = ai_render_worker.active_chatgpt_jobs.get(JobId) or ai_render_worker.active_convert_day_jobs.get(JobId)
+                if not ai_job_data:
+                    ai_job_data = ai_render_jobs.get(JobId) or external_ai_render_jobs.get(JobId)
+                if ai_job_data:
+                    ai_job_data["last_external_status_signature"] = target_job.last_external_status_signature
+                    # Also update mirrored status/progress if it came from an external update
+                    ai_job_data["status"] = target_job.status
+                    ai_job_data["progress"] = target_job.result["progress"]
+                    ai_job_data["message"] = target_job.result["message"]
+                    ai_job_data["current_step"] = Step or target_job.result.get("step")
             
     return {"status": "received"}
 

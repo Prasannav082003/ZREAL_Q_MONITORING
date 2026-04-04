@@ -61,6 +61,15 @@ EXTERNAL_API_KEY: str = os.getenv("API_KEY", "").strip()
 USE_EXTERNAL_API_KEY: bool = os.getenv("USE_API_KEY", "false").lower() in {"1", "true", "yes"}
 STATUS_API_KEY_HEADER: str = os.getenv("STATUS_API_KEY_HEADER", "ZRealtyServiceApiKey").strip()
 
+# Internal monitor status-update endpoint.
+# ai_render_worker posts here instead of directly to the customer API,
+# so the monitor is the single sender and "Access granted" is never doubled.
+MONITOR_PORT: int = int(os.getenv("MONITOR_PORT", "8000"))
+MONITOR_STATUS_URL: str = os.getenv(
+    "MONITOR_STATUS_URL",
+    f"http://localhost:{MONITOR_PORT}/api/status-update"
+)
+
 
 def _normalize_fallback_engine_url(raw_url: str) -> str:
     normalized = (raw_url or "").strip().rstrip("/")
@@ -120,6 +129,10 @@ active_convert_day_jobs: Dict[str, Dict[str, Any]] = {}
 external_forwarding_queue: queue.Queue = queue.Queue()
 is_paused: bool = False
 is_shutting_down: bool = False
+
+# Set by monitor_server when it polls the external engine health.
+# When False, Free-user jobs are queued locally instead of waiting forever.
+external_engine_online: bool = True  # optimistic default until first poll
 
 
 # ── FastAPI Router ─────────────────────────────────────────────────────────────
@@ -203,8 +216,15 @@ def _send_status(
     details: Optional[Dict] = None,
     estimated_eta_minutes: Optional[float] = None,
 ):
-    """Push a status update to the external callback endpoint."""
-    if not CALLBACK_API_URL:
+    """
+    Push a status update to the monitor's /api/status-update endpoint (internal).
+    The monitor is the single sender to the customer API — this prevents:
+      - Double delivery to the customer API
+      - Duplicate "Access granted" in the message
+      - All jobs showing the same ETA
+    Falls back to posting directly to CALLBACK_API_URL if MONITOR_STATUS_URL is unreachable.
+    """
+    if not MONITOR_STATUS_URL and not CALLBACK_API_URL:
         return
     code_map = {"processing": 1, "queued": 1, "completed": 2, "failed": 4, "error": 4}
     payload = {
@@ -212,6 +232,8 @@ def _send_status(
         "ProjectId": str(project_id),
         "Id": str(gallery_id),
         "RenderType": render_type,
+        # Send the raw ETA message without "Access granted" — monitor_server will
+        # format it correctly via _format_ai_eta_message before sending to customer API
         "StatusMessage": message,
         "Status": code_map.get(status_text.lower(), 1),
         "JobId": job_id,
@@ -230,7 +252,28 @@ def _send_status(
         payload_details.setdefault("estimated_wait_minutes", estimated_eta_minutes)
     if payload_details:
         payload["Details"] = json.dumps(payload_details)
+
+    # Post to internal monitor endpoint (no auth header needed — it's localhost)
+    target_url = MONITOR_STATUS_URL
     headers = {}
+    try:
+        resp = requests.post(
+            target_url,
+            data=payload,
+            files={"UploadImage": (None, "")},
+            headers=headers,
+            verify=False,
+            timeout=10,
+        )
+        if resp.status_code not in (200, 201, 202):
+            logger.warning(f"Monitor status-update returned {resp.status_code} for job {job_id}: {resp.text[:200]}")
+        return
+    except Exception as exc:
+        logger.warning(f"Monitor status-update unreachable for job {job_id}: {exc}. Falling back to direct callback.")
+
+    # Fallback: post directly to customer API if monitor is unreachable
+    if not CALLBACK_API_URL:
+        return
     if USE_EXTERNAL_API_KEY and EXTERNAL_API_KEY:
         headers[STATUS_API_KEY_HEADER] = EXTERNAL_API_KEY
     try:
@@ -243,9 +286,9 @@ def _send_status(
             timeout=30,
         )
         if resp.status_code not in (200, 201, 202):
-            logger.warning(f"Callback returned {resp.status_code}: {resp.text[:200]}")
+            logger.warning(f"Direct callback returned {resp.status_code}: {resp.text[:200]}")
     except Exception as exc:
-        logger.warning(f"Callback failed for job {job_id}: {exc}")
+        logger.warning(f"Direct callback also failed for job {job_id}: {exc}")
 
 
 def _ai_display_type(job_type: str) -> str:
@@ -710,7 +753,20 @@ def _external_forwarding_worker_thread():
 
                 logger.info(f"Retrying forward for job {job_id} to {url}")
                 resp = requests.post(url, params=params, files=files, headers=headers, timeout=60.0)
-                
+
+                # If external engine went offline while we were waiting, we now KEEP it in the external queue
+                # as requested by the user, instead of falling back to the default local AI engine.
+                if not external_engine_online:
+                    logger.warning(f"External engine OFFLINE for job {job_id}. Waiting in forwarding queue...")
+                    with ai_queue_lock:
+                        target_dict = active_chatgpt_jobs if job["type"] == "chatgpt_day_night" else active_convert_day_jobs
+                        if job_id in target_dict:
+                            target_dict[job_id]["status"] = "queued"
+                            target_dict[job_id]["current_step"] = "queued"
+                            target_dict[job_id]["message"] = "External engine offline. Queued (Waiting for engine to come online...)"
+                    time.sleep(30)
+                    continue
+
                 if resp.status_code in (200, 202):
                     ext_data = resp.json()
                     ext_eta = ext_data.get("estimated_eta_minutes")
@@ -890,7 +946,8 @@ async def convert_day(
     # Pro/Pro Plus users (PlanId 2, 3) -> Always Local AI
     
     if plan_id == 1 and FALLBACK_AI_RENDER_ENGINE_URL:
-        logger.info(f"Free user detected ({plan_name}). Routing to External AI Queue.")
+        status_msg = "OFFLINE" if not external_engine_online else "ONLINE"
+        logger.info(f"Free user detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
         
         job_id = str(uuid.uuid4())
         input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
@@ -901,7 +958,7 @@ async def convert_day(
             # Dynamic queue ETA based on forwarding queue and fallback API
             estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(max(0, external_forwarding_queue.qsize()))
             active_convert_day_jobs[job_id] = {
-                "status": "waiting_for_engine",
+                "status": "queued",
                 "display_type": _ai_display_type("convert_day"),
                 "project_id": project_id,
                 "gallery_id": gallery_id,
@@ -912,7 +969,7 @@ async def convert_day(
                 "queued_at": datetime.now().isoformat(),
                 "progress": 0,
                 "message": _customer_eta_message(estimated_eta_minutes),
-                "current_step": "waiting_for_engine",
+                "current_step": "queued",
                 "details": {"routing": "external_queue"},
                 "estimated_eta_minutes": estimated_eta_minutes,
                 "estimated_wait_minutes": estimated_eta_minutes,
@@ -928,21 +985,26 @@ async def convert_day(
             "input_path": input_path,
             "type": "convert_day"
         })
+
+        # Send initial status update with ETA to the monitor to ensure forwarding to customer API
+        _send_status(project_id, gallery_id, user_id, job_id, 
+                     "queued", "queued", 0, _customer_eta_message(estimated_eta_minutes),
+                     render_type="sd_airender",
+                     estimated_eta_minutes=estimated_eta_minutes,
+                     details={"routing": "external_queue"})
         
         return JSONResponse(status_code=202, content={
             "success": True,
             "message": _customer_eta_message(estimated_eta_minutes),
             "job_id": job_id,
-            "status": "waiting_for_engine"
-            ,
+            "status": "queued",
             "estimated_eta_minutes": estimated_eta_minutes,
             "estimated_wait_minutes": estimated_eta_minutes,
         })
 
-
     elif plan_id in [2, 3] or plan_id > 3:
         logger.info(f"Premium user detected ({plan_name}). Routing to Local ChatGPT AI.")
-    elif is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL:
+    elif is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL and external_engine_online:
         logger.info(f"Local AI busy. Forwarding job to fallback.")
         resp = await forward_to_fallback("convert-day/", project_id, gallery_id, user_id, image.filename, contents)
         if resp is not None and resp.status_code in [200, 202]:
@@ -1046,7 +1108,8 @@ async def convert_day_night(
 
     # Routing Logic (Same as convert-day)
     if plan_id == 1 and FALLBACK_AI_RENDER_ENGINE_URL:
-        logger.info(f"Free user detected ({plan_name}). Routing to External AI Queue.")
+        status_msg = "OFFLINE" if not external_engine_online else "ONLINE"
+        logger.info(f"Free user detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
         
         job_id = str(uuid.uuid4())
         input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
@@ -1056,7 +1119,7 @@ async def convert_day_night(
         with ai_queue_lock:
             estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(max(0, external_forwarding_queue.qsize()))
             active_chatgpt_jobs[job_id] = {
-                "status": "waiting_for_engine",
+                "status": "queued",
                 "display_type": _ai_display_type("chatgpt_day_night"),
                 "project_id": project_id,
                 "gallery_id": gallery_id,
@@ -1067,7 +1130,7 @@ async def convert_day_night(
                 "queued_at": datetime.now().isoformat(),
                 "progress": 0,
                 "message": _customer_eta_message(estimated_eta_minutes),
-                "current_step": "waiting_for_engine",
+                "current_step": "queued",
                 "details": {"routing": "external_queue"},
                 "estimated_eta_minutes": estimated_eta_minutes,
                 "estimated_wait_minutes": estimated_eta_minutes,
@@ -1083,21 +1146,26 @@ async def convert_day_night(
             "input_path": input_path,
             "type": "chatgpt_day_night"
         })
+
+        # Send initial status update with ETA to the monitor to ensure forwarding to customer API
+        _send_status(project_id, gallery_id, user_id, job_id, 
+                     "queued", "queued", 0, _customer_eta_message(estimated_eta_minutes),
+                     render_type="CHATGPT_DAY_NIGHT",
+                     estimated_eta_minutes=estimated_eta_minutes,
+                     details={"routing": "external_queue"})
         
         return JSONResponse(status_code=202, content={
             "success": True,
             "message": _customer_eta_message(estimated_eta_minutes),
             "job_id": job_id,
-            "status": "waiting_for_engine"
-            ,
+            "status": "queued",
             "estimated_eta_minutes": estimated_eta_minutes,
             "estimated_wait_minutes": estimated_eta_minutes,
         })
 
-
     elif plan_id in [2, 3] or plan_id > 3:
         logger.info(f"Premium user detected ({plan_name}). Routing to Local ChatGPT AI.")
-    elif is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL:
+    elif is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL and external_engine_online:
         logger.info(f"Local AI busy. Forwarding job to fallback.")
         resp = await forward_to_fallback("convert-day-night/", project_id, gallery_id, user_id, image.filename, contents)
         if resp is not None and resp.status_code in [200, 202]:
