@@ -1,0 +1,18 @@
+Job ID: 2e517ee4-2cea-420f-8f40-964c80476777
+Type: image
+Project ID: 3053
+Gallery ID: 3542
+User ID: 0
+Subscription: Free (ID: 1)
+Queued At: 2026-04-03T15:35:08.490749
+Started At: -
+Completed At: -
+Status: queued
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 0%
+Message: 
+Current Step: 

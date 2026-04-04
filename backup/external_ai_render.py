@@ -1,5 +1,6 @@
 import io
 import json
+import math
 import os
 import queue
 import sys
@@ -75,6 +76,9 @@ API_KEY = os.getenv("API_KEY", "")
 # Keep the callback payload aligned with flow.py because the remote API
 # appears to validate project/gallery rows by RenderType as well.
 STATUS_RENDER_TYPE = os.getenv("AI_RENDER_TYPE", "CHATGPT_CONVERT_DAY")
+AI_RENDER_QUEUE_SLOT_SECONDS = float(os.getenv("AI_RENDER_QUEUE_SLOT_SECONDS", "30"))
+AI_RENDER_RENDER_SECONDS = float(os.getenv("AI_RENDER_RENDER_SECONDS", "30"))
+AI_RENDER_MINIMUM_REMAINING_SECONDS = float(os.getenv("AI_RENDER_MINIMUM_REMAINING_SECONDS", "1"))
 
 PROMPT_PARTS = [
     "photorealistic interior photograph of the same room, convert the given 3D render into a realistic photo, realistic lighting, global illumination, natural shadows, DSLR interior photography",
@@ -206,11 +210,50 @@ def _get_database_status() -> dict[str, Any]:
 
 
 def _refresh_queue_positions_locked() -> None:
-    queued_position = 1
-    for job_id, job_info in active_ai_render_jobs.items():
-        if job_info.get("status") == "queued":
-            job_info["queue_position"] = queued_position
-            queued_position += 1
+    processing_count = sum(1 for job_info in active_ai_render_jobs.values() if job_info.get("status") == "processing")
+    queued_jobs = [
+        (job_id, job_info)
+        for job_id, job_info in active_ai_render_jobs.items()
+        if job_info.get("status") in ("queued", "waiting_for_engine", "forwarded")
+    ]
+    queued_jobs.sort(key=lambda item: item[1].get("queued_at") or "")
+
+    queue_position = processing_count + 1
+    for _, job_info in queued_jobs:
+        job_info["queue_position"] = queue_position
+        estimated_eta_minutes = _estimate_eta_minutes(0, queue_position)
+        job_info["estimated_eta_minutes"] = estimated_eta_minutes
+        job_info["estimated_wait_minutes"] = estimated_eta_minutes
+        job_info["message"] = _eta_message(estimated_eta_minutes)
+        queue_position += 1
+
+
+def _estimate_eta_minutes(progress: int, queue_position: int = 1) -> float:
+    if progress <= 0:
+        remaining_seconds = max(
+            AI_RENDER_MINIMUM_REMAINING_SECONDS,
+            queue_position * AI_RENDER_RENDER_SECONDS,
+        )
+    else:
+        remaining_seconds = max(
+            AI_RENDER_MINIMUM_REMAINING_SECONDS,
+            (100.0 - float(progress)) / 100.0 * AI_RENDER_RENDER_SECONDS,
+        )
+    return round(remaining_seconds / 60.0, 1)
+
+
+def _eta_message(eta_minutes: float) -> str:
+    if eta_minutes >= 60:
+        hours = round(eta_minutes / 60.0, 1)
+        return f"Your render will be ready in {hours} hrs, Access granted"
+
+    eta_seconds = max(1, int(round(eta_minutes * 60.0)))
+    if eta_seconds < 60:
+        return f"Your render will be ready in {eta_seconds} sec, Access granted"
+
+    minutes = max(1, math.ceil(eta_seconds / 60.0))
+    unit = "min" if minutes == 1 else "mins"
+    return f"Your render will be ready in {minutes} {unit}, Access granted"
 
 
 def _headers_for_callback() -> dict[str, str]:
@@ -804,6 +847,14 @@ async def ai_render(
     input_path = INPUT_DIR / f"{job_id}_{Path(image.filename).stem}.png"
     output_path = OUTPUT_DIR / f"{job_id}_render.png"
     input_path.write_bytes(file_bytes)
+    processing_count = sum(1 for job in active_ai_render_jobs.values() if job.get("status") == "processing")
+    waiting_count = sum(
+        1
+        for job in active_ai_render_jobs.values()
+        if job.get("status") in ("queued", "waiting_for_engine", "forwarded")
+    )
+    initial_queue_position = processing_count + waiting_count + 1
+    initial_eta_minutes = _estimate_eta_minutes(0, initial_queue_position)
 
     with queue_lock:
         active_ai_render_jobs[job_id] = {
@@ -814,14 +865,18 @@ async def ai_render(
             "user_email": current_user.email,
             "queued_at": datetime.now().isoformat(),
             "progress": 0,
-            "message": "Job queued for AI render.",
+            "message": _eta_message(initial_eta_minutes),
             "current_step": "queued",
             "input_filename": image.filename,
             "output_filename": output_path.name,
-            "queue_position": ai_render_queue.qsize() + 1,
+            "queue_position": initial_queue_position,
         }
         _refresh_queue_positions_locked()
         queue_position = active_ai_render_jobs[job_id]["queue_position"]
+        estimated_eta_minutes = _estimate_eta_minutes(0, queue_position)
+        active_ai_render_jobs[job_id]["estimated_eta_minutes"] = estimated_eta_minutes
+        active_ai_render_jobs[job_id]["estimated_wait_minutes"] = estimated_eta_minutes
+        active_ai_render_jobs[job_id]["message"] = _eta_message(estimated_eta_minutes)
 
     job_data = {
         "job_id": job_id,
@@ -845,18 +900,26 @@ async def ai_render(
         status="queued",
         step="queued",
         progress=0,
-        message="AI render job queued successfully.",
+        message=_eta_message(estimated_eta_minutes),
+        estimated_eta_minutes=estimated_eta_minutes,
+        details={
+            "queue_position": queue_position,
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
+        },
     )
 
     accepted_response = {
         "success": True,
-        "message": "AI render job queued successfully.",
+        "message": _eta_message(estimated_eta_minutes),
         "job_id": job_id,
         "status": "queued",
         "ProjectId": project_id,
         "Id": id,
         "UserId": user_id,
         "queue_position": queue_position,
+        "estimated_eta_minutes": estimated_eta_minutes,
+        "estimated_wait_minutes": estimated_eta_minutes,
     }
 
     _save_request_log(

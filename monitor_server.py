@@ -36,6 +36,10 @@ from matplotlib.backends.backend_pdf import PdfPages
 from app.database import models, session
 from app.routers import auth as auth_router
 
+# --- Shared Services ---
+from app.services.lock_manager import render_lock_manager
+from app.services.ai_queue_intelligence import ai_queue_intelligence
+
 # Load configuration
 load_dotenv()
 
@@ -824,6 +828,38 @@ def _callback_url_for_job(job: RenderJob) -> str:
     return VIDEO_UPLOAD_API_URL if job.type.lower() == "video" else UPLOAD_API_URL
 
 
+def _is_ai_render_type(render_type: str) -> bool:
+    normalized = (render_type or "").strip().lower()
+    return "chatgpt" in normalized or "ai" in normalized or "sd_" in normalized
+
+
+def _format_ai_eta_message(eta_minutes: float) -> str:
+    if eta_minutes >= 60:
+        return f"Your render will be ready in {round(eta_minutes / 60.0, 1)} hrs, Access granted"
+
+    eta_seconds = max(1, int(round(eta_minutes * 60.0)))
+    if eta_seconds < 60:
+        return f"Your render will be ready in {eta_seconds} sec, Access granted"
+
+    minutes = max(1, int((eta_seconds + 59) // 60))
+    unit = "min" if minutes == 1 else "mins"
+    return f"Your render will be ready in {minutes} {unit}, Access granted"
+
+
+def _eta_minutes_from_details(details: Optional[Dict[str, Any]]) -> Optional[float]:
+    if not details:
+        return None
+    for key in ("estimated_eta_minutes", "estimated_wait_minutes"):
+        value = details.get(key)
+        if value is None:
+            continue
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
 async def push_external_status_update(
     job: RenderJob,
     status_name: str,
@@ -839,6 +875,7 @@ async def push_external_status_update(
     payload_details = dict(details or {})
     if job.estimated_wait_minutes is not None:
         payload_details.setdefault("estimated_wait_minutes", job.estimated_wait_minutes)
+        payload_details.setdefault("estimated_eta_minutes", job.estimated_wait_minutes)
     if job.estimated_wait_min_minutes is not None:
         payload_details.setdefault("estimated_wait_min_minutes", job.estimated_wait_min_minutes)
     if job.estimated_wait_max_minutes is not None:
@@ -854,21 +891,22 @@ async def push_external_status_update(
     if job.result and job.result.get("engine_name"):
         payload_details.setdefault("engine_name", job.result.get("engine_name"))
 
+    eta_minutes = _eta_minutes_from_details(payload_details)
+    display_message = message
+    if _is_ai_render_type(job.type) and status_name.lower() in {"queued", "processing", "in_progress"} and eta_minutes is not None:
+        display_message = _format_ai_eta_message(eta_minutes)
+
     signature_payload = {
         "status": status_name.lower(),
         "step": step,
         "progress": progress,
-        "message": message,
+        "message": display_message,
         "details": payload_details,
     }
     signature = json.dumps(signature_payload, sort_keys=True, default=str)
     if job.last_external_status_signature == signature:
         return
     job.last_external_status_signature = signature
-
-    display_message = message
-    # Removed URL appending to message per user request
-
 
     form_payload = {
         "UserId": str(job.user_id),
@@ -1606,12 +1644,15 @@ class EngineMonitor:
                         await asyncio.sleep(POLL_INTERVAL_ERROR)
                         continue
 
-                    # 1. Check queue
-                    if job_queue.empty():
-                        await asyncio.sleep(POLL_INTERVAL_IDLE)
-                        continue
-                    
                     # 2. Get Job (Queue is not empty and Engine is Online)
+                    engine_host = render_lock_manager.get_hostname(self.url)
+                    
+                    # GPU Mutual Exclusion Check
+                    if render_lock_manager.is_host_busy(engine_host):
+                        # Host busy with another render (AI or 4K)
+                        await asyncio.sleep(5)
+                        continue
+
                     try:
                         # PriorityQueue returns (priority, counter, job) tuple
                         p_tuple = job_queue.get_nowait()
@@ -1625,6 +1666,9 @@ class EngineMonitor:
                     except asyncio.QueueEmpty:
                         await asyncio.sleep(1)
                         continue
+
+                    # Mark GPU as busy BEFORE dispatching
+                    render_lock_manager.lock_host(engine_host, job.id)
 
                     self.active_job = job
                     job.status = "processing"
@@ -1683,6 +1727,7 @@ class EngineMonitor:
                                 details={"engine_name": self.name, "event": "mock_completed"},
                             )
                         )
+                        render_lock_manager.unlock_host(engine_host, job.id)
                         await asyncio.sleep(1)
                         continue
 
@@ -1721,6 +1766,7 @@ class EngineMonitor:
                             queue_counter += 1
                             await job_queue.put((priority, queue_counter, job))
                             await refresh_queue_intelligence("dispatch_retry")
+                            render_lock_manager.unlock_host(engine_host, job.id)
                             continue
                         
                         if response.status_code in [200, 202]:
@@ -1851,6 +1897,7 @@ class EngineMonitor:
                         )
                     
                     finally:
+                        render_lock_manager.unlock_host(engine_host, job.id)
                         if job.status not in ["queued", "processing"]:
                             queue_intelligence.record_terminal_job(job)
                             job_history.append(job)
@@ -1882,6 +1929,10 @@ class AiRenderEngineMonitor:
         self.is_paused = False
         self.last_check = datetime.min
         self.logger = logging.getLogger("AI_Render_Monitor")
+
+        # GPU host lock coordination for shared engine usage
+        self.host = render_lock_manager.get_hostname(self.url)
+        self.current_lock_id: Optional[str] = None
 
     async def _headers(self) -> Dict[str, str]:
         headers: Dict[str, str] = {}
@@ -1928,6 +1979,10 @@ class AiRenderEngineMonitor:
                         self.online = False
 
                     if not self.online:
+                        if self.current_lock_id:
+                            render_lock_manager.unlock_host(self.host, self.current_lock_id)
+                            self.current_lock_id = None
+
                         with ai_render_lock:
                             global ai_render_engine_online, ai_render_engine_last_check
                             ai_render_engine_online = False
@@ -1948,6 +2003,17 @@ class AiRenderEngineMonitor:
                             data = queue_res.json()
                             self.is_paused = data.get("is_paused", False)
                             jobs_list = data.get("jobs", [])
+
+                            # Host-level mutual exclusion: if AI engine has an active processing job,
+                            # lock the host so 4K engine monitors don’t dispatch to the same host.
+                            processing_jobs = [rjob for rjob in jobs_list if rjob.get("status") in ("processing", "waiting_for_engine")]
+                            if processing_jobs:
+                                if not render_lock_manager.is_host_busy(self.host):
+                                    self.current_lock_id = f"ai-render-{self.host}"
+                                    render_lock_manager.lock_host(self.host, self.current_lock_id)
+                            elif self.current_lock_id:
+                                render_lock_manager.unlock_host(self.host, self.current_lock_id)
+                                self.current_lock_id = None
 
                             with ai_render_lock:
                                 ai_render_engine_online = True
@@ -2019,6 +2085,9 @@ async def _poll_external_ai_render_engine() -> None:
     logger_ext = logging.getLogger("AI_Render_External_Mirror")
     logger_ext.info(f"External AI render mirror started. Engine at: {EXTERNAL_AI_RENDER_ENGINE_URL}")
 
+    external_host = render_lock_manager.get_hostname(EXTERNAL_AI_RENDER_ENGINE_URL)
+    external_lock_id = f"ai-render-external-{external_host}"
+
     headers: Dict[str, str] = {}
     if EXTERNAL_AI_RENDER_ENGINE_API_KEY:
         headers["X-API-Key"] = EXTERNAL_AI_RENDER_ENGINE_API_KEY
@@ -2052,6 +2121,7 @@ async def _poll_external_ai_render_engine() -> None:
                         external_ai_render_state.online = False
 
                 if not external_ai_render_state.online:
+                    render_lock_manager.unlock_host(external_host, external_lock_id)
                     await asyncio.sleep(AI_RENDER_POLL_INTERVAL)
                     continue
 
@@ -2065,6 +2135,14 @@ async def _poll_external_ai_render_engine() -> None:
                     if queue_res.status_code == 200:
                         data = queue_res.json()
                         jobs_list = data.get("jobs", [])
+
+                        # Host-level mutual exclusion: lock host if external AI render is processing
+                        processing_jobs = [rjob for rjob in jobs_list if rjob.get("status") in ("processing", "waiting_for_engine")]
+                        if processing_jobs:
+                            if not render_lock_manager.is_host_busy(external_host):
+                                render_lock_manager.lock_host(external_host, external_lock_id)
+                        else:
+                            render_lock_manager.unlock_host(external_host, external_lock_id)
 
                         with external_ai_render_lock:
                             external_ai_render_state.online = True
@@ -2232,6 +2310,28 @@ def get_status():
         })
 
         
+    # Estimate AI job wait/ETA in /status for dashboard parity with 4K engine
+    all_ai_jobs = list(ai_render_jobs.values()) + list(external_ai_render_jobs.values())
+    processing_ai_count = sum(1 for j in all_ai_jobs if j.get("status") == "processing")
+    queued_ai_jobs = [j for j in all_ai_jobs if j.get("status") in ("queued", "waiting_for_engine", "forwarded")]
+    queued_ai_sorted = sorted(queued_ai_jobs, key=lambda j: j.get("queued_at") or "")
+    for idx, j in enumerate(queued_ai_sorted):
+        estimated = ai_queue_intelligence.estimate_eta_minutes(processing_ai_count + idx)
+        j["estimated_wait_minutes"] = estimated
+        j["estimated_eta_minutes"] = estimated
+
+    for j in all_ai_jobs:
+        if j.get("status") == "processing":
+            progress = float(j.get("progress", 0) or 0)
+            avg_sec = ai_queue_intelligence.get_average_duration()
+            if progress <= 0:
+                remaining_seconds = avg_sec
+            else:
+                remaining_seconds = max(1.0, (100.0 - progress) / 100.0 * avg_sec)
+            estimated = round(remaining_seconds / 60.0, 1)
+            j["estimated_wait_minutes"] = estimated
+            j["estimated_eta_minutes"] = estimated
+
     # Aggregate active jobs for listing (including AI renders for "Current Process" box)
     active_jobs_list = [e.active_job for e in engines if e.active_job]
     
@@ -2247,6 +2347,8 @@ def get_status():
                 "plan_id": aj.get("plan_id", 1),
                 "plan_name": aj.get("plan_name", "Free"),
                 "status": aj.get("status"),
+                "estimated_wait_minutes": aj.get("estimated_wait_minutes"),
+                "estimated_eta_minutes": aj.get("estimated_eta_minutes") or aj.get("estimated_wait_minutes"),
                 "result": {
                     "progress": aj.get("progress", 0),
                     "step": aj.get("current_step", "Processing"),
@@ -2266,6 +2368,8 @@ def get_status():
                 "plan_id": aj.get("plan_id", 1),
                 "plan_name": aj.get("plan_name", "Free"),
                 "status": "processing",
+                "estimated_wait_minutes": aj.get("estimated_wait_minutes"),
+                "estimated_eta_minutes": aj.get("estimated_eta_minutes") or aj.get("estimated_wait_minutes"),
                 "result": {
                     "progress": aj.get("progress", 0),
                     "step": aj.get("current_step", "Processing"),
@@ -2296,6 +2400,7 @@ def get_status():
             "external_last_check": external_ai_render_state.last_check.isoformat() if external_ai_render_state.last_check != datetime.min else None,
             "is_paused": ai_render_worker.is_paused,
             "jobs_count": len(ai_render_jobs) + (len(external_ai_render_jobs) if 'external_ai_render_jobs' in globals() else 0),
+            "busy_hosts": render_lock_manager.get_all_busy_hosts()
         },
     }
 
@@ -2447,6 +2552,9 @@ async def receive_status_update(
         except json.JSONDecodeError:
             pass
 
+    eta_from_details = _eta_minutes_from_details(parsed_details)
+    render_type_is_ai = _is_ai_render_type(RenderType)
+
     # 1. Update in-memory job if active
     # Find which engine is running this job
     target_job = None
@@ -2486,7 +2594,10 @@ async def receive_status_update(
 
              target_job.result["message"] = FAILED_RENDER_MESSAGE
         else:
-             target_job.result["message"] = StatusMessage or Step or "Processing update received"
+             if render_type_is_ai and eta_from_details is not None and target_job.status in {"queued", "processing"}:
+                 target_job.result["message"] = _format_ai_eta_message(eta_from_details)
+             else:
+                 target_job.result["message"] = StatusMessage or Step or "Processing update received"
 
         # Merge parsed details with engine name
         extra_details = parsed_details or {}
@@ -2599,18 +2710,52 @@ def get_ai_render_status():
     completed_count = sum(1 for j in jobs_snapshot if j.get("status") == "completed")
     failed_count = sum(1 for j in jobs_snapshot if j.get("status") == "failed")
 
+    ai_jobs_data = []
+    # queue position computed by get_all_jobs_snapshot now, keep fallback for any missing
+    processing_job_count = sum(1 for job in jobs_snapshot if job.get("status") == "processing")
+    for job in jobs_snapshot:
+        raw_type = job.get("type", "ai_render")
+        is_premium = (raw_type == "chatgpt_day_night")
+
+        # ensure ETA exists for all jobs
+        estimated_eta = job.get("estimated_eta_minutes")
+        if estimated_eta is None:
+            if job.get("status") in ("queued", "waiting_for_engine", "forwarded"):
+                queue_position = job.get("queue_position", 0)
+                jobs_ahead = max(0, processing_job_count + max(0, queue_position - 1))
+                estimated_eta = ai_queue_intelligence.estimate_eta_minutes(jobs_ahead)
+            elif job.get("status") == "processing":
+                progress = float(job.get("progress", 0) or 0)
+                avg_sec = ai_queue_intelligence.get_average_duration()
+                remaining_seconds = avg_sec if progress <= 0 else max(1.0, (100.0 - progress) / 100.0 * avg_sec)
+                estimated_eta = round(remaining_seconds / 60.0, 1)
+            else:
+                estimated_eta = 0.0
+
+        source = job.get("queue_source", "Local Engine" if not job.get("external_job_id") else "External Fallback")
+
+        enriched_job = {
+            **job,
+            "is_premium": is_premium,
+            "estimated_eta_minutes": estimated_eta,
+            "estimated_wait_minutes": estimated_eta,
+            "queue_source": source,
+            "display_priority": "Premium" if is_premium else "Standard"
+        }
+        ai_jobs_data.append(enriched_job)
+
     return {
         "engine_online": True,  # Embedded — always online when monitor is running
         "engine_url": "embedded://ai-render-worker",
-        "engine_last_check": datetime.now().isoformat(),
-        "is_paused": ai_render_worker.is_paused,
-        "use_chatgpt": ai_render_worker.USE_CHATGPT,
-        "total_jobs": len(jobs_snapshot),
+        "engine_name": "Embedded AI Engine",
         "queued": queued_count,
         "processing": processing_count,
         "completed": completed_count,
         "failed": failed_count,
-        "jobs": jobs_snapshot,
+        "is_paused": ai_render_worker.is_paused,
+        "jobs": ai_jobs_data,
+        "ai_avg_duration_seconds": ai_queue_intelligence.get_average_duration(),
+        "busy_hosts": render_lock_manager.get_all_busy_hosts()
     }
 
 
@@ -2668,6 +2813,25 @@ def get_ai_render_status_merged():
     failed_count = sum(1 for j in jobs_snapshot if j.get("status") == "failed")
 
 
+    # Ensure merged jobs have estimated ETA for front-end display (route brother to /ai-render-status)
+    merged_jobs_with_eta = []
+    processing_job_count = sum(1 for job in jobs_snapshot if job.get("status") == "processing")
+    for job in jobs_snapshot:
+        eta = job.get("estimated_eta_minutes")
+        if eta is None:
+            if job.get("status") in ("queued", "waiting_for_engine", "forwarded"):
+                position = job.get("queue_position", 0)
+                jobs_ahead = max(0, processing_job_count + max(0, position - 1))
+                eta = ai_queue_intelligence.estimate_eta_minutes(jobs_ahead)
+            elif job.get("status") == "processing":
+                progress = float(job.get("progress", 0) or 0)
+                avg_sec = ai_queue_intelligence.get_average_duration()
+                remaining_seconds = avg_sec if progress <= 0 else max(1.0, (100.0 - progress) / 100.0 * avg_sec)
+                eta = round(remaining_seconds / 60.0, 1)
+            else:
+                eta = 0.0
+        merged_jobs_with_eta.append({**job, "estimated_eta_minutes": eta, "estimated_wait_minutes": eta})
+
     return {
         "engine_online": embedded_online or external_online,
         "local_engine_online": embedded_online,
@@ -2678,12 +2842,12 @@ def get_ai_render_status_merged():
         "external_engine_last_check": external_last_check.isoformat() if external_last_check != datetime.min else None,
         "is_paused": embedded_paused or external_paused,
         "use_chatgpt": ai_render_worker.USE_CHATGPT,
-        "total_jobs": len(jobs_snapshot),
+        "total_jobs": len(merged_jobs_with_eta),
         "queued": queued_count,
         "processing": processing_count,
         "completed": completed_count,
         "failed": failed_count,
-        "jobs": jobs_snapshot,
+        "jobs": merged_jobs_with_eta,
     }
 
 

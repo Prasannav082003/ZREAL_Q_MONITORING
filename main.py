@@ -23,6 +23,7 @@ import glob
 from app.database import models, session
 from app.services import auth_service
 from app.services.render_logger import RenderLogger
+from app.services.lock_manager import render_lock_manager
 from threading import Lock, Thread
 import queue
 import signal
@@ -196,6 +197,14 @@ def render_queue_worker():
             job_id = job_data['job_id']
             job_type = job_data['type']  # 'image' or 'video'
             
+            # GPU Mutual Exclusion Check - prevent concurrent renders with AI render
+            local_host = "localhost"  # Main render worker is always local to this process
+            if render_lock_manager.is_host_busy(local_host):
+                # Host busy with AI render, put job back and wait
+                render_queue.put(job_data)
+                time.sleep(5)
+                continue
+            
             # Update job status to processing
             with queue_lock:
                 if job_id in active_jobs:
@@ -212,6 +221,9 @@ def render_queue_worker():
             print(f"{'='*80}\n")
             
             try:
+                # Lock the GPU for this render
+                render_lock_manager.lock_host(local_host, job_id)
+                
                 # Execute the appropriate simulated render function
                 print(f"👉 Starting simulated {job_type} render for Job {job_id}")
                 
@@ -261,6 +273,8 @@ def render_queue_worker():
                 print(f"\n{COLOR_RED}❌ Job {job_id} failed: {str(e)}{COLOR_RESET}\n")
             
             finally:
+                # Unlock the GPU
+                render_lock_manager.unlock_host(local_host, job_id)
                 # Mark task as done in queue
                 render_queue.task_done()
             

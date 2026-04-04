@@ -1,5 +1,6 @@
 import io
 import json
+import math
 import os
 import queue
 import sys
@@ -75,6 +76,32 @@ API_KEY = os.getenv("API_KEY", "")
 # Keep the callback payload aligned with flow.py because the remote API
 # appears to validate project/gallery rows by RenderType as well.
 STATUS_RENDER_TYPE = os.getenv("AI_RENDER_TYPE", "CHATGPT_CONVERT_DAY")
+AI_RENDER_QUEUE_SLOT_SECONDS = float(os.getenv("AI_RENDER_QUEUE_SLOT_SECONDS", "30"))
+# Default render time in seconds. Set AI_RENDER_RENDER_SECONDS in .env to your real render time.
+# This is used only until enough jobs complete to build a rolling average.
+AI_RENDER_RENDER_SECONDS = float(os.getenv("AI_RENDER_RENDER_SECONDS", "120"))
+AI_RENDER_MINIMUM_REMAINING_SECONDS = float(os.getenv("AI_RENDER_MINIMUM_REMAINING_SECONDS", "1"))
+
+# Rolling average of actual render durations (self-calibrating ETA)
+_render_duration_samples: list[float] = []
+_render_duration_lock = threading.Lock()
+_RENDER_SAMPLE_SIZE = 15
+
+
+def _record_render_duration(seconds: float) -> None:
+    """Record a completed render duration to improve future ETA estimates."""
+    with _render_duration_lock:
+        _render_duration_samples.append(seconds)
+        if len(_render_duration_samples) > _RENDER_SAMPLE_SIZE:
+            _render_duration_samples.pop(0)
+
+
+def _get_avg_render_seconds() -> float:
+    """Returns rolling average render time, falling back to env default."""
+    with _render_duration_lock:
+        if not _render_duration_samples:
+            return AI_RENDER_RENDER_SECONDS
+        return sum(_render_duration_samples) / len(_render_duration_samples)
 
 PROMPT_PARTS = [
     "photorealistic interior photograph of the same room, convert the given 3D render into a realistic photo, realistic lighting, global illumination, natural shadows, DSLR interior photography",
@@ -206,17 +233,63 @@ def _get_database_status() -> dict[str, Any]:
 
 
 def _refresh_queue_positions_locked() -> None:
-    queued_position = 1
-    for job_id, job_info in active_ai_render_jobs.items():
-        if job_info.get("status") == "queued":
-            job_info["queue_position"] = queued_position
-            queued_position += 1
+    processing_count = sum(1 for job_info in active_ai_render_jobs.values() if job_info.get("status") == "processing")
+    queued_jobs = [
+        (job_id, job_info)
+        for job_id, job_info in active_ai_render_jobs.items()
+        if job_info.get("status") in ("queued", "waiting_for_engine", "forwarded")
+    ]
+    queued_jobs.sort(key=lambda item: item[1].get("queued_at") or "")
+
+    queue_position = processing_count + 1
+    for _, job_info in queued_jobs:
+        job_info["queue_position"] = queue_position
+        estimated_eta_minutes = _estimate_eta_minutes(0, queue_position)
+        job_info["estimated_eta_minutes"] = estimated_eta_minutes
+        job_info["estimated_wait_minutes"] = estimated_eta_minutes
+        job_info["message"] = _eta_message(estimated_eta_minutes)
+        queue_position += 1
 
 
 def _headers_for_callback() -> dict[str, str]:
     if USE_API_KEY and API_KEY:
         return {"ZRealtyServiceApiKey": API_KEY}
     return {}
+
+
+def _estimate_eta_minutes(progress: int, queue_position: int = 1) -> float:
+    """
+    Estimate remaining time for AI render callbacks.
+    Uses rolling average of completed render times when available,
+    falling back to AI_RENDER_RENDER_SECONDS env default.
+    queue_position: 1 = next to run, 2 = one job ahead, etc.
+    """
+    avg = _get_avg_render_seconds()
+    if progress <= 0:
+        remaining_seconds = max(
+            AI_RENDER_MINIMUM_REMAINING_SECONDS,
+            queue_position * avg,
+        )
+    else:
+        remaining_seconds = max(
+            AI_RENDER_MINIMUM_REMAINING_SECONDS,
+            (100.0 - float(progress)) / 100.0 * avg,
+        )
+    return round(remaining_seconds / 60.0, 1)
+
+
+def _eta_message(eta_minutes: float) -> str:
+    if eta_minutes >= 60:
+        hours = round(eta_minutes / 60.0, 1)
+        return f"Your render will be ready in {hours} hrs, Access granted"
+
+    eta_seconds = max(1, int(round(eta_minutes * 60.0)))
+    if eta_seconds < 60:
+        return f"Your render will be ready in {eta_seconds} sec, Access granted"
+
+    minutes = max(1, math.ceil(eta_seconds / 60.0))
+    unit = "min" if minutes == 1 else "mins"
+    return f"Your render will be ready in {minutes} {unit}, Access granted"
 
 
 def _resize_for_generation(image: Image.Image, max_size: int = AI_RENDER_MAX_INPUT_SIZE) -> Image.Image:
@@ -377,6 +450,7 @@ def _send_status_update(
     message: str,
     image_url: Optional[str] = None,
     details: Optional[dict[str, Any]] = None,
+    estimated_eta_minutes: Optional[float] = None,
 ) -> bool:
     if not endpoint_url:
         return False
@@ -408,8 +482,12 @@ def _send_status_update(
 
     if image_url:
         payload["ImageUrl"] = image_url
-    if details:
-        payload["Details"] = json.dumps(details)
+    payload_details = dict(details or {})
+    if estimated_eta_minutes is not None:
+        payload_details.setdefault("estimated_eta_minutes", estimated_eta_minutes)
+        payload_details.setdefault("estimated_wait_minutes", estimated_eta_minutes)
+    if payload_details:
+        payload["Details"] = json.dumps(payload_details)
 
     try:
         print(f"\n{'='*60}\nSENDING STATUS UPDATE\n{'='*60}")
@@ -486,11 +564,15 @@ def _background_ai_render_task(job_data: dict[str, Any]) -> None:
                 active_ai_render_jobs[job_id]["status"] = "processing"
                 active_ai_render_jobs[job_id]["started_at"] = datetime.now().isoformat()
                 active_ai_render_jobs[job_id]["progress"] = 20
-                active_ai_render_jobs[job_id]["message"] = "AI render started."
+                eta_minutes = _estimate_eta_minutes(20)
+                active_ai_render_jobs[job_id]["estimated_eta_minutes"] = eta_minutes
+                active_ai_render_jobs[job_id]["estimated_wait_minutes"] = eta_minutes
+                active_ai_render_jobs[job_id]["message"] = _eta_message(eta_minutes)
                 active_ai_render_jobs[job_id]["current_step"] = "rendering"
                 active_ai_render_jobs[job_id]["queue_position"] = 0
                 _refresh_queue_positions_locked()
 
+        eta_minutes = _estimate_eta_minutes(20)
         _send_status_update(
             endpoint_url=CALLBACK_API_URL,
             project_id=project_id,
@@ -500,7 +582,13 @@ def _background_ai_render_task(job_data: dict[str, Any]) -> None:
             status="processing",
             step="rendering",
             progress=20,
-            message="AI render is processing your image.",
+            message=_eta_message(eta_minutes),
+            estimated_eta_minutes=eta_minutes,
+            details={
+                "estimated_eta_minutes": eta_minutes,
+                "estimated_wait_minutes": eta_minutes,
+                "progress_note": "rendering",
+            },
         )
 
         source_image = Image.open(input_path).convert("RGB")
@@ -511,9 +599,13 @@ def _background_ai_render_task(job_data: dict[str, Any]) -> None:
         with queue_lock:
             if job_id in active_ai_render_jobs:
                 active_ai_render_jobs[job_id]["progress"] = 80
-                active_ai_render_jobs[job_id]["message"] = "Uploading rendered image to cloud storage."
+                eta_minutes = _estimate_eta_minutes(80)
+                active_ai_render_jobs[job_id]["estimated_eta_minutes"] = eta_minutes
+                active_ai_render_jobs[job_id]["estimated_wait_minutes"] = eta_minutes
+                active_ai_render_jobs[job_id]["message"] = _eta_message(eta_minutes)
                 active_ai_render_jobs[job_id]["current_step"] = "uploading"
 
+        eta_minutes = _estimate_eta_minutes(80)
         _send_status_update(
             endpoint_url=CALLBACK_API_URL,
             project_id=project_id,
@@ -523,7 +615,13 @@ def _background_ai_render_task(job_data: dict[str, Any]) -> None:
             status="processing",
             step="uploading",
             progress=80,
-            message="Rendered image is being uploaded to blob storage.",
+            message=_eta_message(eta_minutes),
+            estimated_eta_minutes=eta_minutes,
+            details={
+                "estimated_eta_minutes": eta_minutes,
+                "estimated_wait_minutes": eta_minutes,
+                "progress_note": "uploading",
+            },
         )
 
         blob_url = _upload_to_blob_storage(output_path, blob_container=AI_RENDER_BLOB_CONTAINER)
@@ -629,7 +727,14 @@ def _ai_render_queue_worker() -> None:
                 job_data = ai_render_queue.get(timeout=1)
             except queue.Empty:
                 continue
+            render_start = time.monotonic()
             _background_ai_render_task(job_data)
+            render_duration = time.monotonic() - render_start
+            # Only record duration for jobs that actually completed (not failed)
+            with queue_lock:
+                job_info = active_ai_render_jobs.get(job_data.get("job_id", ""), {})
+                if job_info.get("status") == "completed":
+                    _record_render_duration(render_duration)
             ai_render_queue.task_done()
         except Exception as exc:
             print(f"{COLOR_RED}AI render worker error: {exc}{COLOR_RESET}")
@@ -804,6 +909,14 @@ async def ai_render(
     input_path = INPUT_DIR / f"{job_id}_{Path(image.filename).stem}.png"
     output_path = OUTPUT_DIR / f"{job_id}_render.png"
     input_path.write_bytes(file_bytes)
+    processing_count = sum(1 for job in active_ai_render_jobs.values() if job.get("status") == "processing")
+    waiting_count = sum(
+        1
+        for job in active_ai_render_jobs.values()
+        if job.get("status") in ("queued", "waiting_for_engine", "forwarded")
+    )
+    initial_queue_position = processing_count + waiting_count + 1
+    initial_eta_minutes = _estimate_eta_minutes(0, initial_queue_position)
 
     with queue_lock:
         active_ai_render_jobs[job_id] = {
@@ -814,14 +927,18 @@ async def ai_render(
             "user_email": current_user.email,
             "queued_at": datetime.now().isoformat(),
             "progress": 0,
-            "message": "Job queued for AI render.",
+            "message": _eta_message(initial_eta_minutes),
             "current_step": "queued",
             "input_filename": image.filename,
             "output_filename": output_path.name,
-            "queue_position": ai_render_queue.qsize() + 1,
+            "queue_position": initial_queue_position,
         }
         _refresh_queue_positions_locked()
         queue_position = active_ai_render_jobs[job_id]["queue_position"]
+        estimated_eta_minutes = _estimate_eta_minutes(0, queue_position)
+        active_ai_render_jobs[job_id]["estimated_eta_minutes"] = estimated_eta_minutes
+        active_ai_render_jobs[job_id]["estimated_wait_minutes"] = estimated_eta_minutes
+        active_ai_render_jobs[job_id]["message"] = _eta_message(estimated_eta_minutes)
 
     job_data = {
         "job_id": job_id,
@@ -845,18 +962,26 @@ async def ai_render(
         status="queued",
         step="queued",
         progress=0,
-        message="AI render job queued successfully.",
+        message=_eta_message(estimated_eta_minutes),
+        estimated_eta_minutes=estimated_eta_minutes,
+        details={
+            "queue_position": queue_position,
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
+        },
     )
 
     accepted_response = {
         "success": True,
-        "message": "AI render job queued successfully.",
+        "message": _eta_message(estimated_eta_minutes),
         "job_id": job_id,
         "status": "queued",
         "ProjectId": project_id,
         "Id": id,
         "UserId": user_id,
         "queue_position": queue_position,
+        "estimated_eta_minutes": estimated_eta_minutes,
+        "estimated_wait_minutes": estimated_eta_minutes,
     }
 
     _save_request_log(

@@ -95,6 +95,10 @@ function App() {
   }
 
   const filteredJobs = allJobs.filter(job => {
+    // Only show 4K render jobs (image/video), exclude default/other types
+    const isValidType = job.type === 'image' || job.type === 'video';
+    if (!isValidType) return false;
+    
     if (filterStatus === 'ALL') return true;
     if (filterStatus === 'QUEUED') return job.status?.toLowerCase() === 'queued';
     if (filterStatus === 'PROCESSING') return job.status?.toLowerCase() === 'processing';
@@ -105,12 +109,16 @@ function App() {
 
   // --- AI Render Jobs ---
   const aiJobs = aiRenderData?.jobs || [];
+  const premiumAiJobs = aiJobs.filter(j => j.is_premium);
+  const standardAiJobs = aiJobs.filter(j => !j.is_premium);
+
   const aiQueued = aiRenderData?.queued || 0;
   const aiProcessing = aiRenderData?.processing || 0;
   const aiCompleted = aiRenderData?.completed || 0;
   const aiFailed = aiRenderData?.failed || 0;
   const aiEngineOnline = aiRenderData?.engine_online || false;
   const aiIsPaused = aiRenderData?.is_paused || false;
+  const aiAvgDuration = aiRenderData?.ai_avg_duration_seconds || 180;
 
   const normalizeDetails = (value) => {
     if (!value) return null;
@@ -126,6 +134,13 @@ function App() {
   };
 
   const isUrl = (value) => typeof value === 'string' && /^https?:\/\//i.test(value);
+
+  const formatAiEta = (minutes) => {
+    if (minutes === null || minutes === undefined || Number.isNaN(Number(minutes))) return '?';
+    const totalSeconds = Math.max(1, Math.round(Number(minutes) * 60));
+    if (totalSeconds < 60) return `${totalSeconds} sec`;
+    return `${Math.max(1, Math.ceil(totalSeconds / 60))}m`;
+  };
 
   const getAiJobTypeLabel = (job) => {
     const rawType = (job?.display_type || job?.type || '').toString().toLowerCase();
@@ -281,6 +296,116 @@ function App() {
       {/* ============================================ */}
       {/* AI RENDER ENGINE SECTION (Separate Flag)     */}
       {/* ============================================ */}
+      {/* ============================================ */}
+      {/* PREMIUM RENDER ENGINE SECTION                */}
+      {/* ============================================ */}
+      {showAiRender && premiumAiJobs.length > 0 && (
+        <div className="premium-render-section" style={{ marginBottom: '2rem' }}>
+          <div className="history-section" style={{ borderColor: '#d97706', background: 'rgba(217, 119, 6, 0.03)' }}>
+            <div className="section-header">
+              <div className="section-title" style={{ color: '#d97706' }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                Premium Render Engine — ChatGPT (Day/Night)
+                <span className="premium-badge" style={{
+                  background: 'rgba(217, 119, 6, 0.15)',
+                  color: '#d97706',
+                  padding: '0.15rem 0.5rem',
+                  borderRadius: '6px',
+                  fontSize: '0.7rem',
+                  fontWeight: 800,
+                  marginLeft: '0.5rem',
+                  border: '1px solid rgba(217, 119, 6, 0.3)'
+                }}>
+                  PREMIUM
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+                  Avg: {Math.round(aiAvgDuration / 60)}m | Active: {premiumAiJobs.filter(j => j.status === 'processing').length}
+                </div>
+              </div>
+            </div>
+
+            <div className="table-container">
+              <table className="jobs-table">
+                <thead>
+                  <tr>
+                    <th>Job ID</th>
+                    <th>Type</th>
+                    <th>Project Info</th>
+                    <th>Status</th>
+                    <th>Progress / Step</th>
+                    <th>Queue Location</th>
+                    <th>ETA</th>
+                    <th>Started</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {premiumAiJobs.map(job => (
+                    <tr key={job.job_id} className="premium-render-row" style={{ background: 'rgba(217, 119, 6, 0.02)' }}>
+                      <td className="id-cell">{(job.job_id || '').substring(0, 8)}...</td>
+                      <td>
+                        <span className="type-badge" style={{ background: 'rgba(217, 119, 6, 0.1)', color: '#d97706', border: '1px solid rgba(217, 119, 6, 0.2)' }}>
+                          {getAiJobTypeLabel(job)}
+                        </span>
+                      </td>
+                      <td>
+                        <div style={{ fontWeight: 600 }}>P: {job.project_id || 0}</div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>G: {job.gallery_id || 0}</div>
+                      </td>
+                      <td>
+                        <span className={`status-cell status-${(job.status || '').toUpperCase()}`}>
+                          {(job.status || '').toUpperCase()}
+                        </span>
+                      </td>
+                      <td className="progress-col">
+                        <div className="progress-bar-wrapper">
+                          <div
+                            className="progress-bar-fill"
+                            style={{
+                              width: `${job.status === 'completed' ? 100 : (job.progress || 0)}%`,
+                              background: job.status === 'failed' ? 'var(--error-color)' : 'linear-gradient(90deg, #d97706, #f59e0b)'
+                            }}
+                          ></div>
+                          <span className="progress-percentage" style={{ color: '#d97706' }}>
+                            {job.status === 'completed' ? 100 : (job.progress || 0)}%
+                          </span>
+                        </div>
+                        <div className="step-text" style={{ color: 'var(--text-secondary)' }}>
+                          {job.message || job.current_step}
+                        </div>
+                      </td>
+                      <td>
+                        <span style={{ fontSize: '0.75rem', color: job.queue_source?.includes('External') ? '#f43f5e' : '#10b981' }}>
+                          {job.queue_source || 'Local Engine'}
+                        </span>
+                      </td>
+                      <td style={{ fontWeight: 600, color: '#f59e0b' }}>
+                        {job.status === 'queued' || job.status === 'waiting_for_engine' ? formatAiEta(job.estimated_eta_minutes) : '-'}
+                      </td>
+                      <td style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                        {job.started_at ? new Date(job.started_at).toLocaleTimeString([], { hour12: false }) : '-'}
+                      </td>
+                      <td>
+                        <button className="btn-details" style={{ borderColor: '#d97706', color: '#d97706' }} onClick={() => setSelectedAiJob(job)}>
+                          Details
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================ */}
+      {/* STANDARD AI RENDER ENGINE SECTION            */}
+      {/* ============================================ */}
       {showAiRender && (
         <div className="ai-render-section" style={{ marginBottom: '2rem' }}>
           <div className="history-section" style={{ borderColor: 'rgba(168, 85, 247, 0.3)' }}>
@@ -293,7 +418,7 @@ function App() {
                   <path d="M12 15v4" />
                   <path d="M8 19h8" />
                 </svg>
-                AI Render Engine — Day/Night Conversion
+                AI Render Engine — SD Conversion
                 <span className="ai-render-badge" style={{
                   background: aiEngineOnline ? 'rgba(168, 85, 247, 0.15)' : 'rgba(239, 68, 68, 0.15)',
                   color: aiEngineOnline ? '#a855f7' : '#ef4444',
@@ -328,22 +453,23 @@ function App() {
                     <th>Job ID</th>
                     <th>Type</th>
                     <th>Project Info</th>
-                    <th>Subscription</th>
                     <th>Status</th>
                     <th>Progress / Step</th>
+                    <th>Queue Location</th>
+                    <th>ETA</th>
                     <th>Started</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {aiJobs.length === 0 ? (
+                  {standardAiJobs.length === 0 ? (
                     <tr>
-                      <td colSpan="7" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)' }}>
-                        {aiEngineOnline ? 'No active AI render jobs' : 'AI Render Engine is offline'}
+                      <td colSpan="9" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)' }}>
+                        {aiEngineOnline ? 'No active SD render jobs' : 'AI Render Engine is offline'}
                       </td>
                     </tr>
                   ) : (
-                    aiJobs.map(job => (
+                    standardAiJobs.map(job => (
                       <tr key={job.job_id} className="ai-render-row">
                         <td className="id-cell">{(job.job_id || '').substring(0, 8)}...</td>
                         <td>
@@ -352,10 +478,6 @@ function App() {
                         <td>
                           <div style={{ fontWeight: 600 }}>P: {job.project_id || 0}</div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>G: {job.gallery_id || 0}</div>
-                        </td>
-                        <td>
-                          <div style={{ fontWeight: 600, color: '#a855f7' }}>{job.plan_name || 'Free'}</div>
-                          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>ID: {job.plan_id || 1}</div>
                         </td>
                         <td>
                           <span className={`status-cell status-${(job.status || '').toUpperCase()}`}>
@@ -383,6 +505,14 @@ function App() {
                           }}>
                             {job.message || job.current_step || (job.status === 'queued' ? 'In queue...' : 'Processing...')}
                           </div>
+                        </td>
+                        <td>
+                          <span style={{ fontSize: '0.75rem', color: job.queue_source?.includes('External') ? '#f43f5e' : '#10b981' }}>
+                            {job.queue_source || 'Local Engine'}
+                          </span>
+                        </td>
+                        <td style={{ fontWeight: 600, color: '#a855f7' }}>
+                        {job.status === 'queued' || job.status === 'waiting_for_engine' ? formatAiEta(job.estimated_eta_minutes) : '-'}
                         </td>
                         <td style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
                           {job.started_at ? new Date(job.started_at).toLocaleTimeString([], { hour12: false }) : '-'}
@@ -437,7 +567,11 @@ function App() {
                 <tr key={job.id}>
                   <td className="id-cell">{job.id.substring(0, 8)}...</td>
                   <td>
-                    <span className="type-badge">{job.type || 'render'}</span>
+                    <span className="type-badge">
+                      {job.type === 'image' ? '4K Render' : 
+                       job.type === 'video' ? '4K Video' : 
+                       (job.type || 'render')}
+                    </span>
                   </td>
                   <td>
                     <div style={{ fontWeight: 600 }}>P: {job.project_id || 0}</div>

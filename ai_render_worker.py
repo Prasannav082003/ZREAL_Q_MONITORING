@@ -15,6 +15,7 @@ All configuration is read from the project .env via AI_* prefixed variables.
 
 import os
 import base64
+import math
 import uuid
 import time
 import json
@@ -31,6 +32,10 @@ from urllib.parse import urlparse, urlunparse
 from fastapi import APIRouter, UploadFile, File, Query, HTTPException
 from fastapi.responses import JSONResponse
 
+# --- Shared Services ---
+from app.services.lock_manager import render_lock_manager
+from app.services.ai_queue_intelligence import ai_queue_intelligence
+
 # ── Logging ──────────────────────────────────────────────────────────────────
 logger = logging.getLogger("AI_Render_Worker")
 
@@ -44,8 +49,13 @@ if NUM_IMAGES not in (1, 2):
 OPENAI_API_KEY: str = os.getenv("AI_OPENAI_API_KEY", "").strip()
 AZURE_STORAGE_CONNECTION_STRING: str = os.getenv("AI_AZURE_STORAGE_CONNECTION_STRING", "").strip('"').strip()
 AZURE_CONTAINER_NAME: str = os.getenv("AI_AZURE_CONTAINER_NAME", "ai-images").strip()
-CALLBACK_API_URL: str = os.getenv("AI_CALLBACK_API_URL", "").strip()
-UPLOAD_API_URL: str = os.getenv("AI_CALLBACK_API_URL", "").strip()  # same endpoint
+CALLBACK_API_URL: str = (
+    os.getenv("AI_CALLBACK_API_URL", "").strip()
+    or os.getenv("UPLOAD_API_URL", "").strip()
+    or os.getenv("VIDEO_UPLOAD_API_URL", "").strip()
+)
+UPLOAD_API_URL: str = os.getenv("UPLOAD_API_URL", "").strip()
+VIDEO_UPLOAD_API_URL: str = os.getenv("VIDEO_UPLOAD_API_URL", "").strip()
 OUTPUT_DIR: str = os.path.abspath(os.getenv("AI_OUTPUT_DIR", "ai_render_output"))
 EXTERNAL_API_KEY: str = os.getenv("API_KEY", "").strip()
 USE_EXTERNAL_API_KEY: bool = os.getenv("USE_API_KEY", "false").lower() in {"1", "true", "yes"}
@@ -74,6 +84,11 @@ FALLBACK_AI_RENDER_ENGINE_URL: str = _normalize_fallback_engine_url(
     os.getenv("FALLBACK_AI_RENDER_ENGINE_URL", "http://188.241.62.117:4454/ai-render")
 )
 FALLBACK_AI_RENDER_ENGINE_API_KEY: str = os.getenv("FALLBACK_AI_RENDER_ENGINE_API_KEY", "9afdd84d26d6c65c4eb6e1289b3ef7196cff46a8d7ac9aaa42ecbd4160efc803").strip()
+
+# Determine AI engine host for global GPU lock coordination
+AI_RENDER_ENGINE_URL: str = os.getenv("AI_RENDER_ENGINE_URL", "http://localhost:4450").strip().rstrip("/")
+AI_RENDER_HOST: str = render_lock_manager.get_hostname(AI_RENDER_ENGINE_URL)
+AI_RENDER_LOCK_ID: str = f"ai-render-{AI_RENDER_HOST}"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -186,6 +201,7 @@ def _send_status(
     render_type: str = "CHATGPT_DAY_NIGHT",
     image_url: Optional[str] = None,
     details: Optional[Dict] = None,
+    estimated_eta_minutes: Optional[float] = None,
 ):
     """Push a status update to the external callback endpoint."""
     if not CALLBACK_API_URL:
@@ -206,8 +222,14 @@ def _send_status(
     }
     if image_url:
         payload["ImageUrl"] = image_url
-    if details:
-        payload["Details"] = json.dumps(details)
+    payload_details = dict(details or {})
+    if estimated_eta_minutes is None and status_text.lower() == "processing":
+        estimated_eta_minutes = _estimate_eta_minutes_from_progress(progress)
+    if estimated_eta_minutes is not None:
+        payload_details.setdefault("estimated_eta_minutes", estimated_eta_minutes)
+        payload_details.setdefault("estimated_wait_minutes", estimated_eta_minutes)
+    if payload_details:
+        payload["Details"] = json.dumps(payload_details)
     headers = {}
     if USE_EXTERNAL_API_KEY and EXTERNAL_API_KEY:
         headers[STATUS_API_KEY_HEADER] = EXTERNAL_API_KEY
@@ -231,6 +253,42 @@ def _ai_display_type(job_type: str) -> str:
     if normalized in {"chatgpt_day_night", "convert_day"}:
         return "ai render"
     return normalized or "ai render"
+
+
+def _estimate_eta_minutes_from_progress(progress: int) -> float:
+    """Estimate remaining AI render time from current progress."""
+    avg_sec = ai_queue_intelligence.get_average_duration()
+    if progress <= 0:
+        remaining_seconds = avg_sec
+    else:
+        remaining_seconds = max(1.0, (100.0 - float(progress)) / 100.0 * avg_sec)
+    return round(remaining_seconds / 60.0, 1)
+
+
+def _eta_message(prefix: str, eta_minutes: float) -> str:
+    if eta_minutes >= 60:
+        return f"{prefix} Your render will be ready in about {round(eta_minutes / 60.0, 1)} hrs."
+
+    eta_seconds = max(1, int(round(eta_minutes * 60.0)))
+    if eta_seconds < 60:
+        return f"{prefix} Your render will be ready in about {eta_seconds} sec."
+
+    minutes = max(1, math.ceil(eta_seconds / 60.0))
+    unit = "min" if minutes == 1 else "mins"
+    return f"{prefix} Your render will be ready in about {minutes} {unit}."
+
+
+def _customer_eta_message(eta_minutes: float) -> str:
+    if eta_minutes >= 60:
+        return f"Your render will be ready in {round(eta_minutes / 60.0, 1)} hrs, Access granted"
+
+    eta_seconds = max(1, int(round(eta_minutes * 60.0)))
+    if eta_seconds < 60:
+        return f"Your render will be ready in {eta_seconds} sec, Access granted"
+
+    minutes = max(1, math.ceil(eta_seconds / 60.0))
+    unit = "min" if minutes == 1 else "mins"
+    return f"Your render will be ready in {minutes} {unit}, Access granted"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # HELPER: ChatGPT image edit
@@ -313,19 +371,24 @@ def _process_day_night_job(job_id: str, project_id: int, gallery_id: int,
                 active_chatgpt_jobs[job_id].update({
                     "progress": progress, "message": message, "current_step": step
                 })
+                eta_minutes = _estimate_eta_minutes_from_progress(progress)
+                active_chatgpt_jobs[job_id]["estimated_eta_minutes"] = eta_minutes
+                active_chatgpt_jobs[job_id]["estimated_wait_minutes"] = eta_minutes
 
     try:
         logger.info(f"▶️  Day/Night job started: {job_id}")
         _update_job(10, "Initializing AI engine…", "init")
         _send_status(project_id, gallery_id, user_id, job_id,
                      "processing", "init", 10,
-                     "Initializing AI engine — your image is entering the digital forge.")
+                     "Initializing AI engine — your image is entering the digital forge.",
+                     estimated_eta_minutes=_estimate_eta_minutes_from_progress(10))
 
         # ── DAY version ───────────────────────────────────────────────────
         _update_job(30, "Phase 1: Sunbreaker — creating daytime version…", "creating_day")
         _send_status(project_id, gallery_id, user_id, job_id,
                      "processing", "creating_day_version", 30,
-                     "Phase 1: Sunbreaker. Infusing your scene with the brilliance of day.")
+                     "Phase 1: Sunbreaker. Infusing your scene with the brilliance of day.",
+                     estimated_eta_minutes=_estimate_eta_minutes_from_progress(30))
 
         if USE_CHATGPT:
             day_path = _chatgpt_edit(input_image_path, DAY_PROMPT, job_id, "day")
@@ -340,7 +403,8 @@ def _process_day_night_job(job_id: str, project_id: int, gallery_id: int,
         _update_job(60, "Phase 2: Moonweaver — draping scene in atmospheric night…", "creating_night")
         _send_status(project_id, gallery_id, user_id, job_id,
                      "processing", "creating_night_version", 60,
-                     "Phase 2: Moonweaver. Draping your world in atmospheric night.")
+                     "Phase 2: Moonweaver. Draping your world in atmospheric night.",
+                     estimated_eta_minutes=_estimate_eta_minutes_from_progress(60))
 
         if NUM_IMAGES >= 2:
             if USE_CHATGPT:
@@ -355,7 +419,8 @@ def _process_day_night_job(job_id: str, project_id: int, gallery_id: int,
         _update_job(80, "Uploading to storage…", "uploading")
         _send_status(project_id, gallery_id, user_id, job_id,
                      "processing", "uploading", 80,
-                     "Preserving the magic. Uploading your dual-reality renders.")
+                     "Preserving the magic. Uploading your dual-reality renders.",
+                     estimated_eta_minutes=_estimate_eta_minutes_from_progress(80))
 
         day_url = _upload_to_blob(day_path) if day_path else None
         night_url = _upload_to_blob(night_path) if night_path else None
@@ -409,20 +474,27 @@ def _process_convert_day_job(job_id: str, project_id: int, gallery_id: int,
                 active_convert_day_jobs[job_id].update({
                     "progress": progress, "message": message, "current_step": step
                 })
+                eta_minutes = _estimate_eta_minutes_from_progress(progress)
+                active_convert_day_jobs[job_id]["estimated_eta_minutes"] = eta_minutes
+                active_convert_day_jobs[job_id]["estimated_wait_minutes"] = eta_minutes
 
     try:
         logger.info(f"▶️  Convert-Day job started: {job_id}")
         _update_job(15, "Summoning the AI Engine. Your image is entering the digital forge.", "init")
+        with ai_queue_lock:
+            _eta_at_start = active_convert_day_jobs.get(job_id, {}).get("estimated_eta_minutes") or _estimate_eta_minutes_from_progress(15)
         _send_status(project_id, gallery_id, user_id, job_id,
                      "processing", "Summoning the AI Engine", 15,
                      "Summoning the AI Engine. Your image is entering the digital forge.",
-                     render_type="CHATGPT_CONVERT_DAY")
+                     render_type="CHATGPT_CONVERT_DAY",
+                     estimated_eta_minutes=_eta_at_start)
 
         _update_job(45, "Weaving light and shadow. AI is reimagining your scene.", "generating")
         _send_status(project_id, gallery_id, user_id, job_id,
                      "processing", "Weaving light and shadow", 45,
                      "Weaving light and shadow. Our AI is reimagining your scene with magical detail.",
-                     render_type="CHATGPT_CONVERT_DAY")
+                     render_type="CHATGPT_CONVERT_DAY",
+                     estimated_eta_minutes=_estimate_eta_minutes_from_progress(45))
 
         if USE_CHATGPT:
             day_path = _chatgpt_edit(input_image_path, CONVERT_DAY_PROMPT, job_id, "day")
@@ -437,7 +509,8 @@ def _process_convert_day_job(job_id: str, project_id: int, gallery_id: int,
         _send_status(project_id, gallery_id, user_id, job_id,
                      "processing", "Uploading", 80,
                      "Finalizing your masterpiece. Uploading to the cloud.",
-                     render_type="CHATGPT_CONVERT_DAY")
+                     render_type="CHATGPT_CONVERT_DAY",
+                     estimated_eta_minutes=_estimate_eta_minutes_from_progress(80))
 
         day_url = _upload_to_blob(day_path)
         if not day_url:
@@ -492,20 +565,41 @@ def _chatgpt_worker_thread():
             job = chatgpt_queue.get(timeout=1)
         except queue.Empty:
             continue
+            
+        # GPU Mutual Exclusion Check
+        local_host = AI_RENDER_HOST
+        if render_lock_manager.is_host_busy(local_host):
+            # Host busy with 4K render, put job back and wait
+            chatgpt_queue.put(job)
+            time.sleep(5)
+            continue
+
         try:
+            render_start_time = time.time()
             with ai_queue_lock:
                 jid = job["job_id"]
                 if jid in active_chatgpt_jobs:
                     active_chatgpt_jobs[jid]["status"] = "processing"
                     active_chatgpt_jobs[jid]["started_at"] = datetime.now().isoformat()
+                    active_chatgpt_jobs[jid]["queue_source"] = "Local Engine"
+            
+            # Lock the GPU (single job per host)
+            render_lock_manager.lock_host(local_host, f"ai-{job['job_id']}")
+            
             _process_day_night_job(
                 job["job_id"], job["project_id"],
                 job["gallery_id"], job["user_id"],
                 job["input_image_path"],
             )
+            
+            # Record duration
+            duration = time.time() - render_start_time
+            ai_queue_intelligence.record_render_time(duration)
+            
         except Exception as exc:
             logger.error(f"ChatGPT worker error: {exc}")
         finally:
+            render_lock_manager.unlock_host(local_host, f"ai-{job['job_id']}")
             try:
                 chatgpt_queue.task_done()
             except Exception:
@@ -522,21 +616,40 @@ def _convert_day_worker_thread():
             job = convert_day_queue.get(timeout=1)
         except queue.Empty:
             continue
+
+        # GPU Mutual Exclusion Check
+        local_host = AI_RENDER_HOST
+        if render_lock_manager.is_host_busy(local_host):
+            convert_day_queue.put(job)
+            time.sleep(5)
+            continue
+
         try:
+            render_start_time = time.time()
             with ai_queue_lock:
                 jid = job["job_id"]
                 if jid in active_convert_day_jobs:
                     active_convert_day_jobs[jid]["status"] = "processing"
                     active_convert_day_jobs[jid]["started_at"] = datetime.now().isoformat()
+                    active_convert_day_jobs[jid]["queue_source"] = "Local Engine"
+            
+            # Lock the GPU (single job per host)
+            render_lock_manager.lock_host(local_host, f"ai-{job['job_id']}")
+            
             _process_convert_day_job(
                 job["job_id"], job["project_id"],
                 job["gallery_id"], job["user_id"],
                 job["input_image_path"],
             )
-        except Exception as exc:
+            
+            # Record duration
+            duration = time.time() - render_start_time
+            ai_queue_intelligence.record_render_time(duration)
 
+        except Exception as exc:
             logger.error(f"Convert-Day worker error: {exc}")
         finally:
+            render_lock_manager.unlock_host(local_host, f"ai-{job['job_id']}")
             try:
                 convert_day_queue.task_done()
             except Exception:
@@ -599,16 +712,24 @@ def _external_forwarding_worker_thread():
                 resp = requests.post(url, params=params, files=files, headers=headers, timeout=60.0)
                 
                 if resp.status_code in (200, 202):
-                    logger.info(f"✅ Successfully forwarded job {job_id} to external engine.")
+                    ext_data = resp.json()
+                    ext_eta = ext_data.get("estimated_eta_minutes")
+                    ext_msg = ext_data.get("message", "Waiting for external engine processing...")
+                    logger.info(f"✅ Successfully forwarded job {job_id} to external engine. ETA from engine: {ext_eta}m")
                     with ai_queue_lock:
                         target_dict = active_chatgpt_jobs if job["type"] == "chatgpt_day_night" else active_convert_day_jobs
                         if job_id in target_dict:
-                            target_dict[job_id].update({
+                            update_data = {
                                 "status": "forwarded",
-                                "message": "Successfully forwarded to External AI engine. Waiting for final results.",
+                                "message": ext_msg,
                                 "current_step": "forwarded",
-                                "external_job_id": resp.json().get("job_id")
-                            })
+                                "external_job_id": ext_data.get("job_id"),
+                                "queue_source": "External Fallback"
+                            }
+                            if ext_eta is not None:
+                                update_data["estimated_eta_minutes"] = ext_eta
+                                update_data["estimated_wait_minutes"] = ext_eta
+                            target_dict[job_id].update(update_data)
                     success = True
                 else:
                     logger.warning(f"External engine returned {resp.status_code} for job {job_id}. Retrying in 30s...")
@@ -643,7 +764,39 @@ def get_all_jobs_snapshot() -> List[Dict[str, Any]]:
             {"job_id": jid, "type": "convert_day", "display_type": _ai_display_type("convert_day"), **info}
             for jid, info in active_convert_day_jobs.items()
         ]
-    return chatgpt_jobs + convert_jobs
+    jobs = chatgpt_jobs + convert_jobs
+
+    # Queue positions and ETA for AI render jobs
+    queue_jobs = [j for j in jobs if j.get("status") in ("queued", "waiting_for_engine", "forwarded")]
+    queue_jobs_sorted = sorted(queue_jobs, key=lambda j: j.get("queued_at") or "")
+    processing_count = sum(1 for j in jobs if j.get("status") == "processing")
+
+    for position, job in enumerate(queue_jobs_sorted):
+        jobs_ahead = processing_count + position
+        job["queue_position"] = jobs_ahead + 1
+        eta = ai_queue_intelligence.estimate_eta_minutes(jobs_ahead)
+        job["estimated_eta_minutes"] = eta
+        job["estimated_wait_minutes"] = eta
+        
+        # Don't overwrite the message if it's already an external fallback message (unless we want to preserve local ETA)
+        # Actually it's best to always dynamically update the wait message based on current ETA.
+        if job.get("queue_source") != "External Fallback" or "forwarded to" not in str(job.get("message", "")):
+            job["message"] = _customer_eta_message(eta)
+
+    # Running jobs estimate remaining time from progress
+    for job in jobs:
+        if job.get("status") == "processing":
+            progress = float(job.get("progress", 0) or 0)
+            avg_sec = ai_queue_intelligence.get_average_duration()
+            if 0 < progress < 100:
+                remaining_seconds = max(1.0, (100.0 - progress) / 100.0 * avg_sec)
+            else:
+                remaining_seconds = avg_sec
+            job["estimated_eta_minutes"] = round(remaining_seconds / 60.0, 1)
+            job["estimated_wait_minutes"] = job["estimated_eta_minutes"]
+            job.setdefault("queue_position", 0)
+
+    return jobs
 
 
 def get_queue_size() -> int:
@@ -745,6 +898,8 @@ async def convert_day(
             f.write(contents)
 
         with ai_queue_lock:
+            # Dynamic queue ETA based on forwarding queue and fallback API
+            estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(max(0, external_forwarding_queue.qsize()))
             active_convert_day_jobs[job_id] = {
                 "status": "waiting_for_engine",
                 "display_type": _ai_display_type("convert_day"),
@@ -755,10 +910,12 @@ async def convert_day(
                 "plan_name": plan_name,
                 "subscription": f"{plan_name} (ID: {plan_id})",
                 "queued_at": datetime.now().isoformat(),
-                "progress": 5,
-                "message": "Queued: Waiting for External AI engine availability…",
+                "progress": 0,
+                "message": _customer_eta_message(estimated_eta_minutes),
                 "current_step": "waiting_for_engine",
                 "details": {"routing": "external_queue"},
+                "estimated_eta_minutes": estimated_eta_minutes,
+                "estimated_wait_minutes": estimated_eta_minutes,
             }
 
         external_forwarding_queue.put({
@@ -774,15 +931,17 @@ async def convert_day(
         
         return JSONResponse(status_code=202, content={
             "success": True,
-            "message": "Job queued for external AI engine. Waiting for engine availability.",
+            "message": _customer_eta_message(estimated_eta_minutes),
             "job_id": job_id,
             "status": "waiting_for_engine"
+            ,
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
         })
 
 
     elif plan_id in [2, 3] or plan_id > 3:
         logger.info(f"Premium user detected ({plan_name}). Routing to Local ChatGPT AI.")
-        # We don't forward premium users unless we absolutely must (though user said Pro/ProPlus use local)
     elif is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL:
         logger.info(f"Local AI busy. Forwarding job to fallback.")
         resp = await forward_to_fallback("convert-day/", project_id, gallery_id, user_id, image.filename, contents)
@@ -791,13 +950,20 @@ async def convert_day(
                 return JSONResponse(status_code=resp.status_code, content=resp.json())
             except Exception:
                 pass
+        logger.warning(f"Fallback forward failed (status={resp.status_code if resp else 'no response'}). Queuing locally.")
 
     job_id = str(uuid.uuid4())
     input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
     with open(input_path, "wb") as f:
         f.write(contents)
 
+    # Register job FIRST with correct position, THEN put in queue (prevents race condition)
     with ai_queue_lock:
+        processing_count = sum(1 for j in active_convert_day_jobs.values() if j.get("status") == "processing")
+        queued_count = sum(1 for j in active_convert_day_jobs.values() if j.get("status") in ("queued", "waiting_for_engine"))
+        jobs_ahead = processing_count + queued_count
+        estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(jobs_ahead)
+        queue_position = jobs_ahead + 1
         active_convert_day_jobs[job_id] = {
             "status": "queued",
             "display_type": _ai_display_type("convert_day"),
@@ -809,9 +975,12 @@ async def convert_day(
             "subscription": f"{plan_name} (ID: {plan_id})",
             "queued_at": datetime.now().isoformat(),
             "progress": 0,
-            "message": "Queued, waiting for AI worker…",
+            "message": _customer_eta_message(estimated_eta_minutes),
             "current_step": "queued",
             "details": {},
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
+            "queue_position": queue_position,
         }
 
     convert_day_queue.put({
@@ -824,16 +993,30 @@ async def convert_day(
         "input_image_path": input_path,
     })
 
-    logger.info(f"Convert-Day queued: {job_id} (ProjectId={project_id}, Id={gallery_id})")
+    # Send queued callback immediately so external API receives the correct ETA
+    _send_status(project_id, gallery_id, user_id, job_id,
+                 "queued", "queued", 0,
+                 _customer_eta_message(estimated_eta_minutes),
+                 render_type="CHATGPT_CONVERT_DAY",
+                 estimated_eta_minutes=estimated_eta_minutes,
+                 details={
+                     "queue_position": queue_position,
+                     "estimated_eta_minutes": estimated_eta_minutes,
+                     "estimated_wait_minutes": estimated_eta_minutes,
+                 })
+
+    logger.info(f"Convert-Day queued: {job_id} position={queue_position} eta={estimated_eta_minutes}m (ProjectId={project_id}, Id={gallery_id})")
     return JSONResponse(status_code=202, content={
         "success": True,
-        "message": "Your convert-day request has been accepted. Processing will begin shortly.",
+        "message": _customer_eta_message(estimated_eta_minutes),
         "job_id": job_id,
         "status": "queued",
         "project_id": project_id,
         "gallery_id": gallery_id,
         "user_id": user_id,
-        "queue_position": convert_day_queue.qsize(),
+        "queue_position": queue_position,
+        "estimated_eta_minutes": estimated_eta_minutes,
+        "estimated_wait_minutes": estimated_eta_minutes,
     })
 
 
@@ -871,6 +1054,7 @@ async def convert_day_night(
             f.write(contents)
 
         with ai_queue_lock:
+            estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(max(0, external_forwarding_queue.qsize()))
             active_chatgpt_jobs[job_id] = {
                 "status": "waiting_for_engine",
                 "display_type": _ai_display_type("chatgpt_day_night"),
@@ -881,10 +1065,12 @@ async def convert_day_night(
                 "plan_name": plan_name,
                 "subscription": f"{plan_name} (ID: {plan_id})",
                 "queued_at": datetime.now().isoformat(),
-                "progress": 5,
-                "message": "Queued: Waiting for External AI engine availability…",
+                "progress": 0,
+                "message": _customer_eta_message(estimated_eta_minutes),
                 "current_step": "waiting_for_engine",
                 "details": {"routing": "external_queue"},
+                "estimated_eta_minutes": estimated_eta_minutes,
+                "estimated_wait_minutes": estimated_eta_minutes,
             }
 
         external_forwarding_queue.put({
@@ -900,9 +1086,12 @@ async def convert_day_night(
         
         return JSONResponse(status_code=202, content={
             "success": True,
-            "message": "Job queued for external AI engine. Waiting for engine availability.",
+            "message": _customer_eta_message(estimated_eta_minutes),
             "job_id": job_id,
             "status": "waiting_for_engine"
+            ,
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
         })
 
 
@@ -916,13 +1105,20 @@ async def convert_day_night(
                 return JSONResponse(status_code=resp.status_code, content=resp.json())
             except Exception:
                 pass
+        logger.warning(f"Fallback forward failed (status={resp.status_code if resp else 'no response'}). Queuing locally.")
 
     job_id = str(uuid.uuid4())
     input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
     with open(input_path, "wb") as f:
         f.write(contents)
 
+    # Register job FIRST with correct position, THEN put in queue (prevents race condition)
     with ai_queue_lock:
+        processing_count = sum(1 for j in active_chatgpt_jobs.values() if j.get("status") == "processing")
+        queued_count = sum(1 for j in active_chatgpt_jobs.values() if j.get("status") in ("queued", "waiting_for_engine"))
+        jobs_ahead = processing_count + queued_count
+        estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(jobs_ahead)
+        queue_position = jobs_ahead + 1
         active_chatgpt_jobs[job_id] = {
             "status": "queued",
             "display_type": _ai_display_type("chatgpt_day_night"),
@@ -934,9 +1130,12 @@ async def convert_day_night(
             "subscription": f"{plan_name} (ID: {plan_id})",
             "queued_at": datetime.now().isoformat(),
             "progress": 0,
-            "message": "Queued, waiting for AI worker…",
+            "message": _customer_eta_message(estimated_eta_minutes),
             "current_step": "queued",
             "details": {},
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
+            "queue_position": queue_position,
         }
 
     chatgpt_queue.put({
@@ -949,14 +1148,28 @@ async def convert_day_night(
         "input_image_path": input_path,
     })
 
-    logger.info(f"Day/Night queued: {job_id} (ProjectId={project_id}, Id={gallery_id})")
+    # Send queued callback immediately so external API receives the correct ETA
+    _send_status(project_id, gallery_id, user_id, job_id,
+                 "queued", "queued", 0,
+                 _customer_eta_message(estimated_eta_minutes),
+                 render_type="CHATGPT_DAY_NIGHT",
+                 estimated_eta_minutes=estimated_eta_minutes,
+                 details={
+                     "queue_position": queue_position,
+                     "estimated_eta_minutes": estimated_eta_minutes,
+                     "estimated_wait_minutes": estimated_eta_minutes,
+                 })
+
+    logger.info(f"Day/Night queued: {job_id} position={queue_position} eta={estimated_eta_minutes}m (ProjectId={project_id}, Id={gallery_id})")
     return JSONResponse(status_code=202, content={
         "success": True,
-        "message": "Your Day & Night conversion request has been accepted.",
+        "message": _customer_eta_message(estimated_eta_minutes),
         "job_id": job_id,
         "status": "queued",
         "project_id": project_id,
         "gallery_id": gallery_id,
         "user_id": user_id,
-        "queue_position": chatgpt_queue.qsize(),
+        "queue_position": queue_position,
+        "estimated_eta_minutes": estimated_eta_minutes,
+        "estimated_wait_minutes": estimated_eta_minutes,
     })
