@@ -1,0 +1,19 @@
+Job ID: ddacfb59-c364-4a59-a7fb-20ae5ef91681
+Type: video
+Project ID: 3060
+Gallery ID: 383
+User ID: 0
+Subscription: Free (ID: 1)
+Queued At: 2026-04-05T11:42:23.018722
+Started At: 2026-04-05T11:42:23.532739
+Completed At: 2026-04-05T11:43:20.978939
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 3.5 - 10.8
+Estimated Completion Minutes: 3.9
+Progress: 100%
+Message: Your video is ready!
+Current Step: Completed
+Engine: A5000 Server

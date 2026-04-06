@@ -1,0 +1,18 @@
+Job ID: d412e277-7e68-4adb-856e-e3eee18219b1
+Type: image
+Project ID: 3060
+Gallery ID: 3706
+User ID: 0
+Subscription: Free (ID: 1)
+Queued At: 2026-04-04T22:50:11.334245
+Started At: -
+Completed At: -
+Status: queued
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 0%
+Message: 
+Current Step: 

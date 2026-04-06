@@ -53,11 +53,11 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 MODEL_PATH = Path(
     os.getenv(
         "AI_RENDER_MODEL_PATH",
-        str(BASE_DIR / "Realistic_Vision_V6.0_B1_noVAE" / "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"),
+        str(BASE_DIR / "realisticVisionV60B1_v60B1VAE.safetensors"),
     )
 )
 MODEL_REPO_ID = os.getenv("AI_RENDER_MODEL_REPO_ID", "SG161222/Realistic_Vision_V6.0_B1_noVAE")
-MODEL_FILENAME = os.getenv("AI_RENDER_MODEL_FILENAME", "Realistic_Vision_V6.0_NV_B1_fp16.safetensors")
+MODEL_FILENAME = os.getenv("AI_RENDER_MODEL_FILENAME", "realisticVisionV60B1_v60B1VAE.safetensors")
 CONTROLNET_MODEL_ID = os.getenv("AI_RENDER_CONTROLNET_MODEL", "lllyasviel/sd-controlnet-canny")
 AI_RENDER_MAX_INPUT_SIZE = int(os.getenv("AI_RENDER_MAX_INPUT_SIZE", "1024"))
 AI_RENDER_TARGET_LONG_SIDE = int(os.getenv("AI_RENDER_TARGET_LONG_SIDE", "3840"))

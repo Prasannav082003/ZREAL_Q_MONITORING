@@ -7,9 +7,9 @@ import heapq
 import math
 from dataclasses import dataclass
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Body, Depends, Query, Header, status, Form
-import fastapi.responses
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, Dict, List, Any
 from dotenv import load_dotenv
 from uuid import uuid4
@@ -53,7 +53,7 @@ STATUS_API_KEY_HEADER = os.getenv("STATUS_API_KEY_HEADER", "ZRealtyServiceApiKey
 SUGGESTION_DIR = os.getenv("SUGGESTION_DIR", "suggestion").strip() or "suggestion"
 
 # AI Render Engine Configuration
-AI_RENDER_ENGINE_URL = os.getenv("AI_RENDER_ENGINE_URL", "http://localhost:4450").strip().rstrip("/")
+AI_RENDER_ENGINE_URL = os.getenv("AI_RENDER_ENGINE_URL", f"http://localhost:{MONITOR_PORT}").strip().rstrip("/")
 AI_RENDER_ENGINE_API_KEY = os.getenv("AI_RENDER_ENGINE_API_KEY", "").strip()
 AI_RENDER_POLL_INTERVAL = max(5, int(os.getenv("AI_RENDER_POLL_INTERVAL", "10")))
 EXTERNAL_AI_RENDER_ENGINE_URL = os.getenv("FALLBACK_AI_RENDER_ENGINE_URL", "").strip().rstrip("/")
@@ -136,26 +136,48 @@ def load_engine_configs() -> List[Dict[str, str]]:
     """
     Loads engine configs from environment variables.
     Priority:
-      1) ENGINES_JSON (list of {name,url,api_key})
-      2) Indexed vars: ENGINE_1_URL / ENGINE_1_NAME / ENGINE_1_API_KEY
+      1) ENGINES_JSON (list of {name,url,api_key,ai_url,ai_key})
+      2) Indexed vars: 
+         - ENGINE_N_4K_URL, ENGINE_N_4K_KEY
+         - ENGINE_N_AI_URL, ENGINE_N_AI_KEY
+         - Fallback: ENGINE_N_URL / ENGINE_N_API_KEY (for 4K)
       3) Legacy vars: A5000_SERVER_SERVICE_URL / ADA4000_SERVER_SERVICE_URL
     """
     configs: List[Dict[str, str]] = []
-    seen_urls: set = set()
+    seen_4k_urls: set = set()
+    seen_ai_urls: set = set()
 
-    def add_config(name: str, url: str, api_key: str):
-        if not url:
+    def add_config(name: str, url_4k: str, key_4k: str, url_ai: str, key_ai: str):
+        if not url_4k and not url_ai:
             return
-        norm_url = url.rstrip("/")
-        if norm_url in seen_urls:
-            logger.warning(f"Duplicate engine URL ignored: {url}")
-            return
-        seen_urls.add(norm_url)
-        configs.append({
-            "name": name,
-            "url": url,
-            "api_key": api_key or ""
-        })
+        
+        config = {"name": name}
+        
+        if url_4k:
+            norm_4k = url_4k.rstrip("/")
+            if norm_4k in seen_4k_urls:
+                logger.warning(f"Duplicate 4K engine URL ignored: {url_4k}")
+            else:
+                seen_4k_urls.add(norm_4k)
+                config.update({
+                    "url": url_4k, # Legacy compatibility
+                    "api_key": key_4k or "", # Legacy compatibility
+                    "4k_url": url_4k,
+                    "4k_key": key_4k or ""
+                })
+        
+        if url_ai:
+            norm_ai = url_ai.rstrip("/")
+            if norm_ai in seen_ai_urls:
+                logger.warning(f"Duplicate AI engine URL ignored: {url_ai}")
+            else:
+                seen_ai_urls.add(norm_ai)
+                config.update({
+                    "ai_url": url_ai,
+                    "ai_key": key_ai or ""
+                })
+        
+        configs.append(config)
 
     # 1) JSON list config
     engines_json = os.getenv("ENGINES_JSON", "").strip()
@@ -167,28 +189,28 @@ def load_engine_configs() -> List[Dict[str, str]]:
                     if not isinstance(item, dict):
                         continue
                     name = (item.get("name") or f"Engine {i+1}").strip()
-                    url = (item.get("url") or "").strip()
-                    api_key = (item.get("api_key") or "").strip()
-                    add_config(name or f"Engine {i+1}", url, api_key)
+                    url_4k = (item.get("4k_url") or item.get("url") or "").strip()
+                    key_4k = (item.get("4k_key") or item.get("api_key") or "").strip()
+                    url_ai = (item.get("ai_url") or "").strip()
+                    key_ai = (item.get("ai_key") or "").strip()
+                    add_config(name, url_4k, key_4k, url_ai, key_ai)
         except Exception as e:
             logger.warning(f"Failed to parse ENGINES_JSON: {e}")
 
     # 2) Indexed vars (ENGINE_1_URL, ENGINE_2_URL, ...)
-    indexed: List[tuple[int, str]] = []
+    indexed_indices = set()
     for key in os.environ.keys():
-        match = re.match(r"^ENGINE_(\d+)_URL$", key)
-        if not match:
-            continue
-        idx = int(match.group(1))
-        indexed.append((idx, key))
+        match = re.match(r"^ENGINE_(\d+)_(URL|4K_URL|AI_URL)$", key)
+        if match:
+            indexed_indices.add(int(match.group(1)))
 
-    for idx, key in sorted(indexed, key=lambda x: x[0]):
-        url = os.getenv(key, "").strip()
-        if not url:
-            continue
+    for idx in sorted(list(indexed_indices)):
         name = os.getenv(f"ENGINE_{idx}_NAME", "").strip() or f"Engine {idx}"
-        api_key = os.getenv(f"ENGINE_{idx}_API_KEY", "").strip()
-        add_config(name, url, api_key)
+        url_4k = (os.getenv(f"ENGINE_{idx}_4K_URL") or os.getenv(f"ENGINE_{idx}_URL", "")).strip()
+        key_4k = (os.getenv(f"ENGINE_{idx}_4K_KEY") or os.getenv(f"ENGINE_{idx}_API_KEY", "")).strip()
+        url_ai = os.getenv(f"ENGINE_{idx}_AI_URL", "").strip()
+        key_ai = os.getenv(f"ENGINE_{idx}_AI_KEY", "").strip()
+        add_config(name, url_4k, key_4k, url_ai, key_ai)
 
     # 3) Legacy vars (backwards compatibility)
     a5000_url_env = os.getenv("A5000_SERVER_SERVICE_URL")
@@ -196,22 +218,20 @@ def load_engine_configs() -> List[Dict[str, str]]:
         add_config(
             "A5000 Server",
             a5000_url_env.strip(),
-            os.getenv("A5000_ENGINE_API_KEY", "").strip()
+            os.getenv("A5000_ENGINE_API_KEY", "").strip(),
+            "", ""
         )
     elif not configs:
-        # Preserve prior default only if nothing else is configured
-        add_config(
-            "A5000 Server",
-            "http://localhost:5000",
-            os.getenv("A5000_ENGINE_API_KEY", "").strip()
-        )
+        # No local engines by default anymore. 4K engines must be explicitly configured.
+        pass
 
     ada_url_env = os.getenv("ADA4000_SERVER_SERVICE_URL")
     if ada_url_env is not None:
         add_config(
             "Ada 4000 Server",
             ada_url_env.strip(),
-            os.getenv("ADA4000_ENGINE_API_KEY", "").strip()
+            os.getenv("ADA4000_ENGINE_API_KEY", "").strip(),
+            "", ""
         )
 
     return configs
@@ -251,7 +271,7 @@ class RenderJob(BaseModel):
     project_id: int
     gallery_id: int
     user_id: int
-    payload: Dict[str, Any]
+    payload: Dict[str, Any] = Field(default_factory=dict)
     status: str  # 'queued', 'processing', 'completed', 'failed'
     created_at: str
     plan_id: int = 1
@@ -792,11 +812,12 @@ ai_render_engine_last_check = datetime.min
 
 def _terminal_job_history_snapshot(limit: int = 50) -> List[RenderJob]:
     """Return the most recent terminal jobs, de-duplicated by job id.
-
-    This keeps the API history and the generated PDF aligned even if a job
-    reaches a terminal state more than once during callback/worker retries.
+    Includes both 4K Unreal render jobs and AI render jobs.
     """
     latest_by_id: Dict[str, RenderJob] = {}
+    now = datetime.now()
+
+    # 1. Standard 4K Engine Jobs
     for job in job_history:
         if (job.status or "").lower() not in {"completed", "failed"}:
             continue
@@ -804,6 +825,50 @@ def _terminal_job_history_snapshot(limit: int = 50) -> List[RenderJob]:
         if completed_at and completed_at < SERVER_STARTED_AT:
             continue
         latest_by_id[str(job.id)] = job
+
+    # 2. Local AI Engine Jobs
+    for jid, aj in ai_render_jobs.items():
+        if (aj.get("status") or "").lower() in {"completed", "failed", "error"}:
+            rj = RenderJob(
+                id=jid,
+                type=aj.get("type", "ai_render"),
+                status=aj.get("status", "completed"),
+                project_id=aj.get("project_id", 0),
+                gallery_id=aj.get("gallery_id", 0),
+                user_id=aj.get("user_id", 0),
+                payload=aj.get("payload") or {},
+                created_at=aj.get("queued_at") or now.isoformat(),
+                started_at=aj.get("started_at"),
+                completed_at=aj.get("completed_at") or aj.get("failed_at") or now.isoformat(),
+            )
+            rj.result = {
+                "message": aj.get("message", ""),
+                "progress": 100 if rj.status == "completed" else 0,
+                "image_url": aj.get("image_url") or aj.get("day_url")
+            }
+            latest_by_id[jid] = rj
+
+    # 3. External AI Engine Jobs
+    for jid, aj in external_ai_render_jobs.items():
+        if (aj.get("status") or "").lower() in {"completed", "failed", "error"}:
+            rj = RenderJob(
+                id=jid,
+                type="sd_airender",
+                status=aj.get("status", "completed"),
+                project_id=aj.get("project_id", 0),
+                gallery_id=aj.get("gallery_id", 0),
+                user_id=aj.get("user_id", 0),
+                payload=aj.get("payload") or {},
+                created_at=aj.get("queued_at") or now.isoformat(),
+                started_at=aj.get("started_at"),
+                completed_at=aj.get("completed_at") or aj.get("failed_at") or now.isoformat(),
+            )
+            rj.result = {
+                "message": aj.get("message", ""),
+                "progress": 100 if rj.status == "completed" else 0,
+                "image_url": aj.get("image_url")
+            }
+            latest_by_id[jid] = rj
 
     ordered_jobs = sorted(
         latest_by_id.values(),
@@ -1923,10 +1988,6 @@ class EngineMonitor:
                     self.logger.error(f"Worker Loop Error: {outer_e}")
                     await asyncio.sleep(POLL_INTERVAL_ERROR)
 
-# --- GLOBAL STATE ---
-engines: List[EngineMonitor] = []
-
-
 # =====================================================================
 # AI RENDER ENGINE MONITOR
 # =====================================================================
@@ -2056,6 +2117,11 @@ class AiRenderEngineMonitor:
                                         "image_url": rjob.get("image_url"),
                                         "day_url": rjob.get("day_url"),
                                         "night_url": rjob.get("night_url"),
+                                        "details": rjob.get("details") or {k: v for k, v in rjob.items() if k not in {
+                                            "job_id", "type", "status", "project_id", "gallery_id", "user_id", "progress",
+                                            "message", "current_step", "queued_at", "started_at", "completed_at", "failed_at",
+                                            "error", "image_url", "day_url", "night_url"
+                                        }},
                                         "is_ai_render": True,
                                     }
                                 # Remove jobs that are no longer reported
@@ -2089,6 +2155,62 @@ class AiRenderEngineMonitor:
 
                 await asyncio.sleep(AI_RENDER_POLL_INTERVAL)
 
+# --- GLOBAL STATE ---
+engines: List[EngineMonitor] = []
+ai_render_monitors: List[AiRenderEngineMonitor] = []
+ai_render_monitor: Optional[AiRenderEngineMonitor] = None # Legacy singleton alias for local embedded monitor
+
+
+@app.on_event("startup")
+async def startup_event():
+    global SERVER_STARTED_AT, ai_render_monitor, ai_render_monitors
+    SERVER_STARTED_AT = datetime.now()
+    
+    # Initialize Engine Monitors (4K)
+    for cfg in ENGINES_CONFIG:
+        if cfg.get("4k_url"): 
+            monitor = EngineMonitor(cfg["name"], cfg["4k_url"], cfg["4k_key"])
+            engines.append(monitor)
+            asyncio.create_task(monitor.process_queue())
+        
+        # Initialize AI Engine Monitors
+        if cfg.get("ai_url"):
+            ai_mon = AiRenderEngineMonitor(cfg["ai_url"], cfg["ai_key"])
+            ai_render_monitors.append(ai_mon)
+            asyncio.create_task(ai_mon.poll_loop())
+            logger.info(f"AI Render Engine monitor started for {cfg['name']} -> {cfg['ai_url']}")
+
+    asyncio.create_task(update_suggestion_report("startup"))
+    asyncio.create_task(queue_prediction_refresh_loop())
+
+    # Start embedded AI Render Engine workers
+    ai_render_worker.start_workers()
+    logger.info("Embedded AI Render Engine workers started")
+
+    # Start AI Render Engine Monitor for the local embedded worker if configured specifically
+    if AI_RENDER_ENGINE_URL:
+        # Check if we already added it via ENGINES_CONFIG (avoid double polling)
+        if not any(m.url == AI_RENDER_ENGINE_URL.rstrip("/") for m in ai_render_monitors):
+            ai_render_monitor = AiRenderEngineMonitor(
+                url=AI_RENDER_ENGINE_URL,
+                api_key=AI_RENDER_ENGINE_API_KEY,
+            )
+            ai_render_monitors.append(ai_render_monitor)
+            asyncio.create_task(ai_render_monitor.poll_loop())
+            logger.info(
+                f"AI Render Engine monitor started (Default/Local) -> {AI_RENDER_ENGINE_URL}"
+            )
+        else:
+            # Find the one we already created
+            ai_render_monitor = next((m for m in ai_render_monitors if m.url == AI_RENDER_ENGINE_URL.rstrip("/")), None)
+
+    # External fallback mirror (legacy/fixed endpoint support)
+    if EXTERNAL_AI_RENDER_ENGINE_URL:
+        if not any(m.url == EXTERNAL_AI_RENDER_ENGINE_URL.rstrip("/") for m in ai_render_monitors):
+            asyncio.create_task(_poll_external_ai_render_engine())
+            logger.info(
+                f"External AI Render Engine mirror started (Legacy/Static) -> {EXTERNAL_AI_RENDER_ENGINE_URL}"
+            )
 
 async def _poll_external_ai_render_engine() -> None:
     """Mirror the external SD AI render engine into the monitor state."""
@@ -2097,9 +2219,6 @@ async def _poll_external_ai_render_engine() -> None:
 
     logger_ext = logging.getLogger("AI_Render_External_Mirror")
     logger_ext.info(f"External AI render mirror started. Engine at: {EXTERNAL_AI_RENDER_ENGINE_URL}")
-
-    external_host = render_lock_manager.get_hostname(EXTERNAL_AI_RENDER_ENGINE_URL)
-    external_lock_id = f"ai-render-external-{external_host}"
 
     headers: Dict[str, str] = {}
     if EXTERNAL_AI_RENDER_ENGINE_API_KEY:
@@ -2134,9 +2253,6 @@ async def _poll_external_ai_render_engine() -> None:
                         external_ai_render_state.online = False
 
                 if not external_ai_render_state.online:
-                    # Tell ai_render_worker so new Free-user jobs go to local queue
-                    ai_render_worker.external_engine_online = False
-                    render_lock_manager.unlock_host(external_host, external_lock_id)
                     await asyncio.sleep(AI_RENDER_POLL_INTERVAL)
                     continue
 
@@ -2151,20 +2267,10 @@ async def _poll_external_ai_render_engine() -> None:
                         data = queue_res.json()
                         jobs_list = data.get("jobs", [])
 
-                        # Host-level mutual exclusion: lock host if external AI render is processing
-                        processing_jobs = [rjob for rjob in jobs_list if rjob.get("status") == "processing"]
-                        if processing_jobs:
-                            if not render_lock_manager.is_host_busy(external_host):
-                                render_lock_manager.lock_host(external_host, external_lock_id)
-                        else:
-                            render_lock_manager.unlock_host(external_host, external_lock_id)
-
                         with external_ai_render_lock:
                             external_ai_render_state.online = True
                             external_ai_render_state.last_check = datetime.now()
                             external_ai_render_state.is_paused = data.get("is_paused", False)
-                            # Tell ai_render_worker engine is back online
-                            ai_render_worker.external_engine_online = True
 
                             remote_ids = set()
                             for rjob in jobs_list:
@@ -2190,11 +2296,32 @@ async def _poll_external_ai_render_engine() -> None:
                                     "failed_at": rjob.get("failed_at"),
                                     "error": rjob.get("error"),
                                     "image_url": rjob.get("image_url"),
-                                    "details": rjob.get("details"),
+                                    "day_url": rjob.get("day_url"),
+                                    "night_url": rjob.get("night_url"),
+                                    "details": rjob.get("details") or {k: v for k, v in rjob.items() if k not in {
+                                        "job_id", "type", "status", "project_id", "gallery_id", "user_id", "progress",
+                                        "message", "current_step", "queued_at", "started_at", "completed_at", "failed_at",
+                                        "error", "image_url", "day_url", "night_url"
+                                    }},
                                     "engine_name": "sd_airender",
                                     "source_engine": "sd_airender",
                                     "is_ai_render": True,
                                 }
+                                # If terminal, add to history if not there
+                                if rjob.get("status") in ("completed", "failed", "error"):
+                                    if not any(hj.id == jid for hj in job_history):
+                                        hist_job = RenderJob(
+                                            id=jid,
+                                            status=rjob.get("status"),
+                                            project_id=rjob.get("project_id"),
+                                            gallery_id=rjob.get("gallery_id"),
+                                            user_id=rjob.get("user_id"),
+                                            type="ai_render",
+                                            result={"image_url": rjob.get("image_url") or rjob.get("day_url")},
+                                            details=external_ai_render_jobs[jid]["details"]
+                                        )
+                                        hist_job.completed_at = datetime.now().isoformat()
+                                        job_history.append(hist_job)
 
                             stale_ids = []
                             for existing_id, existing_job in list(external_ai_render_jobs.items()):
@@ -2221,44 +2348,6 @@ async def _poll_external_ai_render_engine() -> None:
                 logger_ext.error(f"External AI render mirror loop error: {outer}")
 
             await asyncio.sleep(AI_RENDER_POLL_INTERVAL)
-
-
-ai_render_monitor: Optional[AiRenderEngineMonitor] = None
-
-
-@app.on_event("startup")
-async def startup_event():
-    global SERVER_STARTED_AT, ai_render_monitor
-    SERVER_STARTED_AT = datetime.now()
-    # Initialize Engine Monitors
-    for cfg in ENGINES_CONFIG:
-        if cfg["url"]:  # Only start if URL is configured
-            monitor = EngineMonitor(cfg["name"], cfg["url"], cfg["api_key"])
-            engines.append(monitor)
-            asyncio.create_task(monitor.process_queue())
-    asyncio.create_task(update_suggestion_report("startup"))
-    asyncio.create_task(queue_prediction_refresh_loop())
-
-    # Start embedded AI Render Engine workers
-    ai_render_worker.start_workers()
-    logger.info("Embedded AI Render Engine workers started")
-
-    # Start AI Render Engine Monitor (polls the embedded /ai-render/health endpoint)
-    if AI_RENDER_ENGINE_URL:
-        ai_render_monitor = AiRenderEngineMonitor(
-            url=AI_RENDER_ENGINE_URL,
-            api_key=AI_RENDER_ENGINE_API_KEY,
-        )
-        asyncio.create_task(ai_render_monitor.poll_loop())
-        logger.info(
-            f"AI Render Engine monitor started -> {AI_RENDER_ENGINE_URL}"
-        )
-
-    if EXTERNAL_AI_RENDER_ENGINE_URL:
-        asyncio.create_task(_poll_external_ai_render_engine())
-        logger.info(
-            f"External AI Render Engine mirror started -> {EXTERNAL_AI_RENDER_ENGINE_URL}"
-        )
 
 # --- ENDPOINTS (Reflecting Middleware Requirements) ---
 
@@ -2290,24 +2379,60 @@ def get_status():
     
     ai_completed = sum(1 for j in ai_render_jobs.values() if j.get("status") == "completed")
     ai_ext_completed = sum(1 for j in external_ai_render_jobs.values() if j.get("status") == "completed")
+    # Count by unique job_id to prevent double-counting forwarded jobs
+    all_ai_jobs = {**ai_render_jobs, **external_ai_render_jobs}
+    ai_queued = sum(1 for j in all_ai_jobs.values() if j.get("status") in ("queued", "waiting_for_engine"))
+    ai_processing = sum(1 for j in all_ai_jobs.values() if j.get("status") == "processing")
+    ai_completed = sum(1 for j in all_ai_jobs.values() if j.get("status") == "completed")
+    ai_failed = sum(1 for j in all_ai_jobs.values() if j.get("status") in ("failed", "error"))
 
-    ai_queued = sum(1 for j in ai_render_jobs.values() if j.get("status") == "queued")
-    ai_ext_queued = sum(1 for j in external_ai_render_jobs.values() if j.get("status") == "queued")
-    
-    ai_failed = sum(1 for j in ai_render_jobs.values() if j.get("status") == "failed")
-    ai_ext_failed = sum(1 for j in external_ai_render_jobs.values() if j.get("status") == "failed")
+    waiting_jobs = _get_priority_sorted_jobs()
+    processing_jobs = [e.active_job for e in engines if e.active_job]
 
-    processing_count = sum(1 for e in engines if e.active_job) + ai_processing + ai_ext_processing
-    completed_count = len([j for j in _terminal_job_history_snapshot() if j.status == 'completed']) + ai_completed + ai_ext_completed
-    failed_count = len([j for j in _terminal_job_history_snapshot() if j.status == 'failed']) + ai_failed + ai_ext_failed
+    # Breakdown for UI separation
+    queue_size_4k = len(waiting_jobs)
+    queue_size_ai = ai_queued or 0
+    processing_count_4k = len(processing_jobs)
+    processing_count_ai = ai_processing or 0
     
+    # Accurate completed/failed counts by splitting history
+    # Terminal history already includes live AI jobs from mirrors and handles de-duplication
+    terminal_snaps = _terminal_job_history_snapshot(limit=1000)
+    completed_count_4k = len([j for j in terminal_snaps if (j.status or "").lower() == 'completed' and not _is_ai_render_type(j.type)])
+    completed_count_ai = len([j for j in terminal_snaps if (j.status or "").lower() == 'completed' and _is_ai_render_type(j.type)])
+    failed_count_4k = len([j for j in terminal_snaps if (j.status or "").lower() in ('failed', 'error') and not _is_ai_render_type(j.type)])
+    failed_count_ai = len([j for j in terminal_snaps if (j.status or "").lower() in ('failed', 'error') and _is_ai_render_type(j.type)])
+    queue_size = queue_size_4k + queue_size_ai
+    processing_count = processing_count_4k + processing_count_ai
+    completed_count = completed_count_4k + completed_count_ai
+    failed_count = failed_count_4k + failed_count_ai
+    
+    # Check if ANY AI engine is online
+    # Note: ai_render_monitors should be defined globally or in the current context
+    # If not, we use any_ai_online fallback
+    any_ai_online = (not ai_render_worker.is_paused) or \
+                    any(m.online for m in ai_render_monitors) if 'ai_render_monitors' in globals() else False or \
+                    external_ai_render_state.online
+
     engine_statuses = []
+    
+    # 1. First, add standard engines from the monitor list
     for e in engines:
         is_ai_host = _host(e.url) in ai_hosts
+        
+        # Find if there is a corresponding AI monitor for this engine
+        matching_ai_mon = next((m for m in ai_render_monitors if _host(m.url) == _host(e.url)), None) if 'ai_render_monitors' in globals() else None
+        
         caps = ["4K Render"]
-        if is_ai_host:
+        if is_ai_host or matching_ai_mon:
             caps.append("AI Render")
             
+        ai_status = {
+            "online": (matching_ai_mon.online if matching_ai_mon else False) or (not ai_render_worker.is_paused if is_ai_host else False),
+            "supported": True if (is_ai_host or matching_ai_mon) else False,
+            "url": matching_ai_mon.url if matching_ai_mon else (f"{e.url}/ai-render" if is_ai_host else None)
+        }
+
         engine_statuses.append({
             "name": e.name,
             "url": e.url,
@@ -2315,29 +2440,39 @@ def get_status():
             "last_check": e.last_check.isoformat() if e.last_check != datetime.min else None,
             "active_job": e.active_job, 
             "capabilities": caps,
-            # AI specific status for this engine
-            "ai_render": {
-                "online": (not ai_render_worker.is_paused if is_ai_host else False) or ((ai_render_monitor.online if ai_render_monitor else False) or external_ai_render_state.online),
-                "local_online": not ai_render_worker.is_paused if is_ai_host else False,
-                "external_online": (ai_render_monitor.online if ai_render_monitor else False) or external_ai_render_state.online,
-                "supported": is_ai_host,
-                "url": f"{e.url}/ai-render" if is_ai_host else None
-            }
-
+            "ai_render": ai_status
         })
+
+    # 2. Add any AI-only engines that aren't in the 4K list
+    if 'ai_render_monitors' in globals():
+        for am in ai_render_monitors:
+            if not any(_host(es["url"]) == _host(am.url) for es in engine_statuses):
+                engine_statuses.append({
+                    "name": f"AI Engine {_host(am.url)}",
+                    "url": am.url,
+                    "online": None, # No 4K support on this engine
+                    "last_check": am.last_check.isoformat() if am.last_check != datetime.min else None,
+                    "active_job": None,
+                    "capabilities": ["AI Render"],
+                    "ai_render": {
+                        "online": am.online,
+                        "supported": True,
+                        "url": am.url
+                    }
+                })
 
         
     # Estimate AI job wait/ETA in /status for dashboard parity with 4K engine
-    all_ai_jobs = list(ai_render_jobs.values()) + list(external_ai_render_jobs.values())
-    processing_ai_count = sum(1 for j in all_ai_jobs if j.get("status") == "processing")
-    queued_ai_jobs = [j for j in all_ai_jobs if j.get("status") in ("queued", "waiting_for_engine", "forwarded")]
+    all_ai_jobs_list = list(ai_render_jobs.values()) + list(external_ai_render_jobs.values())
+    processing_ai_count = sum(1 for j in all_ai_jobs_list if j.get("status") == "processing")
+    queued_ai_jobs = [j for j in all_ai_jobs_list if j.get("status") in ("queued", "waiting_for_engine", "forwarded")]
     queued_ai_sorted = sorted(queued_ai_jobs, key=lambda j: j.get("queued_at") or "")
     for idx, j in enumerate(queued_ai_sorted):
         estimated = ai_queue_intelligence.estimate_eta_minutes(processing_ai_count + idx)
         j["estimated_wait_minutes"] = estimated
         j["estimated_eta_minutes"] = estimated
 
-    for j in all_ai_jobs:
+    for j in all_ai_jobs_list:
         if j.get("status") == "processing":
             progress = float(j.get("progress", 0) or 0)
             avg_sec = ai_queue_intelligence.get_average_duration()
@@ -2350,7 +2485,25 @@ def get_status():
             j["estimated_eta_minutes"] = estimated
 
     # Aggregate active jobs for listing (including AI renders for "Current Process" box)
-    active_jobs_list = [e.active_job for e in engines if e.active_job]
+    active_jobs_list = []
+    
+    # Add 4K render processing jobs
+    for job in processing_jobs:
+        active_jobs_list.append({
+            "id": job.id,
+            "type": job.type,
+            "project_id": job.project_id,
+            "gallery_id": job.gallery_id,
+            "user_id": job.user_id,
+            "plan_id": job.plan_id,
+            "plan_name": job.plan_name,
+            "status": job.status,
+            "created_at": job.created_at,
+            "started_at": job.started_at,
+            "estimated_wait_minutes": job.estimated_wait_minutes,
+            "estimated_eta_minutes": job.estimated_wait_minutes,
+            "result": job.result
+        })
     
     # Mirror AI processing jobs into the active jobs list so dashboard displays them
     for jid, aj in ai_render_jobs.items():
@@ -2370,7 +2523,8 @@ def get_status():
                     "progress": aj.get("progress", 0),
                     "step": aj.get("current_step", "Processing"),
                     "message": aj.get("message", "Processing AI render..."),
-                    "image_url": aj.get("image_url") or aj.get("day_url")
+                    "image_url": aj.get("image_url") or aj.get("day_url"),
+                    "details": aj.get("details")
                 }
             })
             
@@ -2391,18 +2545,45 @@ def get_status():
                     "progress": aj.get("progress", 0),
                     "step": aj.get("current_step", "Processing"),
                     "message": aj.get("message", ""),
-                    "image_url": aj.get("image_url")
+                    "image_url": aj.get("image_url"),
+                    "details": aj.get("details")
                 }
             })
 
     return {
         "active_jobs": active_jobs_list, 
-        "queue_size": job_queue.qsize() + (ai_queued or 0) + (ai_ext_queued or 0),
+        "queue_size": queue_size,
+        "queue_size_4k": queue_size_4k,
+        "queue_size_ai": queue_size_ai,
         "processing_count": processing_count,
+        "processing_count_4k": processing_count_4k,
+        "processing_count_ai": processing_count_ai,
         "completed_count": completed_count,
+        "completed_count_4k": completed_count_4k,
+        "completed_count_ai": completed_count_ai,
         "failed_count": failed_count,
-        "is_busy": is_monitor_paused, 
-        "queued_jobs": _get_priority_sorted_jobs() + [
+        "failed_count_4k": failed_count_4k,
+        "failed_count_ai": failed_count_ai,
+        "is_busy": is_monitor_paused,
+        "ai_render_engine_online": any_ai_online,
+        "queued_jobs": [
+            {
+                "id": j.id,
+                "type": j.type,
+                "project_id": j.project_id,
+                "gallery_id": j.gallery_id,
+                "user_id": j.user_id,
+                "plan_id": j.plan_id,
+                "plan_name": j.plan_name,
+                "status": j.status,
+                "created_at": j.created_at,
+                "started_at": j.started_at,
+                "estimated_wait_minutes": j.estimated_wait_minutes,
+                "estimated_eta_minutes": j.estimated_wait_minutes,
+                "result": j.result
+            }
+            for j in waiting_jobs
+        ] + [
             {
                 "id": aj.get("job_id"),
                 "type": aj.get("display_type") or aj.get("type", "ai_render"),
@@ -2419,12 +2600,29 @@ def get_status():
                 "result": {
                     "progress": aj.get("progress", 0),
                     "step": aj.get("current_step", "Queued"),
-                    "message": aj.get("message", "Waiting in AI queue...")
+                    "message": aj.get("message", "Waiting in AI queue..."),
+                    "details": aj.get("details")
                 }
             }
             for aj in queued_ai_sorted
         ],
         "engines": engine_statuses, 
+        "history": [
+            {
+                "id": hj.id,
+                "type": hj.type,
+                "project_id": hj.project_id,
+                "gallery_id": hj.gallery_id,
+                "user_id": hj.user_id,
+                "plan_id": hj.plan_id,
+                "plan_name": hj.plan_name,
+                "status": hj.status,
+                "created_at": hj.created_at,
+                "completed_at": hj.completed_at,
+                "result": hj.result
+            }
+            for hj in _terminal_job_history_snapshot()
+        ],
         # --- AI Render Engine Section ---
         "ai_render_engine": {
             "online": (not ai_render_worker.is_paused) or (ai_render_monitor.online if ai_render_monitor else False) or external_ai_render_state.online,
@@ -2448,6 +2646,36 @@ def get_history():
     return _terminal_job_history_snapshot()
 
 
+@app.get("/queue-status")
+@app.get("/queue-status-public")
+def get_monitor_queue_status():
+    """
+    Returns the current status of all AI render jobs being tracked by the monitor.
+    This fulfills the engine status requirement when the monitor acts as its own AI engine.
+    """
+    all_jobs = []
+    # Add local AI jobs
+    for jid, aj in ai_render_jobs.items():
+        all_jobs.append({
+            "job_id": jid,
+            **aj
+        })
+    # Add external AI jobs
+    for jid, aj in external_ai_render_jobs.items():
+        if jid not in [j["job_id"] for j in all_jobs]:
+            all_jobs.append({
+                "job_id": jid,
+                **aj
+            })
+            
+    return {
+        "queue_size": sum(1 for j in all_jobs if j.get("status") in ("queued", "waiting_for_engine")),
+        "active_jobs_count": len(all_jobs),
+        "jobs": all_jobs,
+        "is_paused": ai_render_worker.is_paused or is_monitor_paused
+    }
+
+
 
 
 @app.post("/dashboard/login")
@@ -2458,6 +2686,18 @@ def dashboard_login(creds: LoginSchema):
     if creds.username == env_user and creds.password == env_pass:
         return {"status": "success", "token": "mock-session-token"} # Simple auth for now
     raise HTTPException(status_code=401, detail="Invalid credentials")
+
+@app.get("/suggestion-report")
+async def get_suggestion_report():
+    report_path = os.path.join(SUGGESTION_DIR, SUGGESTION_REPORT_FILENAME)
+    if not os.path.exists(report_path):
+        raise HTTPException(status_code=404, detail="Suggestion report not generated yet.")
+    return FileResponse(
+        report_path, 
+        media_type="application/pdf", 
+        filename=SUGGESTION_REPORT_FILENAME
+    )
+
 
 @app.get("/download-job/{job_id}")
 def download_job(job_id: str):
@@ -2685,6 +2925,9 @@ async def receive_status_update(
             target_job.completed_at = datetime.now().isoformat()
             queue_intelligence.record_terminal_job(target_job)
             save_job_artifacts(target_job)
+            # Add to main job history so it shows up in the dashboard table
+            if not any(hj.id == target_job.id for hj in job_history):
+                job_history.append(target_job)
             await refresh_queue_intelligence("job_terminal_status")
 
         asyncio.create_task(
@@ -2711,6 +2954,22 @@ async def receive_status_update(
                     ai_job_data["progress"] = target_job.result["progress"]
                     ai_job_data["message"] = target_job.result["message"]
                     ai_job_data["current_step"] = Step or target_job.result.get("step")
+                    
+                    # Sync URLs and Details for frontend display
+                    if final_image_url:
+                        ai_job_data["image_url"] = final_image_url
+                    if final_video_url:
+                        ai_job_data["video_url"] = final_video_url
+                    if "day_url" in target_job.result:
+                        ai_job_data["day_url"] = target_job.result["day_url"]
+                    if "night_url" in target_job.result:
+                        ai_job_data["night_url"] = target_job.result["night_url"]
+                    
+                    # Ensure Details are synced back to the AI job dictionary
+                    if extra_details:
+                        ai_job_data["details"] = extra_details
+                    elif "details" in target_job.result:
+                        ai_job_data["details"] = target_job.result["details"]
             
     return {"status": "received"}
 

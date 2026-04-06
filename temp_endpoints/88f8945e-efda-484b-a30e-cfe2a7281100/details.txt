@@ -1,0 +1,19 @@
+Job ID: 88f8945e-efda-484b-a30e-cfe2a7281100
+Type: ai_render
+Project ID: 3060
+Gallery ID: 3724
+User ID: 16780
+Subscription: Free (ID: 1)
+Queued At: 2026-04-05T10:29:31.178687
+Started At: -
+Completed At: 2026-04-05T10:29:57.026542
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 100%
+Message: AI render completed successfully.
+Current Step: completed
+Output URL: https://zrealtystoragedev.blob.core.windows.net/ai-images/88f8945e-efda-484b-a30e-cfe2a7281100_render.png

@@ -78,8 +78,37 @@ body {
 }
 
 .stat-info .stat-value {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-breakdown {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-weight: 500;
+}
+
+.stat-breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat-breakdown-label {
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.stat-breakdown-value {
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 /* Table Section */

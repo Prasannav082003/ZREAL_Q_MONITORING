@@ -1,0 +1,19 @@
+Job ID: 4d7f8548-465d-4dd1-abd9-3bd9275ac798
+Type: image
+Project ID: 3060
+Gallery ID: 3705
+User ID: 0
+Subscription: Free (ID: 1)
+Queued At: 2026-04-04T22:50:07.874573
+Started At: 2026-04-04T22:51:07.255042
+Completed At: 2026-04-04T22:52:33.988749
+Status: failed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 8.1 - 26.6
+Estimated Completion Minutes: 9.0
+Progress: 5%
+Message: Sorry, render failed
+Current Step: dispatching
+Engine: A5000 Server

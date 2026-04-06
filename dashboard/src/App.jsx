@@ -95,22 +95,57 @@ function App() {
   }
 
   const filteredJobs = allJobs.filter(job => {
-    // Only show 4K render jobs (image/video), exclude default/other types
-    const isValidType = job.type === 'image' || job.type === 'video';
-    if (!isValidType) return false;
+    // ONLY show 4K Unreal render jobs (image/video) in the bottom table
+    const normalizedType = (job.type || '').toLowerCase();
+    const isUnrealType = normalizedType === 'image' || 
+                         normalizedType === 'video' ||
+                         normalizedType === '4k_render';
+    
+    if (!isUnrealType) return false;
     
     if (filterStatus === 'ALL') return true;
-    if (filterStatus === 'QUEUED') return job.status?.toLowerCase() === 'queued';
-    if (filterStatus === 'PROCESSING') return job.status?.toLowerCase() === 'processing';
-    if (filterStatus === 'COMPLETED') return job.status?.toLowerCase() === 'completed';
-    if (filterStatus === 'FAILED') return job.status?.toLowerCase() === 'failed';
+    const s = (job.status || '').toLowerCase();
+    if (filterStatus === 'QUEUED') return s === 'queued' || s === 'waiting_for_engine' || s === 'forwarded';
+    if (filterStatus === 'PROCESSING') return s === 'processing';
+    if (filterStatus === 'COMPLETED') return s === 'completed';
+    if (filterStatus === 'FAILED') return s === 'failed';
     return true;
   });
 
-  // --- AI Render Jobs ---
+  // --- AI Render Job Filtering ---
   const aiJobs = aiRenderData?.jobs || [];
-  const premiumAiJobs = aiJobs.filter(j => j.is_premium);
-  const standardAiJobs = aiJobs.filter(j => !j.is_premium);
+  
+  // Combine live AI jobs with historical ones for a complete view
+  const combinedAiJobs = [...aiJobs];
+  if (history) {
+    history.forEach(hj => {
+      if (hj.type && (hj.type.includes('ai') || hj.type.includes('chatgpt') || hj.type.includes('sd_'))) {
+        // Only add if not already in live jobs
+        if (!combinedAiJobs.some(lj => lj.job_id === hj.id || lj.id === hj.id)) {
+          combinedAiJobs.push({
+            ...hj,
+            job_id: hj.id,
+            display_type: hj.type
+          });
+        }
+      }
+    });
+  }
+
+  const filterAiByGlobalStatus = (jobs) => {
+    if (filterStatus === 'ALL') return jobs;
+    return jobs.filter(job => {
+      const s = (job.status || '').toLowerCase();
+      if (filterStatus === 'QUEUED') return s === 'queued' || s === 'waiting_for_engine' || s === 'forwarded';
+      if (filterStatus === 'PROCESSING') return s === 'processing';
+      if (filterStatus === 'COMPLETED') return s === 'completed';
+      if (filterStatus === 'FAILED') return s === 'failed';
+      return true;
+    });
+  };
+
+  const premiumAiJobs = filterAiByGlobalStatus(combinedAiJobs.filter(j => j.is_premium));
+  const standardAiJobs = filterAiByGlobalStatus(combinedAiJobs.filter(j => !j.is_premium));
 
   const aiQueued = aiRenderData?.queued || 0;
   const aiProcessing = aiRenderData?.processing || 0;
@@ -202,6 +237,16 @@ function App() {
         <div className="stat-info">
           <div className="stat-label">Queue Size</div>
           <div className="stat-value">{status?.queue_size || 0}</div>
+          <div className="stat-breakdown">
+            <div className="stat-breakdown-item">
+              <span className="stat-breakdown-label">4K:</span>
+              <span className="stat-breakdown-value">{status?.queue_size_4k || 0}</span>
+            </div>
+            <div className="stat-breakdown-item">
+              <span className="stat-breakdown-label">AI:</span>
+              <span className="stat-breakdown-value">{status?.queue_size_ai || 0}</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -215,6 +260,16 @@ function App() {
         <div className="stat-info">
           <div className="stat-label">Processing</div>
           <div className="stat-value">{status?.processing_count || 0}</div>
+          <div className="stat-breakdown">
+            <div className="stat-breakdown-item">
+              <span className="stat-breakdown-label">4K:</span>
+              <span className="stat-breakdown-value">{status?.processing_count_4k || 0}</span>
+            </div>
+            <div className="stat-breakdown-item">
+              <span className="stat-breakdown-label">AI:</span>
+              <span className="stat-breakdown-value">{status?.processing_count_ai || 0}</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -228,6 +283,16 @@ function App() {
         <div className="stat-info">
           <div className="stat-label">Completed</div>
           <div className="stat-value">{status?.completed_count || 0}</div>
+          <div className="stat-breakdown">
+            <div className="stat-breakdown-item">
+              <span className="stat-breakdown-label">4K:</span>
+              <span className="stat-breakdown-value">{status?.completed_count_4k || 0}</span>
+            </div>
+            <div className="stat-breakdown-item">
+              <span className="stat-breakdown-label">AI:</span>
+              <span className="stat-breakdown-value">{status?.completed_count_ai || 0}</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -240,7 +305,17 @@ function App() {
         </div>
         <div className="stat-info">
           <div className="stat-label">Failed</div>
-          <div className="stat-value">{history?.filter(j => j.status === 'failed').length || (status?.failed_count || 0)}</div>
+          <div className="stat-value">{status?.failed_count || 0}</div>
+          <div className="stat-breakdown">
+            <div className="stat-breakdown-item">
+              <span className="stat-breakdown-label">4K:</span>
+              <span className="stat-breakdown-value">{status?.failed_count_4k || 0}</span>
+            </div>
+            <div className="stat-breakdown-item">
+              <span className="stat-breakdown-label">AI:</span>
+              <span className="stat-breakdown-value">{status?.failed_count_ai || 0}</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -267,11 +342,11 @@ function App() {
         <h1 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 700 }}>Zlendo Realty 4k Render Monitoring System</h1>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
           <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-            {status?.engines && status.engines.length > 0 ? (
+            {status?.engines && status.engines.filter(e => e.online !== null).length > 0 ? (
               <>
                 Engines: <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
-                  {status.engines.filter(e => e.online).length}
-                </span> / {status.engines.length} Online
+                  {status.engines.filter(e => e.online === true).length}
+                </span> / {status.engines.filter(e => e.online !== null).length} Online
               </>
             ) : (
               <span>Render Engines: <span style={{ color: 'var(--text-secondary)' }}>None configured</span></span>
@@ -282,6 +357,22 @@ function App() {
               </span>
             </span>
           </div>
+          <button
+            onClick={() => monitorService.downloadReport()}
+            style={{ 
+              padding: '0.4rem 0.8rem', 
+              fontSize: '0.75rem', 
+              background: 'rgba(59, 130, 246, 0.1)', 
+              color: '#3b82f6', 
+              border: '1px solid rgba(59, 130, 246, 0.3)',
+              fontWeight: 600
+            }}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ marginRight: '0.4rem', verticalAlign: 'middle' }}>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Analysis Report
+          </button>
           <button
             onClick={() => { localStorage.removeItem('dashboard_auth'); setIsAuthenticated(false); }}
             style={{ padding: '0.4rem 0.8rem', fontSize: '0.75rem', background: 'var(--surface-light)', border: '1px solid #30363d' }}
@@ -334,11 +425,10 @@ function App() {
                   <tr>
                     <th>Job ID</th>
                     <th>Type</th>
-                    <th>Project Info</th>
+                    <th>Project info</th>
+                    <th>Subscription</th>
                     <th>Status</th>
                     <th>Progress / Step</th>
-                    <th>Queue Location</th>
-                    <th>ETA</th>
                     <th>Started</th>
                     <th>Actions</th>
                   </tr>
@@ -355,6 +445,10 @@ function App() {
                       <td>
                         <div style={{ fontWeight: 600 }}>P: {job.project_id || 0}</div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>G: {job.gallery_id || 0}</div>
+                      </td>
+                      <td>
+                        <div style={{ fontWeight: 600, color: '#d97706' }}>{job.plan_name || 'Free'}</div>
+                        <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>ID: {job.plan_id || 1}</div>
                       </td>
                       <td>
                         <span className={`status-cell status-${(job.status || '').toUpperCase()}`}>
@@ -377,14 +471,6 @@ function App() {
                         <div className="step-text" style={{ color: 'var(--text-secondary)' }}>
                           {job.message || job.current_step}
                         </div>
-                      </td>
-                      <td>
-                        <span style={{ fontSize: '0.75rem', color: job.queue_source?.includes('External') ? '#f43f5e' : '#10b981' }}>
-                          {job.queue_source || 'Local Engine'}
-                        </span>
-                      </td>
-                      <td style={{ fontWeight: 600, color: '#f59e0b' }}>
-                        {job.status === 'queued' || job.status === 'waiting_for_engine' ? formatAiEta(job.estimated_eta_minutes) : '-'}
                       </td>
                       <td style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
                         {job.started_at ? new Date(job.started_at).toLocaleTimeString([], { hour12: false }) : '-'}
@@ -435,13 +521,6 @@ function App() {
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
                   Q: {aiQueued} | P: {aiProcessing} | ✓: {aiCompleted} | ✗: {aiFailed}
                 </div>
-                <button
-                  className="btn-details"
-                  onClick={() => setShowAiRender(false)}
-                  style={{ fontSize: '0.7rem' }}
-                >
-                  Hide
-                </button>
               </div>
             </div>
 
@@ -452,11 +531,10 @@ function App() {
                   <tr>
                     <th>Job ID</th>
                     <th>Type</th>
-                    <th>Project Info</th>
+                    <th>Project info</th>
+                    <th>Subscription</th>
                     <th>Status</th>
                     <th>Progress / Step</th>
-                    <th>Queue Location</th>
-                    <th>ETA</th>
                     <th>Started</th>
                     <th>Actions</th>
                   </tr>
@@ -478,6 +556,10 @@ function App() {
                         <td>
                           <div style={{ fontWeight: 600 }}>P: {job.project_id || 0}</div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>G: {job.gallery_id || 0}</div>
+                        </td>
+                        <td>
+                          <div style={{ fontWeight: 600, color: '#a855f7' }}>{job.plan_name || 'Free'}</div>
+                          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>ID: {job.plan_id || 1}</div>
                         </td>
                         <td>
                           <span className={`status-cell status-${(job.status || '').toUpperCase()}`}>
@@ -505,14 +587,6 @@ function App() {
                           }}>
                             {job.message || job.current_step || (job.status === 'queued' ? 'In queue...' : 'Processing...')}
                           </div>
-                        </td>
-                        <td>
-                          <span style={{ fontSize: '0.75rem', color: job.queue_source?.includes('External') ? '#f43f5e' : '#10b981' }}>
-                            {job.queue_source || 'Local Engine'}
-                          </span>
-                        </td>
-                        <td style={{ fontWeight: 600, color: '#a855f7' }}>
-                        {job.status === 'queued' || job.status === 'waiting_for_engine' ? formatAiEta(job.estimated_eta_minutes) : '-'}
                         </td>
                         <td style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
                           {job.started_at ? new Date(job.started_at).toLocaleTimeString([], { hour12: false }) : '-'}
@@ -859,20 +933,27 @@ function App() {
                   <span className="server-detail-label" style={{ color: 'var(--accent-color)', fontSize: '1rem' }}>{eng.name}</span>
                 </div>
                 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '1rem' }}>
+                <div style={{ 
+                  display: 'grid', 
+                  gridTemplateColumns: eng.online !== null ? '1fr 1fr' : '1fr', 
+                  gap: '1rem', 
+                  marginTop: '1rem' 
+                }}>
                   {/* 4K Render Engine Status Box */}
-                  <div style={{ 
-                    padding: '1rem', 
-                    background: 'rgba(255,255,255,0.03)', 
-                    borderRadius: '10px', 
-                    border: `1px solid ${eng.online ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)'}`,
-                    textAlign: 'center'
-                  }}>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginBottom: '0.5rem', fontWeight: 600 }}>4K RENDER ENGINE</div>
-                    <div style={{ color: eng.online ? '#10b981' : '#ef4444', fontWeight: 800, fontSize: '0.9rem' }}>
-                      {eng.online ? 'ONLINE' : 'OFFLINE'}
+                  {eng.online !== null && (
+                    <div style={{ 
+                      padding: '1rem', 
+                      background: 'rgba(255,255,255,0.03)', 
+                      borderRadius: '10px', 
+                      border: `1px solid ${eng.online ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)'}`,
+                      textAlign: 'center'
+                    }}>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginBottom: '0.5rem', fontWeight: 600 }}>4K RENDER ENGINE</div>
+                      <div style={{ color: eng.online ? '#10b981' : '#ef4444', fontWeight: 800, fontSize: '0.9rem' }}>
+                        {eng.online ? 'ONLINE' : 'OFFLINE'}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* AI Render Engine Status Box */}
                   <div style={{ 
@@ -896,18 +977,6 @@ function App() {
                       {eng.ai_render?.supported ? (
                          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                             <span>{eng.ai_render.online ? 'ONLINE' : 'OFFLINE'}</span>
-                            <div style={{ 
-                              fontSize: '0.65rem', 
-                              fontWeight: 500, 
-                              color: 'var(--text-secondary)', 
-                              marginTop: '4px',
-                              textTransform: 'uppercase',
-                              display: 'flex',
-                              gap: '8px'
-                            }}>
-                              <span style={{ color: eng.ai_render.local_online ? '#a855f7' : '' }}>L: {eng.ai_render.local_online ? 'ON' : 'OFF'}</span>
-                              <span style={{ color: eng.ai_render.external_online ? '#a855f7' : '' }}>E: {eng.ai_render.external_online ? 'ON' : 'OFF'}</span>
-                            </div>
                          </div>
                       ) : 'NOT SUPPORTED'}
                     </div>

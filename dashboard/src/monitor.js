@@ -64,6 +64,11 @@ export const monitorService = {
         window.open(`${API_URL}/download-job/${jobId}`, '_blank');
     },
 
+    // Download AI Suggestion Report
+    downloadReport: () => {
+        window.open(`${API_URL}/suggestion-report`, '_blank');
+    },
+
     // Mock function to trigger a test job from UI (with Auth)
     queueJob: async (type, requestBody) => {
         const params = new URLSearchParams({

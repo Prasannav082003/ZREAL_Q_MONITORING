@@ -1,0 +1,19 @@
+Job ID: b15ad6db-a174-4111-b205-386eff92406d
+Type: ai_render
+Project ID: 3060
+Gallery ID: 3719
+User ID: 16780
+Subscription: Free (ID: 1)
+Queued At: 2026-04-05T10:28:22.747228
+Started At: -
+Completed At: 2026-04-05T10:28:54.927343
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 100%
+Message: AI render completed successfully.
+Current Step: completed
+Output URL: https://zrealtystoragedev.blob.core.windows.net/ai-images/b15ad6db-a174-4111-b205-386eff92406d_render.png

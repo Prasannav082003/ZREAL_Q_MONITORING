@@ -1,0 +1,7 @@
+{
+  "message": "AI render completed successfully.",
+  "progress": 100,
+  "step": "completed",
+  "image_url": "https://zrealtystoragedev.blob.core.windows.net/ai-images/5a51aa83-74e7-47ec-929e-4016338d934d_render.png",
+  "render_type": "AI_RENDER"
+}
