@@ -1,0 +1,147 @@
+{
+  "job_id": "70bb9025-4690-48c9-935a-768ab6bbd343",
+  "project_id": 3034,
+  "gallery_id": 391,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-04-08T15:25:33.739477",
+  "process_end_time": "2026-04-08T15:26:32.680030",
+  "total_duration_seconds": 58.941,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Crema_Marfil/Marble020_4K-PNG_LR_Displacement.jpg",
+        "name": "Marble020_4K-PNG_LR_Displacement.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\3353c43d_Marble020_4K-PNG_HR_Displacement.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Crema_Marfil/Marble020_4K-PNG_LR_Color.jpg",
+        "name": "Marble020_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\05d517d2_Marble020_4K-PNG_HR_Color.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Carrara_White/Marble005_4K-PNG_LR_Displacement.jpg",
+        "name": "Marble005_4K-PNG_LR_Displacement.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\64436cd0_Marble005_4K-PNG_HR_Displacement.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Cabinet/Minimalist_Cabinet/MinimalistKitchenCabinet_HP.glb",
+        "name": "MinimalistKitchenCabinet_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8449403c_MinimalistKitchenCabinet_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dining_Set/Modern_DiningTable/Modern_Dinningset_HP.glb",
+        "name": "Modern_Dinningset_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\4add900d_Modern_Dinningset_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Carrara_White/Marble005_4K-PNG_LR_Color.jpg",
+        "name": "Marble005_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\a9d457eb_Marble005_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Minimalist_CeilingLight/MinimalistCeilingLight_HP.glb",
+        "name": "MinimalistCeilingLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\3fc7f15d_MinimalistCeilingLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Fridge/Nordic_Fridge/Nordic_Fridge_HP.glb",
+        "name": "Nordic_Fridge_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\7b0ffbc2_Nordic_Fridge_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Carrara_White/Marble005_4K-PNG_LR_NormalGL.jpg",
+        "name": "Marble005_4K-PNG_LR_NormalGL.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\0c33df53_Marble005_4K-PNG_HR_NormalGL.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Crema_Marfil/Marble020_4K-PNG_LR_Roughness.jpg",
+        "name": "Marble020_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\f508e449_Marble020_4K-PNG_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Crema_Marfil/Marble020_4K-PNG_LR_NormalGL.jpg",
+        "name": "Marble020_4K-PNG_LR_NormalGL.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\302bebae_Marble020_4K-PNG_HR_NormalGL.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Carrara_White/Marble005_4K-PNG_LR_Roughness.jpg",
+        "name": "Marble005_4K-PNG_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\9670a8a0_Marble005_4K-PNG_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/Rug/rug_HP.glb",
+        "name": "rug_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\a8b7aed6_rug_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 13
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.062,
+    "glb_creation_time_seconds": 0.062,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-08T15:25:33.825007"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-04-08T15:25:33.845382"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-04-08T15:25:33.845382"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-04-08T15:26:27.294138"
+    },
+    {
+      "step": "completed",
+      "status": "Completed(2)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-04-08T15:26:32.674263"
+    }
+  ]
+}

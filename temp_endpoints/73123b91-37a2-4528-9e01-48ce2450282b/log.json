@@ -1,0 +1,10 @@
+{
+  "message": "AI render completed successfully.",
+  "progress": 100,
+  "step": "completed",
+  "image_url": "https://zrealtystoragedev.blob.core.windows.net/ai-images/73123b91-37a2-4528-9e01-48ce2450282b_render.png",
+  "render_type": "CHATGPT_CONVERT_DAY",
+  "details": {
+    "image_url": "https://zrealtystoragedev.blob.core.windows.net/ai-images/73123b91-37a2-4528-9e01-48ce2450282b_render.png"
+  }
+}

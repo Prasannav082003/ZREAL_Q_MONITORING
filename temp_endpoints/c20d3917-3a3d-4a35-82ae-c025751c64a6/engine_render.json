@@ -1,0 +1,140 @@
+{
+  "job_id": "c20d3917-3a3d-4a35-82ae-c025751c64a6",
+  "project_id": 3033,
+  "gallery_id": 390,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-04-08T11:26:40.062654",
+  "process_end_time": "2026-04-08T11:27:33.921908",
+  "total_duration_seconds": 53.859,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Windows/Minimalistic_Window_HP.glb",
+        "name": "Minimalistic_Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\6539d990_Minimalistic_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_Office_Floor/Marble_LR_Roughness.png",
+        "name": "Marble_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\2e48ca0b_Marble_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Country_Coffeetable1/Country_Coffeetable_HP.glb",
+        "name": "Country_Coffeetable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\4400a3db_Country_Coffeetable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_Office_Floor/Marble_LR_Height.png",
+        "name": "Marble_LR_Height.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d46cc1eb_Marble_HR_Height.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/office_Frame/office%20Frame_HP.glb",
+        "name": "office%20Frame_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\294cd992_office Frame_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Uncategorized/Work_Rug_HP/Work_Rug_HP_high.glb",
+        "name": "Work_Rug_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\7c8b79e7_Work_Rug_HP_high.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Doors/Modern_Door_HP.glb",
+        "name": "Modern_Door_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\97c13744_Modern_Door_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Double_Seater_Sofa/Nordic_Sofa_HP.glb",
+        "name": "Nordic_Sofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\063e4ae9_Nordic_Sofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Nordic_Sidetable1/Nordic_SideTable_HP.glb",
+        "name": "Nordic_SideTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\70e9e48d_Nordic_SideTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Shelves/FloatingShelf/Shelf_HP.glb",
+        "name": "Shelf_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\4c3371b3_Shelf_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_Office_Floor/Marble_LR_Normal.png",
+        "name": "Marble_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\47b41b8d_Marble_HR_normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Tiles/Country_Office_Floor/Marble_LR_BaseColor.png",
+        "name": "Marble_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d4f07234_Marble_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Nordic_Armchair/Nordic_Armchair_HP.glb",
+        "name": "Nordic_Armchair_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\62cd757f_Nordic_Armchair_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 13
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.906,
+    "glb_creation_time_seconds": 0.938,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-08T11:26:40.178363"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-08T11:26:40.180441"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.047,
+      "status_code": 200,
+      "timestamp": "2026-04-08T11:26:40.185132"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.047,
+      "status_code": 200,
+      "timestamp": "2026-04-08T11:27:29.690858"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Job ID: ac378133-dc0a-4b24-a0e2-b3c69d586207
+Type: ai_render
+Project ID: 3060
+Gallery ID: 3760
+User ID: 16780
+Subscription: Free (ID: 1)
+Queued At: 2026-04-07T18:29:26.971169
+Started At: -
+Completed At: 2026-04-07T18:29:53.270248
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 100%
+Message: AI render completed successfully.
+Current Step: completed
+Output URL: https://zrealtystoragedev.blob.core.windows.net/ai-images/ac378133-dc0a-4b24-a0e2-b3c69d586207_render.png

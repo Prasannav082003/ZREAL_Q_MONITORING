@@ -856,6 +856,103 @@ def get_engine_status():
     }
 
 
+def _normalize_active_job(job_id: Optional[str], job_info: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    if not job_info:
+        return None
+
+    normalized = dict(job_info)
+    if job_id:
+        normalized.setdefault("id", job_id)
+        normalized.setdefault("job_id", job_id)
+    normalized.setdefault("step", normalized.get("current_step", normalized.get("message", "")))
+    normalized.setdefault("progress", normalized.get("progress", 0))
+    normalized.setdefault("message", normalized.get("message", ""))
+    normalized.setdefault("started_at", normalized.get("started_at") or normalized.get("queued_at"))
+    normalized.setdefault("type", normalized.get("type", "image"))
+    return normalized
+
+
+def _build_engine_status_payload() -> Dict[str, Any]:
+    with queue_lock:
+        active_list = [(job_id, job) for job_id, job in active_jobs.items() if job.get("status") in ["queued", "processing"]]
+        is_busy = len(active_list) > 0
+        current_job = _normalize_active_job(*list(active_jobs.items())[-1]) if active_jobs else None
+
+    return {
+        "is_busy": is_busy,
+        "queue_size": render_queue.qsize(),
+        "active_job": current_job,
+    }
+def _build_ai_compat_health_payload() -> Dict[str, Any]:
+    """
+    Compatibility payload for callers that probe the 4K backend through
+    /health or /ai-render/health.
+    """
+    with queue_lock:
+        jobs_snapshot = list(active_jobs.values())
+        current_job = dict(list(active_jobs.items())[-1][1]) if active_jobs else None
+
+        queued_count = sum(1 for job in jobs_snapshot if job.get("status") == "queued")
+        processing_count = sum(1 for job in jobs_snapshot if job.get("status") == "processing")
+        completed_count = sum(1 for job in jobs_snapshot if job.get("status") == "completed")
+        failed_count = sum(1 for job in jobs_snapshot if job.get("status") == "failed")
+
+    return {
+        "status": "ok",
+        "service": "4k render backend",
+        "engine_online": True,
+        "engine_url": "embedded://4k-render-backend",
+        "engine_last_check": datetime.now().isoformat(),
+        "is_paused": False,
+        "is_busy": (queued_count + processing_count) > 0,
+        "queue_size": render_queue.qsize(),
+        "active_jobs_count": len(jobs_snapshot),
+        "total_jobs": len(jobs_snapshot),
+        "queued": queued_count,
+        "processing": processing_count,
+        "completed": completed_count,
+        "failed": failed_count,
+        "current_job": current_job,
+    }
+
+
+@app.get("/health")
+@app.get("/ai-render")
+@app.get("/ai-render/")
+@app.get("/ai-render/health")
+@app.get("/ai-render/engine-status")
+def ai_compat_health():
+    return _build_ai_compat_health_payload()
+
+
+@app.get("/ai-render/queue-status")
+@app.get("/ai-render/queue-status-public")
+def ai_compat_queue_status():
+    with queue_lock:
+        jobs = [{"job_id": job_id, **dict(job_info)} for job_id, job_info in active_jobs.items()]
+
+    return {
+        "queue_size": sum(1 for job in jobs if job.get("status") in ("queued", "processing")),
+        "active_jobs_count": len(jobs),
+        "jobs": jobs,
+        "is_paused": False,
+    }
+
+
+@app.get("/ai-render/job-status/{job_id}")
+def ai_compat_job_status(job_id: str):
+    with queue_lock:
+        job_info = active_jobs.get(job_id)
+        if not job_info:
+            raise HTTPException(status_code=404, detail=f"Job {job_id} not found")
+
+        response = dict(job_info)
+
+    response["job_id"] = job_id
+    response["current_queue_size"] = render_queue.qsize()
+    return JSONResponse(status_code=200, content=response)
+
+
 @app.post("/api/cancel-job/{job_id}")
 async def cancel_job(job_id: str):
     """

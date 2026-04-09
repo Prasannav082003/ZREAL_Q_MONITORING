@@ -1,0 +1,19 @@
+Job ID: d469a146-740d-455d-8eb8-e7c7beef4d84
+Type: ai_render
+Project ID: 3060
+Gallery ID: 3779
+User ID: 16780
+Subscription: Free (ID: 1)
+Queued At: 2026-04-07T20:24:16.147767
+Started At: -
+Completed At: 2026-04-07T20:24:42.396242
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 100%
+Message: AI render completed successfully.
+Current Step: completed
+Output URL: https://zrealtystoragedev.blob.core.windows.net/ai-images/d469a146-740d-455d-8eb8-e7c7beef4d84_render.png

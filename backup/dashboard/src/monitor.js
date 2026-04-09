@@ -1,12 +1,13 @@
 import axios from 'axios';
 
-// Ensure this matches your Monitor Server config
-// In production, might want to make this configurable
 const protocol = window.location.protocol;
 const hostname = window.location.hostname;
-const port = 4456; // Match MONITOR_PORT from .env
-const API_URL = `${protocol}//${hostname}:${port}`;
-console.log("Monitor Service API URL:", API_URL);
+const fallbackPort = 4456; // Match MONITOR_PORT from .env
+const configuredApiUrl = (import.meta.env.VITE_MONITOR_API_URL || '').trim();
+const configuredPort = (import.meta.env.VITE_MONITOR_PORT || '').trim();
+const API_URL = configuredApiUrl || `${protocol}//${hostname}:${configuredPort || fallbackPort}`;
+
+console.log('Monitor Service API URL:', API_URL);
 
 export const monitorService = {
     getStatus: async () => {
@@ -62,6 +63,11 @@ export const monitorService = {
     // Download Job Artifacts
     downloadJob: (jobId) => {
         window.open(`${API_URL}/download-job/${jobId}`, '_blank');
+    },
+
+    // Download AI Suggestion Report
+    downloadReport: () => {
+        window.open(`${API_URL}/suggestion-report`, '_blank');
     },
 
     // Mock function to trigger a test job from UI (with Auth)

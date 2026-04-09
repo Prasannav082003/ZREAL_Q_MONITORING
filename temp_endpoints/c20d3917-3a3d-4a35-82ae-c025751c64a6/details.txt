@@ -1,0 +1,19 @@
+Job ID: c20d3917-3a3d-4a35-82ae-c025751c64a6
+Type: video
+Project ID: 3033
+Gallery ID: 390
+User ID: 0
+Subscription: Pro Plus (ID: 3)
+Queued At: 2026-04-08T11:26:09.490155
+Started At: 2026-04-08T11:26:39.497508
+Completed At: 2026-04-08T11:27:37.163961
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 6.0 - 10.8
+Estimated Completion Minutes: 8.0
+Progress: 100%
+Message: Your video is ready!
+Current Step: Completed
+Engine: A5000 Server

@@ -89,23 +89,64 @@ def _normalize_fallback_engine_url(raw_url: str) -> str:
     return urlunparse(parsed._replace(path=path))
 
 
+def _plan_engine_mode(plan_id: int) -> str:
+    """
+    Returns the preferred AI routing mode for a plan.
+    Supported values: external, local, auto.
+    """
+    raw = (
+        os.getenv(f"AI_PLAN_{plan_id}_ENGINE", "").strip()
+        or os.getenv(f"PLAN_{plan_id}_ENGINE", "").strip()
+    ).lower()
+    if raw in {"external", "local", "auto"}:
+        return raw
+    return "external" if plan_id == 1 else "local"
+
+
+def _plan_priority_value(plan_id: int) -> int:
+    """
+    Converts a plan priority name from .env into a numeric queue priority.
+    high -> 1, medium -> 2, low -> 3
+    """
+    raw = (
+        os.getenv(f"AI_PLAN_{plan_id}_PRIORITY", "").strip()
+        or os.getenv(f"PLAN_{plan_id}_PRIORITY", "").strip()
+    ).lower()
+    if raw in {"high", "highest", "1"}:
+        return 1
+    if raw in {"medium", "med", "2"}:
+        return 2
+    if raw in {"low", "lowest", "3"}:
+        return 3
+    return 1 if plan_id == 3 else 2 if plan_id == 2 else 3
+
+
 # ── Fallback AI Engines (for forwarding) ──────────────────────────────────────
 def load_fallback_engines() -> List[Dict[str, str]]:
     engines = []
-    # 1. Check indexed ENGINE_N_AI_URL
+    # 1. Check indexed ENGINE_N_AI_URL / ENGINE_N_URL
     import re
     indexed_indices = set()
     for key in os.environ.keys():
-        match = re.match(r"^ENGINE_(\d+)_AI_URL$", key)
+        match = re.match(r"^ENGINE_(\d+)_(AI_URL|URL|4K_URL)$", key)
         if match:
             indexed_indices.add(int(match.group(1)))
     
     for idx in sorted(list(indexed_indices)):
-        url = os.getenv(f"ENGINE_{idx}_AI_URL", "").strip()
-        if url:
+        url_ai = os.getenv(f"ENGINE_{idx}_AI_URL", "").strip()
+        url_4k = (os.getenv(f"ENGINE_{idx}_4K_URL") or os.getenv(f"ENGINE_{idx}_URL", "")).strip()
+        key_ai = os.getenv(f"ENGINE_{idx}_AI_KEY", "").strip()
+        key_4k = (os.getenv(f"ENGINE_{idx}_4K_KEY") or os.getenv(f"ENGINE_{idx}_API_KEY", "")).strip()
+
+        if not url_ai and url_4k:
+            url_ai = _normalize_fallback_engine_url(url_4k)
+            if not key_ai:
+                key_ai = key_4k
+
+        if url_ai:
             engines.append({
-                "url": _normalize_fallback_engine_url(url),
-                "api_key": os.getenv(f"ENGINE_{idx}_AI_KEY", "").strip(),
+                "url": _normalize_fallback_engine_url(url_ai),
+                "api_key": key_ai or key_4k,
                 "name": os.getenv(f"ENGINE_{idx}_NAME", f"Engine {idx}")
             })
             
@@ -116,7 +157,7 @@ def load_fallback_engines() -> List[Dict[str, str]]:
         if not any(e["url"] == norm_legacy for e in engines):
             engines.append({
                 "url": norm_legacy,
-                "api_key": os.getenv("FALLBACK_AI_RENDER_ENGINE_API_KEY", "").strip(),
+                "api_key": os.getenv("FALLBACK_AI_RENDER_ENGINE_API_KEY", "").strip() or os.getenv("ENGINE_1_API_KEY", "").strip(),
                 "name": "Legacy Fallback"
             })
             
@@ -184,6 +225,16 @@ def is_local_ai_busy() -> bool:
         convert_day_processing = sum(1 for j in active_convert_day_jobs.values() if j.get("status") in ("queued", "processing"))
     return (chatgpt_processing + convert_day_processing) > 0
 
+
+def _set_ai_job_wait_state(job_id: str, job_type: str, message: str, step: str = "waiting_for_engine") -> None:
+    """Update an AI job so the dashboard shows it waiting for the shared render slot."""
+    with ai_queue_lock:
+        target_dict = active_chatgpt_jobs if job_type == "chatgpt_day_night" else active_convert_day_jobs
+        if job_id in target_dict:
+            target_dict[job_id]["status"] = "queued"
+            target_dict[job_id]["current_step"] = step
+            target_dict[job_id]["message"] = message
+
 async def forward_to_fallback(endpoint: str, project_id: int, gallery_id: int, user_id: int, filename: str, contents: bytes, job_id: Optional[str] = None):
     """Forward the file payload to the fallback engine asynchronously."""
     url = f"{FALLBACK_AI_RENDER_ENGINE_URL}/{endpoint}"
@@ -207,6 +258,139 @@ async def forward_to_fallback(endpoint: str, project_id: int, gallery_id: int, u
         except Exception as exc:
             logger.error(f"Failed to forward to fallback engine: {exc}")
             return None
+
+
+def _render_type_for_job_type(job_type: str) -> str:
+    normalized = (job_type or "").strip().lower()
+    if normalized == "chatgpt_day_night":
+        return "CHATGPT_DAY_NIGHT"
+    if normalized == "convert_day":
+        return "CHATGPT_CONVERT_DAY"
+    return "sd_airender"
+
+
+def _watch_forwarded_job_completion(
+    local_job_id: str,
+    external_job_id: str,
+    engine_url: str,
+    api_key: str,
+    job_type: str,
+    project_id: int,
+    gallery_id: int,
+    user_id: int,
+    plan_name: str,
+    lock_host: Optional[str] = None,
+    lock_job_id: Optional[str] = None,
+) -> None:
+    """
+    Poll the external engine until the forwarded job reaches a terminal state.
+
+    This is the safety net for free-user AI jobs. If the external engine does not
+    callback into this monitor process, we still push the completion state back
+    through _send_status so the dashboard gets the final AI status.
+    """
+    headers = {}
+    if api_key:
+        headers["X-API-Key"] = api_key
+
+    status_url = f"{engine_url}/job-status/{external_job_id}"
+    render_type = _render_type_for_job_type(job_type)
+    last_signature = None
+    shared_lock_id = lock_job_id or local_job_id
+
+    def _release_shared_lock() -> None:
+        if lock_host and shared_lock_id:
+            render_lock_manager.unlock_host(lock_host, shared_lock_id)
+
+    try:
+        while not is_shutting_down:
+            try:
+                resp = requests.get(status_url, headers=headers, timeout=30)
+                if resp.status_code != 200:
+                    if resp.status_code == 404:
+                        logger.warning(
+                            "Forwarded job %s not found at %s; stopping watcher.",
+                            local_job_id,
+                            status_url,
+                        )
+                        return
+                    time.sleep(5)
+                    continue
+
+                data = resp.json() or {}
+                status_text = str(data.get("status") or data.get("StatusText") or "processing").lower()
+                progress = int(data.get("progress") or data.get("Progress") or 0)
+                step = str(data.get("current_step") or data.get("step") or data.get("Step") or "processing")
+                message = str(data.get("message") or data.get("StatusMessage") or step or "Processing update received")
+                image_url = data.get("image_url") or data.get("day_url")
+                details = data.get("details") or {}
+                if not isinstance(details, dict):
+                    details = {}
+                if image_url:
+                    details.setdefault("image_url", image_url)
+                if data.get("night_url"):
+                    details.setdefault("night_url", data.get("night_url"))
+
+                current_signature = json.dumps(
+                    {
+                        "status": status_text,
+                        "progress": progress,
+                        "step": step,
+                        "message": message,
+                        "image_url": image_url,
+                        "details": details,
+                    },
+                    sort_keys=True,
+                    default=str,
+                )
+
+                if current_signature != last_signature:
+                    last_signature = current_signature
+                    with ai_queue_lock:
+                        target_dict = active_chatgpt_jobs if job_type == "chatgpt_day_night" else active_convert_day_jobs
+                        if local_job_id in target_dict:
+                            target_dict[local_job_id].update({
+                                "status": status_text,
+                                "progress": progress,
+                                "message": message,
+                                "current_step": step,
+                                "external_job_id": external_job_id,
+                                "queue_source": "External Fallback",
+                                "engine_url": engine_url,
+                                "engine_host": lock_host,
+                            })
+                            if image_url:
+                                target_dict[local_job_id]["image_url"] = image_url
+                            if data.get("day_url"):
+                                target_dict[local_job_id]["day_url"] = data.get("day_url")
+                            if data.get("night_url"):
+                                target_dict[local_job_id]["night_url"] = data.get("night_url")
+                            if details:
+                                target_dict[local_job_id]["details"] = details
+
+                    _send_status(
+                        project_id,
+                        gallery_id,
+                        user_id,
+                        local_job_id,
+                        status_text,
+                        step,
+                        progress,
+                        message,
+                        render_type=render_type,
+                        image_url=image_url,
+                        details=details,
+                    )
+
+                if status_text in {"completed", "failed", "error"}:
+                    return
+
+                time.sleep(5)
+            except Exception as exc:
+                logger.warning(f"Forwarded job watcher error for {local_job_id}: {exc}")
+                time.sleep(10)
+    finally:
+        _release_shared_lock()
 
 # ─────────────────────────────────────────────────────────────────────────────
 # HELPER: Azure Blob Upload
@@ -649,6 +833,11 @@ def _chatgpt_worker_thread():
         local_host = AI_RENDER_HOST
         if render_lock_manager.is_host_busy(local_host):
             # Host busy with 4K render, put job back and wait
+            _set_ai_job_wait_state(
+                job["job_id"],
+                job["type"],
+                f"Shared engine busy on {local_host}. Waiting to start...",
+            )
             chatgpt_queue.put(job)
             time.sleep(5)
             continue
@@ -699,6 +888,11 @@ def _convert_day_worker_thread():
         # GPU Mutual Exclusion Check
         local_host = AI_RENDER_HOST
         if render_lock_manager.is_host_busy(local_host):
+            _set_ai_job_wait_state(
+                job["job_id"],
+                job["type"],
+                f"Shared engine busy on {local_host}. Waiting to start...",
+            )
             convert_day_queue.put(job)
             time.sleep(5)
             continue
@@ -777,6 +971,7 @@ def _external_forwarding_worker_thread():
                 # Selection logic: find the first available engine or cycle through them
                 for eng_cfg in FALLBACK_AI_ENGINES:
                     url = f"{eng_cfg['url']}/{endpoint}"
+                    target_host = render_lock_manager.get_hostname(eng_cfg["url"])
                     headers = {}
                     if eng_cfg['api_key']:
                         headers["X-API-Key"] = eng_cfg['api_key']
@@ -791,16 +986,33 @@ def _external_forwarding_worker_thread():
                         "PlanName": job.get("plan_name", "Free")
                     }
 
+                    if render_lock_manager.is_host_busy(target_host):
+                        logger.info(f"Shared engine host busy for job {job_id} on {target_host}; waiting...")
+                        _set_ai_job_wait_state(
+                            job_id,
+                            job["type"],
+                            f"Shared engine busy on {target_host}. Waiting to forward...",
+                        )
+                        continue
+
+                    render_lock_manager.lock_host(target_host, job_id)
                     logger.info(f"Forwarding job {job_id} to AI engine: {eng_cfg['name']} ({eng_cfg['url']})")
                     try:
                         resp = requests.post(url, params=params, files=files, headers=headers, timeout=60.0)
                         if resp.status_code in (200, 202):
+                            with ai_queue_lock:
+                                target_dict = active_chatgpt_jobs if job["type"] == "chatgpt_day_night" else active_convert_day_jobs
+                                if job_id in target_dict:
+                                    target_dict[job_id]["engine_url"] = eng_cfg["url"]
+                                    target_dict[job_id]["engine_host"] = target_host
                             break # Success!
                         else:
                             logger.warning(f"Engine {eng_cfg['name']} returned {resp.status_code}. Trying next...")
+                            render_lock_manager.unlock_host(target_host, job_id)
                     except Exception as e:
                         logger.warning(f"Engine {eng_cfg['name']} unreachable: {e}. Trying next...")
                         resp = None
+                        render_lock_manager.unlock_host(target_host, job_id)
                 
                 # If we exhausted all engines
                 if not resp or resp.status_code not in (200, 202):
@@ -816,6 +1028,7 @@ def _external_forwarding_worker_thread():
                     ext_data = resp.json()
                     ext_eta = ext_data.get("estimated_eta_minutes")
                     ext_msg = ext_data.get("message", "Waiting for external engine processing...")
+                    external_job_id = ext_data.get("job_id") or job_id
                     logger.info(f"✅ Successfully forwarded job {job_id} to external engine. ETA from engine: {ext_eta}m")
                     with ai_queue_lock:
                         target_dict = active_chatgpt_jobs if job["type"] == "chatgpt_day_night" else active_convert_day_jobs
@@ -824,13 +1037,30 @@ def _external_forwarding_worker_thread():
                                 "status": "forwarded",
                                 "message": ext_msg,
                                 "current_step": "forwarded",
-                                "external_job_id": ext_data.get("job_id"),
+                                "external_job_id": external_job_id,
                                 "queue_source": "External Fallback"
                             }
                             if ext_eta is not None:
                                 update_data["estimated_eta_minutes"] = ext_eta
                                 update_data["estimated_wait_minutes"] = ext_eta
                             target_dict[job_id].update(update_data)
+                    watcher = Thread(
+                        target=_watch_forwarded_job_completion,
+                        daemon=True,
+                        name=f"ai_forward_watch_{job_id[:8]}",
+                        args=(
+                            job_id,
+                            external_job_id,
+                            eng_cfg["url"],
+                            eng_cfg.get("api_key", ""),
+                            job["type"],
+                            job["project_id"],
+                            job["gallery_id"],
+                            job["user_id"],
+                            job.get("plan_name", "Free"),
+                        ),
+                    )
+                    watcher.start()
                     success = True
                 
             except Exception as exc:
@@ -980,14 +1210,18 @@ async def convert_day(
         raise HTTPException(status_code=400, detail="File too large — max 20 MB")
 
     job_id = str(uuid.uuid4())
-    
+    plan_engine = _plan_engine_mode(plan_id)
+    plan_priority = _plan_priority_value(plan_id)
+
     # Routing Logic:
-    # Free users (PlanId 1) -> Always External AI (if available)
-    # Pro/Pro Plus users (PlanId 2, 3) -> Always Local AI
-    
-    if plan_id == 1 and FALLBACK_AI_RENDER_ENGINE_URL:
+    # PLAN_<n>_ENGINE controls where the AI job runs:
+    #   external -> forward to the external engine
+    #   local    -> stay on the local embedded worker
+    #   auto     -> use the legacy behavior
+
+    if plan_engine == "external" and FALLBACK_AI_RENDER_ENGINE_URL:
         status_msg = "OFFLINE" if not external_engine_online else "ONLINE"
-        logger.info(f"Free user detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
+        logger.info(f"Plan {plan_id} detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
         
         job_id = str(uuid.uuid4())
         input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
@@ -1010,7 +1244,7 @@ async def convert_day(
                 "progress": 0,
                 "message": _customer_eta_message(estimated_eta_minutes),
                 "current_step": "queued",
-                "details": {"routing": "external_queue"},
+                "details": {"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority},
                 "estimated_eta_minutes": estimated_eta_minutes,
                 "estimated_wait_minutes": estimated_eta_minutes,
             }
@@ -1031,7 +1265,7 @@ async def convert_day(
                      "queued", "queued", 0, _customer_eta_message(estimated_eta_minutes),
                      render_type="sd_airender",
                      estimated_eta_minutes=estimated_eta_minutes,
-                     details={"routing": "external_queue"})
+                     details={"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority})
         
         return JSONResponse(status_code=202, content={
             "success": True,
@@ -1042,9 +1276,169 @@ async def convert_day(
             "estimated_wait_minutes": estimated_eta_minutes,
         })
 
-    elif plan_id in [2, 3] or plan_id > 3:
-        logger.info(f"Premium user detected ({plan_name}). Routing to Local ChatGPT AI.")
-    elif is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL and external_engine_online:
+    elif plan_engine == "auto" and plan_id == 1 and FALLBACK_AI_RENDER_ENGINE_URL:
+        status_msg = "OFFLINE" if not external_engine_online else "ONLINE"
+        logger.info(f"Free user detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
+        job_id = str(uuid.uuid4())
+        input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
+        with open(input_path, "wb") as f:
+            f.write(contents)
+
+        with ai_queue_lock:
+            estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(max(0, external_forwarding_queue.qsize()))
+            active_convert_day_jobs[job_id] = {
+                "status": "queued",
+                "display_type": _ai_display_type("convert_day"),
+                "project_id": project_id,
+                "gallery_id": gallery_id,
+                "user_id": user_id,
+                "plan_id": plan_id,
+                "plan_name": plan_name,
+                "subscription": f"{plan_name} (ID: {plan_id})",
+                "queued_at": datetime.now().isoformat(),
+                "progress": 0,
+                "message": _customer_eta_message(estimated_eta_minutes),
+                "current_step": "queued",
+                "details": {"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority},
+                "estimated_eta_minutes": estimated_eta_minutes,
+                "estimated_wait_minutes": estimated_eta_minutes,
+            }
+
+        external_forwarding_queue.put({
+            "job_id": job_id,
+            "endpoint": "convert-day/",
+            "project_id": project_id,
+            "gallery_id": gallery_id,
+            "user_id": user_id,
+            "filename": image.filename,
+            "input_path": input_path,
+            "type": "convert_day"
+        })
+
+        _send_status(project_id, gallery_id, user_id, job_id, 
+                     "queued", "queued", 0, _customer_eta_message(estimated_eta_minutes),
+                     render_type="sd_airender",
+                     estimated_eta_minutes=estimated_eta_minutes,
+                     details={"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority})
+
+        return JSONResponse(status_code=202, content={
+            "success": True,
+            "message": _customer_eta_message(estimated_eta_minutes),
+            "job_id": job_id,
+            "status": "queued",
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
+        })
+
+    elif plan_engine == "auto" and plan_id == 1 and FALLBACK_AI_RENDER_ENGINE_URL:
+        status_msg = "OFFLINE" if not external_engine_online else "ONLINE"
+        logger.info(f"Free user detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
+        job_id = str(uuid.uuid4())
+        input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
+        with open(input_path, "wb") as f:
+            f.write(contents)
+
+        with ai_queue_lock:
+            estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(max(0, external_forwarding_queue.qsize()))
+            active_convert_day_jobs[job_id] = {
+                "status": "queued",
+                "display_type": _ai_display_type("convert_day"),
+                "project_id": project_id,
+                "gallery_id": gallery_id,
+                "user_id": user_id,
+                "plan_id": plan_id,
+                "plan_name": plan_name,
+                "subscription": f"{plan_name} (ID: {plan_id})",
+                "queued_at": datetime.now().isoformat(),
+                "progress": 0,
+                "message": _customer_eta_message(estimated_eta_minutes),
+                "current_step": "queued",
+                "details": {"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority},
+                "estimated_eta_minutes": estimated_eta_minutes,
+                "estimated_wait_minutes": estimated_eta_minutes,
+            }
+
+        external_forwarding_queue.put({
+            "job_id": job_id,
+            "endpoint": "convert-day/",
+            "project_id": project_id,
+            "gallery_id": gallery_id,
+            "user_id": user_id,
+            "filename": image.filename,
+            "input_path": input_path,
+            "type": "convert_day"
+        })
+
+        _send_status(project_id, gallery_id, user_id, job_id,
+                     "queued", "queued", 0, _customer_eta_message(estimated_eta_minutes),
+                     render_type="sd_airender",
+                     estimated_eta_minutes=estimated_eta_minutes,
+                     details={"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority})
+
+        return JSONResponse(status_code=202, content={
+            "success": True,
+            "message": _customer_eta_message(estimated_eta_minutes),
+            "job_id": job_id,
+            "status": "queued",
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
+        })
+
+    elif plan_engine == "auto" and plan_id == 1 and FALLBACK_AI_RENDER_ENGINE_URL:
+        status_msg = "OFFLINE" if not external_engine_online else "ONLINE"
+        logger.info(f"Free user detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
+        
+        input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
+        with open(input_path, "wb") as f:
+            f.write(contents)
+
+        with ai_queue_lock:
+            estimated_eta_minutes = ai_queue_intelligence.estimate_eta_minutes(max(0, external_forwarding_queue.qsize()))
+            active_chatgpt_jobs[job_id] = {
+                "status": "queued",
+                "display_type": _ai_display_type("chatgpt_day_night"),
+                "project_id": project_id,
+                "gallery_id": gallery_id,
+                "user_id": user_id,
+                "plan_id": plan_id,
+                "plan_name": plan_name,
+                "subscription": f"{plan_name} (ID: {plan_id})",
+                "queued_at": datetime.now().isoformat(),
+                "progress": 0,
+                "message": _customer_eta_message(estimated_eta_minutes),
+                "current_step": "queued",
+                "details": {"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority},
+                "estimated_eta_minutes": estimated_eta_minutes,
+                "estimated_wait_minutes": estimated_eta_minutes,
+            }
+
+        external_forwarding_queue.put({
+            "job_id": job_id,
+            "endpoint": "convert-day-night/",
+            "project_id": project_id,
+            "gallery_id": gallery_id,
+            "user_id": user_id,
+            "filename": image.filename,
+            "input_path": input_path,
+            "type": "chatgpt_day_night"
+        })
+
+        _send_status(project_id, gallery_id, user_id, job_id, 
+                     "queued", "queued", 0, _customer_eta_message(estimated_eta_minutes),
+                     render_type="CHATGPT_DAY_NIGHT",
+                     estimated_eta_minutes=estimated_eta_minutes,
+                     details={"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority})
+
+        return JSONResponse(status_code=202, content={
+            "success": True,
+            "message": _customer_eta_message(estimated_eta_minutes),
+            "job_id": job_id,
+            "status": "queued",
+            "estimated_eta_minutes": estimated_eta_minutes,
+            "estimated_wait_minutes": estimated_eta_minutes,
+        })
+
+    elif plan_engine == "auto" and is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL and external_engine_online:
         logger.info(f"Local AI busy. Forwarding job to fallback.")
         
         # Pre-register job locally so the monitor poller sees it immediately with its ID
@@ -1061,7 +1455,8 @@ async def convert_day(
                 "progress": 0,
                 "message": "Forwarding to external engine...",
                 "current_step": "forwarded",
-                "queue_source": "External Fallback"
+                "queue_source": "External Fallback",
+                "details": {"plan_engine": plan_engine, "plan_priority": plan_priority}
             }
              
         resp = await forward_to_fallback("convert-day/", project_id, gallery_id, user_id, image.filename, contents, job_id=job_id)
@@ -1168,10 +1563,13 @@ async def convert_day_night(
 
     job_id = str(uuid.uuid4())
 
+    plan_engine = _plan_engine_mode(plan_id)
+    plan_priority = _plan_priority_value(plan_id)
+
     # Routing Logic (Same as convert-day)
-    if plan_id == 1 and FALLBACK_AI_RENDER_ENGINE_URL:
+    if plan_engine == "external" and FALLBACK_AI_RENDER_ENGINE_URL:
         status_msg = "OFFLINE" if not external_engine_online else "ONLINE"
-        logger.info(f"Free user detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
+        logger.info(f"Plan {plan_id} detected ({plan_name}). External engine {status_msg} — routing to External AI Queue.")
         
         input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
         with open(input_path, "wb") as f:
@@ -1192,7 +1590,7 @@ async def convert_day_night(
                 "progress": 0,
                 "message": _customer_eta_message(estimated_eta_minutes),
                 "current_step": "queued",
-                "details": {"routing": "external_queue"},
+                "details": {"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority},
                 "estimated_eta_minutes": estimated_eta_minutes,
                 "estimated_wait_minutes": estimated_eta_minutes,
             }
@@ -1213,7 +1611,7 @@ async def convert_day_night(
                      "queued", "queued", 0, _customer_eta_message(estimated_eta_minutes),
                      render_type="CHATGPT_DAY_NIGHT",
                      estimated_eta_minutes=estimated_eta_minutes,
-                     details={"routing": "external_queue"})
+                     details={"routing": "external_queue", "plan_engine": plan_engine, "plan_priority": plan_priority})
         
         return JSONResponse(status_code=202, content={
             "success": True,
@@ -1224,9 +1622,7 @@ async def convert_day_night(
             "estimated_wait_minutes": estimated_eta_minutes,
         })
 
-    elif plan_id in [2, 3] or plan_id > 3:
-        logger.info(f"Premium user detected ({plan_name}). Routing to Local ChatGPT AI.")
-    elif is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL and external_engine_online:
+    elif plan_engine == "auto" and is_local_ai_busy() and FALLBACK_AI_RENDER_ENGINE_URL and external_engine_online:
         logger.info(f"Local AI busy. Forwarding job to fallback.")
         
         # Pre-register job locally so the monitor poller sees it immediately with its ID
@@ -1243,7 +1639,8 @@ async def convert_day_night(
                 "progress": 0,
                 "message": "Forwarding to external engine...",
                 "current_step": "forwarded",
-                "queue_source": "External Fallback"
+                "queue_source": "External Fallback",
+                "details": {"plan_engine": plan_engine, "plan_priority": plan_priority}
             }
              
         resp = await forward_to_fallback("convert-day-night/", project_id, gallery_id, user_id, image.filename, contents, job_id=job_id)

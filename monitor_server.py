@@ -52,6 +52,24 @@ USE_STATUS_API_KEY = os.getenv("USE_API_KEY", "false").strip().lower() in {"1", 
 STATUS_API_KEY_HEADER = os.getenv("STATUS_API_KEY_HEADER", "ZRealtyServiceApiKey").strip() or "ZRealtyServiceApiKey"
 SUGGESTION_DIR = os.getenv("SUGGESTION_DIR", "suggestion").strip() or "suggestion"
 
+
+def _plan_priority_value(plan_id: int) -> int:
+    """
+    Reads the plan queue priority from .env.
+    high -> 1, medium -> 2, low -> 3
+    """
+    raw = (
+        os.getenv(f"AI_PLAN_{plan_id}_PRIORITY", "").strip()
+        or os.getenv(f"PLAN_{plan_id}_PRIORITY", "").strip()
+    ).lower()
+    if raw in {"high", "highest", "1"}:
+        return 1
+    if raw in {"medium", "med", "2"}:
+        return 2
+    if raw in {"low", "lowest", "3"}:
+        return 3
+    return 1 if plan_id == 3 else 2 if plan_id == 2 else 3
+
 # AI Render Engine Configuration
 AI_RENDER_ENGINE_URL = os.getenv("AI_RENDER_ENGINE_URL", f"http://localhost:{MONITOR_PORT}").strip().rstrip("/")
 AI_RENDER_ENGINE_API_KEY = os.getenv("AI_RENDER_ENGINE_API_KEY", "").strip()
@@ -132,15 +150,21 @@ def format_render_eta(minutes: float) -> str:
 
     return _plural(total_minutes, "min")
 
+def _normalize_engine_4k_ai_url(url: str) -> str:
+    url = (url or "").strip().rstrip("/")
+    if not url:
+        return ""
+    return url[:-len("/ai-render")] if url.endswith("/ai-render") else url
+
+
 def load_engine_configs() -> List[Dict[str, str]]:
     """
     Loads engine configs from environment variables.
     Priority:
       1) ENGINES_JSON (list of {name,url,api_key,ai_url,ai_key})
       2) Indexed vars: 
-         - ENGINE_N_4K_URL, ENGINE_N_4K_KEY
+         - ENGINE_N_URL or ENGINE_N_4K_URL, ENGINE_N_API_KEY or ENGINE_N_4K_KEY
          - ENGINE_N_AI_URL, ENGINE_N_AI_KEY
-         - Fallback: ENGINE_N_URL / ENGINE_N_API_KEY (for 4K)
       3) Legacy vars: A5000_SERVER_SERVICE_URL / ADA4000_SERVER_SERVICE_URL
     """
     configs: List[Dict[str, str]] = []
@@ -174,7 +198,7 @@ def load_engine_configs() -> List[Dict[str, str]]:
                 seen_ai_urls.add(norm_ai)
                 config.update({
                     "ai_url": url_ai,
-                    "ai_key": key_ai or ""
+                    "ai_key": key_ai or key_4k or ""
                 })
         
         configs.append(config)
@@ -193,6 +217,8 @@ def load_engine_configs() -> List[Dict[str, str]]:
                     key_4k = (item.get("4k_key") or item.get("api_key") or "").strip()
                     url_ai = (item.get("ai_url") or "").strip()
                     key_ai = (item.get("ai_key") or "").strip()
+                    if not url_ai and url_4k:
+                        url_ai = _normalize_engine_4k_ai_url(url_4k)
                     add_config(name, url_4k, key_4k, url_ai, key_ai)
         except Exception as e:
             logger.warning(f"Failed to parse ENGINES_JSON: {e}")
@@ -210,6 +236,10 @@ def load_engine_configs() -> List[Dict[str, str]]:
         key_4k = (os.getenv(f"ENGINE_{idx}_4K_KEY") or os.getenv(f"ENGINE_{idx}_API_KEY", "")).strip()
         url_ai = os.getenv(f"ENGINE_{idx}_AI_URL", "").strip()
         key_ai = os.getenv(f"ENGINE_{idx}_AI_KEY", "").strip()
+        if not url_ai and url_4k:
+            url_ai = _normalize_engine_4k_ai_url(url_4k)
+            if not key_ai:
+                key_ai = key_4k
         add_config(name, url_4k, key_4k, url_ai, key_ai)
 
     # 3) Legacy vars (backwards compatibility)
@@ -238,6 +268,19 @@ def load_engine_configs() -> List[Dict[str, str]]:
 
 # Engine Configs
 ENGINES_CONFIG = load_engine_configs()
+
+if not EXTERNAL_AI_RENDER_ENGINE_URL:
+    for cfg in ENGINES_CONFIG:
+        derived_ai_url = (cfg.get("ai_url") or "").strip() or _normalize_engine_4k_ai_url(cfg.get("url", ""))
+        if derived_ai_url:
+            EXTERNAL_AI_RENDER_ENGINE_URL = derived_ai_url.rstrip("/")
+            EXTERNAL_AI_RENDER_ENGINE_API_KEY = (
+                cfg.get("ai_key")
+                or cfg.get("4k_key")
+                or cfg.get("api_key")
+                or ""
+            ).strip()
+            break
 
 if not ENGINES_CONFIG:
     logger.warning("No engines configured. The queue will accept jobs but nothing will process them.")
@@ -610,7 +653,10 @@ class QueueIntelligence:
             completion_max_minutes = max(completion_min_minutes, completion_max_minutes_raw)
             current_time = datetime.now()
             start_at = current_time + timedelta(seconds=buffered_wait_seconds)
-            message = f"Your render will be ready in {format_render_eta(completion_minutes)}"
+            if _is_ai_render_type(queued_job.type):
+                message = "AI render queued."
+            else:
+                message = f"Your render will be ready in {format_render_eta(completion_minutes)}"
 
             predictions[queued_job.id] = {
                 "queue_position": index + 1,
@@ -962,17 +1008,7 @@ async def push_external_status_update(
     if job.result and job.result.get("engine_name"):
         payload_details.setdefault("engine_name", job.result.get("engine_name"))
 
-    eta_minutes = _eta_minutes_from_details(payload_details)
     display_message = message
-    # Only reformat if we have ETA data AND the message doesn't already contain
-    # the formatted ETA (prevents "Access granted, Access granted" duplication)
-    if (
-        _is_ai_render_type(job.type)
-        and status_name.lower() in {"queued", "processing", "in_progress"}
-        and eta_minutes is not None
-        and "Access granted" not in (message or "")
-    ):
-        display_message = _format_ai_eta_message(eta_minutes)
 
     signature_payload = {
         "status": status_name.lower(),
@@ -986,11 +1022,20 @@ async def push_external_status_update(
         return
     job.last_external_status_signature = signature
 
+    effective_render_type = (job.type or "").strip().upper()
+    if job.result:
+        if job.result.get("video_url"):
+            effective_render_type = "VIDEO"
+        elif job.result.get("image_url"):
+            effective_render_type = "IMAGE"
+    if not effective_render_type or effective_render_type == "AI_RENDER":
+        effective_render_type = "IMAGE" if job.result and job.result.get("image_url") else "IMAGE"
+
     form_payload = {
         "UserId": str(job.user_id),
         "ProjectId": str(job.project_id),
         "Id": str(job.gallery_id),
-        "RenderType": job.type.upper(),
+        "RenderType": effective_render_type,
         "StatusMessage": display_message,
         "Status": str(_status_code_for(status_name)),
         "JobId": job.id,
@@ -1016,9 +1061,9 @@ async def push_external_status_update(
 
 
     if job.result:
-        if job.type.lower() == "video" and job.result.get("video_url"):
+        if job.result.get("video_url"):
             form_payload["VideoUrl"] = job.result["video_url"]
-        if job.type.lower() == "image" and job.result.get("image_url"):
+        if job.result.get("image_url"):
             form_payload["ImageUrl"] = job.result["image_url"]
 
 
@@ -1830,15 +1875,7 @@ class EngineMonitor:
                             
                             # Determine priority based on plan
                             # Plan 3 (Pro Plus): Priority 1, Plan 2 (Pro): Priority 2, Plan 1 (Free): Priority 3
-                            priority = 1
-                            if job.plan_id == 1:
-                                priority = 3
-                            elif job.plan_id == 2:
-                                priority = 2
-                            elif job.plan_id == 3:
-                                priority = 1
-                            else:
-                                priority = 1
+                            priority = _plan_priority_value(job.plan_id)
 
                             global queue_counter
                             queue_counter += 1
@@ -2015,11 +2052,11 @@ class AiRenderEngineMonitor:
         return headers
 
     async def poll_loop(self):
-        """Continuously poll the AI Render Engine for health and queue status.
+        """Continuously poll the AI Render Engine for engine-status and queue status.
 
         Uses unauthenticated endpoints so no API key registration in the AI
         engine's database is required:
-          - GET /health              -> liveness / is_paused  (no auth)
+          - GET /engine-status        -> liveness / is_paused  (no auth)
           - GET /queue-status-public -> full job list         (no auth)
         Falls back to the authenticated /queue-status if the public endpoint
         is not available (older engine version).
@@ -2030,23 +2067,17 @@ class AiRenderEngineMonitor:
                 try:
                     headers = await self._headers()
 
-                    # 1. Health check — prefer /health (no auth), fall back to /
+                    # 1. Status check — prefer /engine-status (no auth)
                     try:
-                        health = await client.get(f"{self.url}/health")
-                        if health.status_code == 200:
+                        status_res = await client.get(f"{self.url}/engine-status", headers=headers)
+                        if status_res.status_code == 200:
                             self.online = True
                             self.last_check = datetime.now()
                             try:
-                                health_data = health.json()
+                                health_data = status_res.json()
                                 self.is_paused = health_data.get("is_paused", False)
                             except Exception:
                                 pass
-                        elif health.status_code == 404:
-                            # Older engine without /health — fall back to root
-                            root_res = await client.get(f"{self.url}/")
-                            self.online = root_res.status_code == 200
-                            if self.online:
-                                self.last_check = datetime.now()
                         else:
                             self.online = False
                     except Exception:
@@ -2067,8 +2098,8 @@ class AiRenderEngineMonitor:
                     # 2. Poll queue status. Try public endpoint first (no auth),
                     #    fall back to authenticated /queue-status.
                     try:
-                        queue_res = await client.get(f"{self.url}/queue-status-public")
-                        if queue_res.status_code == 404:
+                        queue_res = await client.get(f"{self.url}/queue-status-public", headers=headers)
+                        if queue_res.status_code in {401, 403, 404}:
                             # Older engine — use authenticated endpoint
                             queue_res = await client.get(
                                 f"{self.url}/queue-status", headers=headers
@@ -2080,7 +2111,10 @@ class AiRenderEngineMonitor:
 
                             # Host-level mutual exclusion: if AI engine has an active processing job,
                             # lock the host so 4K engine monitors don’t dispatch to the same host.
-                            processing_jobs = [rjob for rjob in jobs_list if rjob.get("status") in ("processing", "waiting_for_engine")]
+                            processing_jobs = [
+                                rjob for rjob in jobs_list
+                                if rjob.get("status") in ("queued", "processing", "waiting_for_engine", "forwarded")
+                            ]
                             if processing_jobs:
                                 if not render_lock_manager.is_host_busy(self.host):
                                     self.current_lock_id = f"ai-render-{self.host}"
@@ -2122,6 +2156,7 @@ class AiRenderEngineMonitor:
                                             "message", "current_step", "queued_at", "started_at", "completed_at", "failed_at",
                                             "error", "image_url", "day_url", "night_url"
                                         }},
+                                        "engine_url": AI_RENDER_ENGINE_URL,
                                         "is_ai_render": True,
                                     }
                                 # Remove jobs that are no longer reported
@@ -2228,23 +2263,17 @@ async def _poll_external_ai_render_engine() -> None:
         while True:
             try:
                 try:
-                    health = await client.get(f"{EXTERNAL_AI_RENDER_ENGINE_URL}/health")
-                    if health.status_code == 200:
+                    status_res = await client.get(f"{EXTERNAL_AI_RENDER_ENGINE_URL}/engine-status", headers=headers)
+                    if status_res.status_code == 200:
                         with external_ai_render_lock:
                             external_ai_render_state.online = True
                             external_ai_render_state.last_check = datetime.now()
                         try:
-                            health_data = health.json()
+                            health_data = status_res.json()
                             with external_ai_render_lock:
                                 external_ai_render_state.is_paused = health_data.get("is_paused", False)
                         except Exception:
                             pass
-                    elif health.status_code == 404:
-                        root_res = await client.get(f"{EXTERNAL_AI_RENDER_ENGINE_URL}/")
-                        with external_ai_render_lock:
-                            external_ai_render_state.online = root_res.status_code == 200
-                            if external_ai_render_state.online:
-                                external_ai_render_state.last_check = datetime.now()
                     else:
                         with external_ai_render_lock:
                             external_ai_render_state.online = False
@@ -2257,8 +2286,8 @@ async def _poll_external_ai_render_engine() -> None:
                     continue
 
                 try:
-                    queue_res = await client.get(f"{EXTERNAL_AI_RENDER_ENGINE_URL}/queue-status-public")
-                    if queue_res.status_code == 404:
+                    queue_res = await client.get(f"{EXTERNAL_AI_RENDER_ENGINE_URL}/queue-status-public", headers=headers)
+                    if queue_res.status_code in {401, 403, 404}:
                         queue_res = await client.get(
                             f"{EXTERNAL_AI_RENDER_ENGINE_URL}/queue-status",
                             headers=headers,
@@ -2305,6 +2334,7 @@ async def _poll_external_ai_render_engine() -> None:
                                     }},
                                     "engine_name": "sd_airender",
                                     "source_engine": "sd_airender",
+                                    "engine_url": EXTERNAL_AI_RENDER_ENGINE_URL or ai_render_worker.FALLBACK_AI_RENDER_ENGINE_URL or "",
                                     "is_ai_render": True,
                                 }
                                 # If terminal, add to history if not there
@@ -2672,7 +2702,9 @@ def get_monitor_queue_status():
         "queue_size": sum(1 for j in all_jobs if j.get("status") in ("queued", "waiting_for_engine")),
         "active_jobs_count": len(all_jobs),
         "jobs": all_jobs,
-        "is_paused": ai_render_worker.is_paused or is_monitor_paused
+        "is_paused": ai_render_worker.is_paused or is_monitor_paused,
+        "busy_hosts": render_lock_manager.get_all_busy_hosts(),
+        "shared_engine_busy": bool(render_lock_manager.get_all_busy_hosts()),
     }
 
 
@@ -2739,15 +2771,7 @@ async def queue_video(
     # Unknown Plans: Priority 1
     # Plan 2 (Pro): Priority 2
     # Plan 1 (Free): Priority 3
-    priority = 1
-    if plan_id == 1:
-        priority = 3
-    elif plan_id == 2:
-        priority = 2
-    elif plan_id == 3:
-        priority = 1
-    else:
-        priority = 1 # Any new plan gets first priority
+    priority = _plan_priority_value(plan_id)
 
     job_id = str(uuid4())
     job = RenderJob(
@@ -2830,13 +2854,19 @@ async def receive_status_update(
         except json.JSONDecodeError:
             pass
 
-    eta_from_details = _eta_minutes_from_details(parsed_details)
     render_type_is_ai = _is_ai_render_type(RenderType)
+    incoming_status_text = (StatusText or "").strip().lower()
+    if not incoming_status_text:
+        incoming_status_text = "completed" if Status == 2 else "failed" if Status == 4 else "processing"
+
+    def _is_terminal_status(value: Optional[str]) -> bool:
+        return str(value or "").strip().lower() in {"completed", "failed", "error", "cancelled"}
 
     # 1. Update in-memory job if active
     # Find which engine is running this job
     target_job = None
     target_engine = None
+    ai_job_data: Optional[Dict[str, Any]] = None
     
     for engine in engines:
         if engine.active_job and engine.active_job.id == JobId:
@@ -2877,6 +2907,20 @@ async def receive_status_update(
                 target_job.last_external_status_signature = ai_job_data.get("last_external_status_signature")
             
     if target_job:
+        current_status_text = str(getattr(target_job, "status", "") or "").strip().lower()
+        if _is_terminal_status(current_status_text) and incoming_status_text != current_status_text:
+            # Preserve terminal state against late "processing" / ETA updates.
+            if final_image_url or final_video_url or parsed_details:
+                if not target_job.result:
+                    target_job.result = {}
+                if final_image_url:
+                    target_job.result["image_url"] = final_image_url
+                if final_video_url:
+                    target_job.result["video_url"] = final_video_url
+                if parsed_details:
+                    target_job.result["details"] = parsed_details
+            return {"status": "received", "ignored": True, "reason": "terminal_state_preserved"}
+
         # Map numeric status code to text status
         if Status == 4:  # Error/Failed
             target_job.status = "failed"
@@ -2904,12 +2948,7 @@ async def receive_status_update(
 
              target_job.result["message"] = FAILED_RENDER_MESSAGE
         else:
-             if render_type_is_ai and eta_from_details is not None and target_job.status in {"queued", "processing"}:
-                 # Use ETA-formatted message but never double-append "Access granted"
-                 formatted = _format_ai_eta_message(eta_from_details)
-                 target_job.result["message"] = formatted
-             else:
-                 target_job.result["message"] = StatusMessage or Step or "Processing update received"
+             target_job.result["message"] = StatusMessage or Step or "Processing update received"
 
         # Merge parsed details with engine name
         extra_details = parsed_details or {}
@@ -2919,6 +2958,42 @@ async def receive_status_update(
             target_job.result["render_type"] = RenderType
         if extra_details:
             target_job.result["details"] = extra_details
+
+        # Keep the shared GPU/engine slot aligned across 4K and AI jobs.
+        shared_engine_url = ""
+        if target_engine:
+            shared_engine_url = target_engine.url
+        elif render_type_is_ai:
+            if ai_job_data:
+                shared_engine_url = (
+                    str(ai_job_data.get("engine_url") or "")
+                    or str((ai_job_data.get("details") or {}).get("engine_url") or "")
+                ).strip()
+            if not shared_engine_url:
+                shared_engine_url = (
+                    EXTERNAL_AI_RENDER_ENGINE_URL
+                    if JobId in external_ai_render_jobs
+                    else ai_render_worker.AI_RENDER_ENGINE_URL
+                ).strip()
+
+        if shared_engine_url:
+            shared_host = render_lock_manager.get_hostname(shared_engine_url)
+            active_lock_states = {
+                "queued",
+                "processing",
+                "starting",
+                "rendering",
+                "encoding",
+                "uploading",
+                "initializing",
+                "waiting_for_engine",
+                "forwarded",
+            }
+            terminal_lock_states = {"completed", "failed", "error", "rejected", "cancelled"}
+            if target_job.status in active_lock_states:
+                render_lock_manager.lock_host(shared_host, JobId)
+            elif target_job.status in terminal_lock_states:
+                render_lock_manager.unlock_host(shared_host, JobId)
         
         # Save artifacts periodically or on final states
         if target_job.status in ["completed", "failed"]:
@@ -2930,15 +3005,15 @@ async def receive_status_update(
                 job_history.append(target_job)
             await refresh_queue_intelligence("job_terminal_status")
 
-        asyncio.create_task(
-            push_external_status_update(
-                target_job,
-                status_name=target_job.status,
-                step=Step or target_job.result.get("step", "processing"),
-                progress=int(Progress) if Progress else target_job.result.get("progress", 0),
-                message=target_job.result["message"],
-                details=extra_details,
-            )
+        # Forward the status synchronously so terminal updates cannot be
+        # reordered behind stale in-flight "processing" callbacks.
+        await push_external_status_update(
+            target_job,
+            status_name=target_job.status,
+            step=Step or target_job.result.get("step", "processing"),
+            progress=int(Progress) if Progress else target_job.result.get("progress", 0),
+            message=target_job.result["message"],
+            details=extra_details,
         )
         
         # If this was an AI job, mirror the final signature back to the dictionary to avoid duplicates
@@ -2985,15 +3060,7 @@ async def queue_image(
     current_user: models.User = Depends(verify_api_key)
 ):
     # Priority Logic (Same as video)
-    priority = 1
-    if plan_id == 1:
-        priority = 3
-    elif plan_id == 2:
-        priority = 2
-    elif plan_id == 3:
-        priority = 1
-    else:
-        priority = 1
+    priority = _plan_priority_value(plan_id)
 
     job_id = str(uuid4())
     job = RenderJob(
@@ -3147,10 +3214,46 @@ def get_ai_render_status_merged():
                  # Correlation by metadata
                  metadata_match.update({**ej, "job_id": metadata_match["job_id"], "external_id": ej["job_id"]})
                  continue
-                 
-            merged_jobs.append(ej)
             
-    jobs_snapshot = merged_jobs
+            merged_jobs.append(ej)
+
+    def _normalize_ai_job(job: Dict[str, Any]) -> Dict[str, Any]:
+        normalized = dict(job)
+        details = normalized.get("details") or {}
+        if not isinstance(details, dict):
+            details = {}
+
+        image_url = (
+            normalized.get("image_url")
+            or normalized.get("day_url")
+            or normalized.get("night_url")
+            or details.get("image_url")
+            or details.get("output_url")
+            or details.get("blob_url")
+            or details.get("day_url")
+            or details.get("night_url")
+        )
+        if image_url:
+            normalized["image_url"] = image_url
+
+        progress = int(normalized.get("progress", 0) or 0)
+        status = str(normalized.get("status") or "queued").lower()
+        if normalized.get("completed_at") or status == "completed":
+            normalized["status"] = "completed"
+            normalized["progress"] = 100
+            normalized["estimated_wait_minutes"] = 0.0
+            normalized["estimated_eta_minutes"] = 0.0
+            normalized["current_step"] = "completed"
+            if not normalized.get("message"):
+                normalized["message"] = "AI render completed successfully."
+        elif image_url and progress >= 100:
+            normalized["status"] = "completed"
+            normalized["progress"] = 100
+            normalized["current_step"] = "completed"
+
+        return normalized
+
+    jobs_snapshot = [_normalize_ai_job(job) for job in merged_jobs]
 
     queued_count = sum(1 for j in jobs_snapshot if j.get("status") == "queued")
     processing_count = sum(1 for j in jobs_snapshot if j.get("status") == "processing")
