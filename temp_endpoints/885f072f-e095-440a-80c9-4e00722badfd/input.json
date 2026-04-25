@@ -1,0 +1,122 @@
+{
+  "blender_camera": {
+    "location": [
+      2.1825831607180954,
+      -9.69657607799578,
+      2.7286445827950017
+    ],
+    "rotation_euler": [
+      -1.064014080633843,
+      0,
+      -2.7241101713430256
+    ],
+    "rotation_mode": "XYZ",
+    "type": "PERSP",
+    "lens_unit": "FOV",
+    "lens": 60,
+    "clip_start": 0.1,
+    "clip_end": 500,
+    "sensor_width": 32,
+    "sensor_height": 18,
+    "sensor_fit": "AUTO",
+    "shift_x": 0,
+    "shift_y": 0
+  },
+  "blender_target": {
+    "location": [
+      0.21461419956212113,
+      -0.9534678682243634,
+      -1.7081512205020468
+    ],
+    "rotation_euler": [
+      0,
+      0,
+      0
+    ],
+    "rotation_mode": "XYZ",
+    "type": "EMPTY",
+    "empty_display_type": "PLAIN_AXES",
+    "empty_display_size": 1
+  },
+  "blender_script": "\nimport bpy\nimport bmesh\nfrom mathutils import Vector, Euler\n\n# Clear existing camera and target\nif \"Camera\" in bpy.data.objects:\n    bpy.data.objects.remove(bpy.data.objects[\"Camera\"], do_unlink=True)\nif \"CameraTarget\" in bpy.data.objects:\n    bpy.data.objects.remove(bpy.data.objects[\"CameraTarget\"], do_unlink=True)\n\n# Create camera\nbpy.ops.object.camera_add()\ncamera = bpy.context.object\ncamera.name = \"Camera\"\n\n# Set camera properties\ncamera.location = (2.1825831607180954, -9.69657607799578, 2.7286445827950017)\ncamera.rotation_euler = (-1.064014080633843, 0, -2.7241101713430256)\ncamera.rotation_mode = 'XYZ'\ncamera.data.type = 'PERSP'\ncamera.data.lens_unit = 'FOV'\ncamera.data.lens = 60\ncamera.data.clip_start = 0.1\ncamera.data.clip_end = 500\ncamera.data.sensor_width = 32\ncamera.data.sensor_height = 18\ncamera.data.sensor_fit = 'AUTO'\ncamera.data.shift_x = 0\ncamera.data.shift_y = 0\n\n# Create camera target (Empty object)\nbpy.ops.object.empty_add(type='PLAIN_AXES')\ntarget = bpy.context.object\ntarget.name = \"CameraTarget\"\ntarget.location = (0.21461419956212113, -0.9534678682243634, -1.7081512205020468)\ntarget.rotation_euler = (0, 0, 0)\ntarget.empty_display_size = 1\n\n# Set camera to track target\ncamera.constraints.new(type='TRACK_TO')\ncamera.constraints[\"Track To\"].target = target\ncamera.constraints[\"Track To\"].track_axis = 'TRACK_NEGATIVE_Z'\ncamera.constraints[\"Track To\"].up_axis = 'UP_Y'\n\n# Set camera as active camera\nbpy.context.scene.camera = camera\n\nprint(\"Camera setup complete!\")\nprint(f\"Camera location: {camera.location}\")\nprint(f\"Camera rotation: {camera.rotation_euler}\")\nprint(f\"Target location: {target.location}\")\nprint(f\"Camera FOV: {camera.data.lens}\")\n",
+  "threejs_camera": {
+    "position": {
+      "x": 2.1825831607180954,
+      "y": 2.7286445827950017,
+      "z": 9.69657607799578
+    },
+    "rotation": {
+      "x": -0.46959943052683467,
+      "y": 0.19808985081123673,
+      "z": 0.09953692854246055
+    },
+    "target": {
+      "x": 0.21461419956212113,
+      "y": -1.7081512205020468,
+      "z": 0.9534678682243634
+    },
+    "fov": 60,
+    "near": 0.1,
+    "far": 500
+  },
+  "coordinate_system": "right_handed_y_up",
+  "target_coordinate_system": "right_handed_z_up",
+  "_lightingSettings": {
+    "timeOfDay": "day",
+    "sunAzimuth": 225,
+    "sunAltitude": 45,
+    "nightLightOn": true,
+    "illuminationLevel": 3,
+    "colorMood": "Soft",
+    "ambient": 0.15,
+    "directional": 3,
+    "directionalPosition": {
+      "x": -12.999999999999996,
+      "y": 31.092271247461902,
+      "z": -13.000000000000004
+    },
+    "directionalColor": {
+      "r": 1,
+      "g": 1,
+      "b": 1
+    },
+    "directionalTarget": {
+      "x": 6.999999999999999,
+      "y": 2.808,
+      "z": 7.000000000000001
+    },
+    "directionalCastShadow": true,
+    "directionalShadowMapSize": 35,
+    "directionalShadowBias": -0.0001
+  },
+  "ambient_light": {
+    "intensity": 0.15
+  },
+  "directional_light": {
+    "intensity": 3,
+    "position": {
+      "x": -12.999999999999996,
+      "y": 31.092271247461902,
+      "z": -13.000000000000004
+    },
+    "color": {
+      "r": 1,
+      "g": 1,
+      "b": 1
+    },
+    "target": {
+      "x": 6.999999999999999,
+      "y": 2.808,
+      "z": 7.000000000000001
+    },
+    "cast_shadow": true,
+    "shadow_map_size": 35,
+    "shadow_bias": -0.0001
+  },
+  "floor_plan_data": "{\"id\":\"7ba11db3-771d-473d-8943-6044b1d78b30\",\"name\":\"SFS1\",\"unit\":\"mm\",\"selectedLayer\":\"6b90b8ff-34a7-4bc7-867b-13d403f68229\",\"layers\":{\"6b90b8ff-34a7-4bc7-867b-13d403f68229\":{\"id\":\"6b90b8ff-34a7-4bc7-867b-13d403f68229\",\"name\":\"Ground Floor\",\"altitude\":0,\"visible\":true,\"locked\":false,\"color\":\"#00d4ff\",\"vertices\":{\"2cb3d924-8a6b-4cb2-810c-e611da19595f\":{\"id\":\"2cb3d924-8a6b-4cb2-810c-e611da19595f\",\"x\":-1400,\"y\":5200},\"36083b56-e976-464b-8a41-d0476706b8fe\":{\"id\":\"36083b56-e976-464b-8a41-d0476706b8fe\",\"x\":5394.437148799289,\"y\":5200},\"8e0715a4-498c-4f83-bbe2-7b3a500600ca\":{\"id\":\"8e0715a4-498c-4f83-bbe2-7b3a500600ca\",\"x\":5394.437148799289,\"y\":9379.250498223937},\"4f0bfad2-2d35-4284-9948-13cabb65931f\":{\"id\":\"4f0bfad2-2d35-4284-9948-13cabb65931f\",\"x\":-1400,\"y\":9379.250498223937}},\"lines\":{\"a08a2b39-8c03-4750-abdc-7feb8455105f\":{\"id\":\"a08a2b39-8c03-4750-abdc-7feb8455105f\",\"type\":\"wall\",\"visible\":true,\"selected\":false,\"prototype\":\"wall\",\"vertices\":[\"2cb3d924-8a6b-4cb2-810c-e611da19595f\",\"36083b56-e976-464b-8a41-d0476706b8fe\"],\"holes\":[],\"properties\":{\"thickness\":{\"length\":228.6},\"height\":{\"length\":3048},\"bearingType\":false,\"color\":\"#b0bec5\",\"alignment\":\"center\"},\"outer_properties\":{\"material\":{\"code\":\"DEFAULT\",\"color\":\"#b0bec5\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":0,\"repeatY\":0}},\"inner_properties\":{\"material\":{\"code\":\"DEFAULT\",\"color\":\"#b0bec5\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":0,\"repeatY\":0}}},\"bc24a6e0-8bf9-4696-af7d-6672ff3bdba0\":{\"id\":\"bc24a6e0-8bf9-4696-af7d-6672ff3bdba0\",\"type\":\"wall\",\"visible\":true,\"selected\":false,\"prototype\":\"wall\",\"vertices\":[\"36083b56-e976-464b-8a41-d0476706b8fe\",\"8e0715a4-498c-4f83-bbe2-7b3a500600ca\"],\"holes\":[\"1ff458a8-ab80-4e0b-92db-130b4645ca70\"],\"properties\":{\"thickness\":{\"length\":228.6},\"height\":{\"length\":3048},\"bearingType\":false,\"color\":\"#b0bec5\",\"alignment\":\"center\"},\"outer_properties\":{\"material\":{\"code\":\"DEFAULT\",\"color\":\"#b0bec5\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":0,\"repeatY\":0}},\"inner_properties\":{\"material\":{\"code\":\"DEFAULT\",\"color\":\"#b0bec5\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":0,\"repeatY\":0}}},\"78e2d05b-f129-49f5-abfc-dc8ae9a9b7be\":{\"id\":\"78e2d05b-f129-49f5-abfc-dc8ae9a9b7be\",\"type\":\"wall\",\"visible\":true,\"selected\":false,\"prototype\":\"wall\",\"vertices\":[\"8e0715a4-498c-4f83-bbe2-7b3a500600ca\",\"4f0bfad2-2d35-4284-9948-13cabb65931f\"],\"holes\":[\"6dbc91aa-2399-4c5c-a826-792355c573e3\"],\"properties\":{\"thickness\":{\"length\":228.6},\"height\":{\"length\":3048},\"bearingType\":false,\"color\":\"#b0bec5\",\"alignment\":\"center\"},\"outer_properties\":{\"material\":{\"code\":\"DEFAULT\",\"color\":\"#b0bec5\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":0,\"repeatY\":0}},\"inner_properties\":{\"material\":{\"code\":\"DEFAULT\",\"color\":\"#b0bec5\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":0,\"repeatY\":0}}},\"dd4208e5-2505-4b05-9f50-c39e2edf26c6\":{\"id\":\"dd4208e5-2505-4b05-9f50-c39e2edf26c6\",\"type\":\"wall\",\"visible\":true,\"selected\":false,\"prototype\":\"wall\",\"vertices\":[\"4f0bfad2-2d35-4284-9948-13cabb65931f\",\"2cb3d924-8a6b-4cb2-810c-e611da19595f\"],\"holes\":[],\"properties\":{\"thickness\":{\"length\":228.6},\"height\":{\"length\":3048},\"bearingType\":false,\"color\":\"#b0bec5\",\"alignment\":\"center\"},\"outer_properties\":{\"material\":{\"code\":\"DEFAULT\",\"color\":\"#b0bec5\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":0,\"repeatY\":0}},\"inner_properties\":{\"material\":{\"code\":\"DEFAULT\",\"color\":\"#b0bec5\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":0,\"repeatY\":0}}}},\"areas\":{\"auto_1155249044\":{\"id\":\"auto_1155249044\",\"type\":\"area\",\"visible\":true,\"selected\":false,\"prototype\":\"area\",\"vertices\":[\"2cb3d924-8a6b-4cb2-810c-e611da19595f\",\"36083b56-e976-464b-8a41-d0476706b8fe\",\"8e0715a4-498c-4f83-bbe2-7b3a500600ca\",\"4f0bfad2-2d35-4284-9948-13cabb65931f\"],\"holes\":[],\"misc\":{},\"properties\":{\"height\":{\"length\":2800},\"type\":\"room\",\"label\":\"Room 1\",\"areaColor\":\"#281b1b\"},\"ceiling_properties\":{\"isvisible\":true,\"thickness\":152.4,\"material\":{\"code\":\"DEFAULT\",\"color\":\"#ffffff\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":304.8,\"repeatY\":304.8}},\"floor_properties\":{\"isvisible\":true,\"thickness\":20,\"material\":{\"code\":\"DEFAULT\",\"color\":\"#ffffff\",\"roughness\":0.8,\"metalness\":0,\"repeatX\":304.8,\"repeatY\":304.8,\"mapUrl\":\"textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg\"}}}},\"items\":{\"94939f5e-1eee-442e-8593-62e6517f2d8f\":{\"x\":4247.639967240264,\"y\":5502.299328613281,\"rotation\":-1.5707963267948966,\"width\":2410,\"depth\":888,\"height\":911,\"altitude\":0,\"mounting_type\":\"Floor_mount\",\"assetId\":\"203\",\"name\":\"Country sofa\",\"valid\":true,\"asset_urls\":{\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Sofas/Country_Sofa/Country_Sofa.svg\",\"GLB_File_URL\":\"glb-assets/Sofa/Country_Sofa/Country_Sofa_LP.glb\"},\"slug\":\"item\",\"id\":\"94939f5e-1eee-442e-8593-62e6517f2d8f\",\"properties\":{\"width\":{\"length\":2410},\"depth\":{\"length\":888},\"height\":{\"length\":911},\"altitude\":{\"length\":0}}},\"d983e23f-7bb4-4354-8006-b379e429ed2e\":{\"x\":462.00019666023286,\"y\":6941.2612351026855,\"rotation\":0,\"width\":304,\"depth\":340,\"height\":1080,\"altitude\":0,\"mounting_type\":\"general\",\"assetId\":\"64\",\"name\":\"Modern Flower\",\"valid\":true,\"asset_urls\":{\"SVG_URL\":\"asset-library/flowerpot/Modern_FlowerPot/ModernFlowerpot_photorealistic.svg\",\"GLB_File_URL\":\"glb-assets/IndoorPlants/Modern_IndoorPlant/Modern_IndoorPlant_LP.glb\"},\"slug\":\"item\",\"id\":\"d983e23f-7bb4-4354-8006-b379e429ed2e\",\"properties\":{\"width\":{\"length\":304},\"depth\":{\"length\":340},\"height\":{\"length\":1080},\"altitude\":{\"length\":0}}}},\"holes\":{\"cbb94151-8caa-45ee-a32b-46d8387f98c8\":{\"wallId\":\"576e5ddf-ef69-4fe2-9240-b5e24492d6e2\",\"offset\":2251.046246214075,\"valid\":true,\"type\":\"door\",\"width\":813,\"height\":2032,\"thickness\":228.6,\"angle\":0,\"wallLen\":5705.31787389694,\"assetId\":\"6\",\"name\":\"Single Door\",\"asset_urls\":{\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Doors/Door/Svg_Door.svg\",\"GLB_File_URL\":\"glb-assets/Door/Default_Door/Closed_Door/DoorClosed_LP.glb\",\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Doors/Door/Thumbnail_Door.webp\"},\"line\":\"576e5ddf-ef69-4fe2-9240-b5e24492d6e2\",\"flipX\":false,\"flipZ\":false,\"properties\":{\"width\":{\"length\":813},\"height\":{\"length\":2032},\"altitude\":{\"length\":0},\"thickness\":{\"length\":228.6}},\"id\":\"cbb94151-8caa-45ee-a32b-46d8387f98c8\"},\"1ff458a8-ab80-4e0b-92db-130b4645ca70\":{\"wallId\":\"bc24a6e0-8bf9-4696-af7d-6672ff3bdba0\",\"offset\":2055.7470024305185,\"valid\":true,\"type\":\"window\",\"width\":3330,\"height\":2420,\"thickness\":241,\"angle\":1.5707963267948966,\"wallLen\":4179.250498223937,\"assetId\":\"130\",\"name\":\"Window1\",\"asset_urls\":{\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Windows/Nordic_Window1/Svg_Nordic_Window1.svg\",\"GLB_File_URL\":\"glb-assets/Window/NordicWindow1/Nordic_Window_LP.glb\"},\"line\":\"bc24a6e0-8bf9-4696-af7d-6672ff3bdba0\",\"flipX\":false,\"flipZ\":false,\"properties\":{\"width\":{\"length\":3330},\"height\":{\"length\":2420},\"altitude\":{\"length\":360},\"thickness\":{\"length\":241}},\"id\":\"1ff458a8-ab80-4e0b-92db-130b4645ca70\"},\"6dbc91aa-2399-4c5c-a826-792355c573e3\":{\"wallId\":\"78e2d05b-f129-49f5-abfc-dc8ae9a9b7be\",\"offset\":4706.400060846571,\"valid\":true,\"type\":\"door\",\"width\":813,\"height\":2032,\"thickness\":228.6,\"angle\":3.141592653589793,\"wallLen\":5294.437148799289,\"assetId\":\"6\",\"name\":\"Single Door\",\"asset_urls\":{\"SVG_URL\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Doors/Door/Svg_Door.svg\",\"GLB_File_URL\":\"glb-assets/Door/Default_Door/Closed_Door/DoorClosed_LP.glb\",\"thumbnail_url\":\"https://zrealtystoragedev.blob.core.windows.net/asset-library/Doors/Door/Thumbnail_Door.webp\"},\"line\":\"78e2d05b-f129-49f5-abfc-dc8ae9a9b7be\",\"flipX\":true,\"flipZ\":false,\"properties\":{\"width\":{\"length\":813},\"height\":{\"length\":2032},\"altitude\":{\"length\":0},\"thickness\":{\"length\":228.6}},\"id\":\"6dbc91aa-2399-4c5c-a826-792355c573e3\"}},\"order\":0,\"opacity\":1,\"externalAreas\":{},\"structures\":{}}},\"directionangle\":158,\"version\":\"2.0.0\"}",
+  "timestamp": 1776369015394,
+  "aspect_ratio": "16:9",
+  "render_quality": "8K",
+  "day_render": true,
+  "night_render": false
+}

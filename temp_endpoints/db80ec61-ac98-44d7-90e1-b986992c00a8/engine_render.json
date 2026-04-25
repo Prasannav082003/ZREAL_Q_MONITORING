@@ -1,0 +1,81 @@
+{
+  "job_id": "db80ec61-ac98-44d7-90e1-b986992c00a8",
+  "project_id": 3136,
+  "gallery_id": 3810,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-04-09T16:34:15.908017",
+  "process_end_time": "2026-04-09T16:34:31.416141",
+  "total_duration_seconds": 15.508,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Interior/Walls/GlassWall2_HP/GlassWall2_HP_high.glb",
+        "name": "GlassWall2_HP_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\29e8a19d_GlassWall2_HP_high.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 2
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.844,
+    "glb_creation_time_seconds": 12.094,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.079,
+      "status_code": 200,
+      "timestamp": "2026-04-09T16:34:15.999868"
+    },
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.094,
+      "status_code": 200,
+      "timestamp": "2026-04-09T16:34:16.007684"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.079,
+      "status_code": 200,
+      "timestamp": "2026-04-09T16:34:16.007684"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-09T16:34:28.097153"
+    },
+    {
+      "step": "completed",
+      "status": "Completed(2)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-09T16:34:31.412465"
+    }
+  ]
+}

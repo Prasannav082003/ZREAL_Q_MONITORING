@@ -1,0 +1,99 @@
+{
+  "job_id": "4ffc2eb2-9009-482a-a3ef-f147e4e909ae",
+  "project_id": 3309,
+  "gallery_id": 404,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-04-17T08:50:11.503213",
+  "process_end_time": "2026-04-17T08:50:53.272049",
+  "total_duration_seconds": 41.769,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Default_Door/Closed_Door/DoorClosed_HP.glb",
+        "name": "DoorClosed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8f48539c_DoorClosed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/NordicWindow1/Nordic_Window_HP.glb",
+        "name": "Nordic_Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\c1bf0ce1_Nordic_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/IndoorPlants/Modern_IndoorPlant/Modern_IndoorPlant_HP.glb",
+        "name": "Modern_IndoorPlant_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\e793ab86_Modern_IndoorPlant_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Sofa/Country_Sofa/Country_Sofa_HP.glb",
+        "name": "Country_Sofa_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\97584631_Country_Sofa_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      }
+    ],
+    "total_count": 5
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.016,
+    "glb_creation_time_seconds": 0.016,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-17T08:50:11.579512"
+    },
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-17T08:50:11.579512"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-17T08:50:11.584205"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-17T08:50:50.923301"
+    },
+    {
+      "step": "completed",
+      "status": "Completed(2)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-17T08:50:53.271007"
+    }
+  ]
+}

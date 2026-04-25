@@ -1,0 +1,303 @@
+{
+  "job_id": "c5acfcde-be6a-4082-8129-0163fd6e58db",
+  "project_id": 3309,
+  "gallery_id": 3900,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-04-20T17:02:46.186881",
+  "process_end_time": "2026-04-20T17:05:18.559846",
+  "total_duration_seconds": 152.373,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/IndoorPlants/Nordic_IndoorPlants/Nordic_IndoorPlant_HP.glb",
+        "name": "Nordic_IndoorPlant_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\427d5d29_Nordic_IndoorPlant_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Plaster_Smooth_Grey/plastered_wall_LR_05_ao.jpg",
+        "name": "plastered_wall_LR_05_ao.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\4f2b8f8a_plastered_wall_05_HR_ao_4k.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Frame/Modern_Frame/Modern_Frame_HP.glb",
+        "name": "Modern_Frame_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\4d5edd1b_Modern_Frame_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/Nordic_Rug1/Nordic_Rug_HP.glb",
+        "name": "Nordic_Rug_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\346366be_Nordic_Rug_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Table/Nordic_SideTable/Nordic_SideTable_HP.glb",
+        "name": "Nordic_SideTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\7825b42a_Nordic_SideTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Default_Window/Window_HP.glb",
+        "name": "Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\a6297d52_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Terrazzo/Red%20Speckled%20Terrazzo/Terrazzo017_4K-PNG_LR_BaseColor.png",
+        "name": "Terrazzo017_4K-PNG_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8aa965c5_Terrazzo017_4K-PNG_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Onyx011/Onyx011_LR_Roughness.png",
+        "name": "Onyx011_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\7bfe829d_Onyx011_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Shelves/FloatingShelf/Shelf_HP.glb",
+        "name": "Shelf_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\4c3371b3_Shelf_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Minimalist_Armchair/MinimalistArmChair_HP.glb",
+        "name": "MinimalistArmChair_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\e4d58f4a_MinimalistArmChair_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Onyx011/Onyx011_LR_NormalDX.png",
+        "name": "Onyx011_LR_NormalDX.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\ca4784cd_Onyx011_HR_NormalDX.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Plaster_Smooth_Grey/plastered_wall_05_LR_diff.jpg",
+        "name": "plastered_wall_05_LR_diff.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\6ae1ef6b_plastered_wall_05_HR_diff_4k.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Cupboard/Wooden_Bedroom_Cupboard/Cupboard.svg",
+        "name": "Cupboard.svg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Panels/Minimalist_Bedroom_Panel/MinimalistBedRoomPanel_HP.glb",
+        "name": "MinimalistBedRoomPanel_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8fe832de_MinimalistBedRoomPanel_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Default_Door/Closed_Door/DoorClosed_HP.glb",
+        "name": "DoorClosed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8f48539c_DoorClosed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/asset-library/Cupboard/Wooden_Bedroom_Cupboard/Thumbnail_Cupboard.jpg",
+        "name": "Thumbnail_Cupboard.jpg",
+        "local_path": "",
+        "cached": false
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Terrazzo/Red%20Speckled%20Terrazzo/Terrazzo017_4K-PNG_LR_Roughness.png",
+        "name": "Terrazzo017_4K-PNG_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d6c0ea4b_Terrazzo017_4K-PNG_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Kitchen_Wall1/PlasterWall_LR_Displacement.png",
+        "name": "PlasterWall_LR_Displacement.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\24adbfc2_PlasterWall_HR_Displacement.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Terrazzo/Red%20Speckled%20Terrazzo/Terrazzo017_4K-PNG_LR_NormalGL.png",
+        "name": "Terrazzo017_4K-PNG_LR_NormalGL.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\7fb49a4e_Terrazzo017_4K-PNG_HR_NormalGL.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Country_Wardrobe_Wood1/Wood051_LR_Normal.jpg",
+        "name": "Wood051_LR_Normal.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\c7fcab61_Wood051_HR_Normal.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Kitchen_Wall1/PlasterWall_LR_Normal.png",
+        "name": "PlasterWall_LR_Normal.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d8b716f8_PlasterWall_HR_Normal.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Nordic_FlowerPot/bluemarble_LR_BaseColor.jpg",
+        "name": "bluemarble_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\f9dd3809_bluemarble_HR_BaseColor.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Minimalist_CeilingLight/MinimalistCeilingLight_HP.glb",
+        "name": "MinimalistCeilingLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\3fc7f15d_MinimalistCeilingLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/AC/AC/AC_HP.glb",
+        "name": "AC_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d3cbf9f4_AC_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Country_Wardrobe_Wood1/Wood051_LR_BaseColor.jpg",
+        "name": "Wood051_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\b456ffd5_Wood051_HR_BaseColor.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Hanging_Light/Nordic_Livingroom_PendantLight/Nordic_Livingroom_PendentLight_HP.glb",
+        "name": "Nordic_Livingroom_PendentLight_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\b6a9c58b_Nordic_Livingroom_PendentLight_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Kitchen_Wall1/PlasterWall_LR_BaseColor.jpg",
+        "name": "PlasterWall_LR_BaseColor.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\44ee469a_PlasterWall_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Terrazzo/Red%20Speckled%20Terrazzo/Terrazzo017_4K-PNG_LR_Displacement.png",
+        "name": "Terrazzo017_4K-PNG_LR_Displacement.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\066e1a0d_Terrazzo017_4K-PNG_HR_Displacement.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Plaster_Smooth_Grey/plastered_wall_05__LR_disp.jpg",
+        "name": "plastered_wall_05__LR_disp.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\bc184227_plastered_wall_05_HR_disp_4k.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Cupboard/CupBoard/CupBoard_LP.glb",
+        "name": "CupBoard_LP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\2e653ad8_CupBoard_LP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Dining_Set/Nordic_DiningSet/Nordic_DiningTable_HP.glb",
+        "name": "Nordic_DiningTable_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\02bbcead_Nordic_DiningTable_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Plaster/Classic_Kitchen_Wall1/PlasterWall_LR_Roughness.png",
+        "name": "PlasterWall_LR_Roughness.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\88488fcd_PlasterWall_HR_Roughness.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Marble/Marble_Onyx011/Onyx011_LR_BaseColor.png",
+        "name": "Onyx011_LR_BaseColor.png",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\1b437928_Onyx011_HR_BaseColor.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Country_Wardrobe_Wood1/Wood051_LR_Roughness.jpg",
+        "name": "Wood051_LR_Roughness.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\db93cd2c_Wood051_HR_Roughness.jpg",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Bed/Modern_Bed/ModernBed_HP.glb",
+        "name": "ModernBed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\f1562b23_ModernBed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Rug/Kids_Toys/Kids_Toys_HP.glb",
+        "name": "Kids_Toys_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8b7b4edb_Kids_Toys_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Island_stool/Tallstool/BarStoll_HP.glb",
+        "name": "BarStoll_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\65e33078_BarStoll_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Chair/Modern_Study_Chair/Work_Chair_HP.glb",
+        "name": "Work_Chair_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\df654b86_Work_Chair_HP.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 39
+  },
+  "timings": {
+    "asset_download_time_seconds": 128.703,
+    "glb_creation_time_seconds": 149.125,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-20T17:02:46.257795"
+    },
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-20T17:02:46.258858"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-20T17:02:46.259855"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-20T17:05:15.371763"
+    },
+    {
+      "step": "completed",
+      "status": "Completed(2)",
+      "duration_seconds": 0.046,
+      "status_code": 200,
+      "timestamp": "2026-04-20T17:05:18.556235"
+    }
+  ]
+}

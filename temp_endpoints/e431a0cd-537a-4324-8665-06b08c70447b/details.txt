@@ -1,0 +1,19 @@
+Job ID: e431a0cd-537a-4324-8665-06b08c70447b
+Type: video
+Project ID: 3250
+Gallery ID: 400
+User ID: 0
+Subscription: Free (ID: 1)
+Queued At: 2026-04-13T11:10:33.091022
+Started At: 2026-04-13T11:10:33.672089
+Completed At: 2026-04-13T11:14:28.228209
+Status: failed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 4.7 - 10.8
+Estimated Completion Minutes: 5.2
+Progress: 50%
+Message: Sorry, render failed
+Current Step: rendering
+Engine: A5000 Server

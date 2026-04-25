@@ -1,0 +1,7 @@
+{
+  "message": "Your daytime conversion is complete!",
+  "progress": 100,
+  "step": "completed",
+  "image_url": "https://zrealtystoragedev.blob.core.windows.net/ai-images/aa523f5c-585c-4692-8a25-8dc539ecfb56_day.png",
+  "render_type": "CHATGPT_CONVERT_DAY"
+}

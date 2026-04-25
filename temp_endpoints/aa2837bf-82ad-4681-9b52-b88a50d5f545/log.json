@@ -1,0 +1,5 @@
+{
+  "error": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"directional_light\",\"intensity\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"directional_light\",\"position\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"directional_light\",\"color\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"ambient_light\",\"intensity\"],\"msg\":\"Field required\",\"input\":{}}]}",
+  "message": "Sorry, render failed",
+  "engine_name": "A5000 Server"
+}

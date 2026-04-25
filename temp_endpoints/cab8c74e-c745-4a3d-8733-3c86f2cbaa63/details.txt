@@ -1,0 +1,19 @@
+Job ID: cab8c74e-c745-4a3d-8733-3c86f2cbaa63
+Type: ai_render
+Project ID: 3246
+Gallery ID: 3879
+User ID: 16904
+Subscription: Pro Plus (ID: 3)
+Queued At: 2026-04-17T10:35:00.638740
+Started At: -
+Completed At: 2026-04-17T10:35:21.230098
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 100%
+Message: Your daytime conversion is complete!
+Current Step: completed
+Output URL: https://zrealtystoragedev.blob.core.windows.net/ai-images/cab8c74e-c745-4a3d-8733-3c86f2cbaa63_day.png

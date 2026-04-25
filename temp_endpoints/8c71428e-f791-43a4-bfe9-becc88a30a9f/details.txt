@@ -1,0 +1,19 @@
+Job ID: 8c71428e-f791-43a4-bfe9-becc88a30a9f
+Type: ai_render
+Project ID: 3309
+Gallery ID: 3859
+User ID: 16910
+Subscription: Pro Plus (ID: 3)
+Queued At: 2026-04-16T13:34:32.941709
+Started At: -
+Completed At: 2026-04-16T13:34:53.484698
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: -
+Estimated Wait Range Minutes: - - -
+Estimated Render Range Minutes: - - -
+Estimated Completion Minutes: -
+Progress: 100%
+Message: Your daytime conversion is complete!
+Current Step: completed
+Output URL: https://zrealtystoragedev.blob.core.windows.net/ai-images/8c71428e-f791-43a4-bfe9-becc88a30a9f_day.png

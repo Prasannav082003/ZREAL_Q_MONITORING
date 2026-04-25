@@ -1,0 +1,68 @@
+{
+  "job_id": "273f7180-5c19-4ebf-9ff3-8d538e0f7b36",
+  "project_id": 3309,
+  "gallery_id": 401,
+  "user_id": 0,
+  "render_quality": "4k",
+  "process_start_time": "2026-04-16T15:00:02.327124",
+  "process_end_time": "2026-04-16T15:00:45.035462",
+  "total_duration_seconds": 42.708,
+  "assets": {
+    "used_assets": [],
+    "total_count": 0
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.0,
+    "glb_creation_time_seconds": 0.0,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "VIDEO",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-16T15:00:02.407199"
+    },
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-16T15:00:02.409279"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-16T15:00:02.409279"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-04-16T15:00:42.854754"
+    },
+    {
+      "step": "completed",
+      "status": "Completed(2)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-16T15:00:45.031267"
+    }
+  ]
+}

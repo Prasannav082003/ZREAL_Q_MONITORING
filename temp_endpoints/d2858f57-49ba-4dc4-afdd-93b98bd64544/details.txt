@@ -1,0 +1,19 @@
+Job ID: d2858f57-49ba-4dc4-afdd-93b98bd64544
+Type: image
+Project ID: 3233
+Gallery ID: 3827
+User ID: 0
+Subscription: Pro (ID: 2)
+Queued At: 2026-04-11T12:59:45.739405
+Started At: 2026-04-11T13:00:11.677846
+Completed At: 2026-04-11T13:00:30.703799
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 7.0 - 22.8
+Estimated Completion Minutes: 7.7
+Progress: 100%
+Message: Your render is ready!
+Current Step: Completed
+Engine: A5000 Server

@@ -1,0 +1,19 @@
+Job ID: 207428fc-a7c6-4423-b1c4-059df7fc4807
+Type: image
+Project ID: 3309
+Gallery ID: 3855
+User ID: 0
+Subscription: Pro (ID: 2)
+Queued At: 2026-04-16T13:05:41.085309
+Started At: 2026-04-16T13:05:41.729726
+Completed At: 2026-04-16T13:05:42.251165
+Status: failed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 6.8 - 16.4
+Estimated Completion Minutes: 7.6
+Progress: 0%
+Message: Sorry, render failed
+Current Step: 
+Engine: A5000 Server

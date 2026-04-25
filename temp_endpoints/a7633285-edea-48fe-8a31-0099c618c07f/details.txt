@@ -1,0 +1,19 @@
+Job ID: a7633285-edea-48fe-8a31-0099c618c07f
+Type: image
+Project ID: 3233
+Gallery ID: 3828
+User ID: 0
+Subscription: Pro (ID: 2)
+Queued At: 2026-04-11T13:00:06.915443
+Started At: 2026-04-11T13:00:31.426323
+Completed At: 2026-04-11T13:00:50.426084
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 6.7 - 21.9
+Estimated Completion Minutes: 7.4
+Progress: 100%
+Message: Your render is ready!
+Current Step: Completed
+Engine: A5000 Server

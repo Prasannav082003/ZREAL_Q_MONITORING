@@ -7,7 +7,7 @@ import heapq
 import math
 from dataclasses import dataclass
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Body, Depends, Query, Header, status, Form
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional, Dict, List, Any
@@ -2748,7 +2748,7 @@ def download_job(job_id: str):
                 
     zip_buffer.seek(0)
     
-    return fastapi.responses.StreamingResponse(
+    return StreamingResponse(
         zip_buffer, 
         media_type="application/zip", 
         headers={"Content-Disposition": f"attachment; filename=job_{job_id}_details.zip"}

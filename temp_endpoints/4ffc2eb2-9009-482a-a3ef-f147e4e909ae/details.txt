@@ -1,0 +1,19 @@
+Job ID: 4ffc2eb2-9009-482a-a3ef-f147e4e909ae
+Type: video
+Project ID: 3309
+Gallery ID: 404
+User ID: 0
+Subscription: Pro Plus (ID: 3)
+Queued At: 2026-04-17T08:50:10.426317
+Started At: 2026-04-17T08:50:11.008259
+Completed At: 2026-04-17T08:50:57.318451
+Status: completed
+Queue Position: -
+Estimated Wait Minutes: 0.0
+Estimated Wait Range Minutes: 0.0 - 0.0
+Estimated Render Range Minutes: 4.1 - 10.8
+Estimated Completion Minutes: 4.5
+Progress: 100%
+Message: Your video is ready!
+Current Step: Completed
+Engine: A5000 Server
