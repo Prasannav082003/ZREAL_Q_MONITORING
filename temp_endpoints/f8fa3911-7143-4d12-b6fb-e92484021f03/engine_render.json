@@ -1,0 +1,105 @@
+{
+  "job_id": "f8fa3911-7143-4d12-b6fb-e92484021f03",
+  "project_id": 3631,
+  "gallery_id": 4023,
+  "user_id": 0,
+  "render_quality": "4K",
+  "process_start_time": "2026-04-30T15:41:01.938476",
+  "process_end_time": "2026-04-30T15:41:18.601041",
+  "total_duration_seconds": 16.663,
+  "assets": {
+    "used_assets": [
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Default_Window/Window_HP.glb",
+        "name": "Window_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\a6297d52_Window_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/textures/LowResolution/Wood/Wood%20floor%20/Wood091A_4K-PNG_LR_Color.jpg",
+        "name": "Wood091A_4K-PNG_LR_Color.jpg",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\d6fbdb8d_Wood091A_4K-PNG_HR_Color.png",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Doors/BedroomDoor_HP.glb",
+        "name": "BedroomDoor_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\aca1709f_BedroomDoor_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Window/Ventilator/Ventilator.glb",
+        "name": "Ventilator.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\347bfdbb_Ventilator.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Door/Default_Door/Closed_Door/DoorClosed_HP.glb",
+        "name": "DoorClosed_HP.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\8f48539c_DoorClosed_HP.glb",
+        "cached": true
+      },
+      {
+        "url": "https://zrealtystoragedev.blob.core.windows.net/glb-assets/Uncategorized/WoodGate_HP_1_modified/WoodGate_HP_1_modified_high.glb",
+        "name": "WoodGate_HP_1_modified_high.glb",
+        "local_path": "C:\\Zlendo2026\\4k_Unreal_Engine_v1 - godot\\asset_downloads\\c25d432c_WoodGate_HP_1_modified_high.glb",
+        "cached": true
+      }
+    ],
+    "total_count": 6
+  },
+  "timings": {
+    "asset_download_time_seconds": 0.891,
+    "glb_creation_time_seconds": 12.688,
+    "python_script_creation_time_seconds": 0.0,
+    "render_time_seconds": 0.0
+  },
+  "status": "completed",
+  "render_type": "IMAGE",
+  "glb_size_bytes": 0,
+  "error": null,
+  "camera": {
+    "threejs_coordinates": null,
+    "unreal_coordinates": null,
+    "video_frames": []
+  },
+  "unreal_render_settings": null,
+  "interrupts": [],
+  "status_updates": [
+    {
+      "step": "loading",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-30T15:41:02.035057"
+    },
+    {
+      "step": "preparing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.063,
+      "status_code": 200,
+      "timestamp": "2026-04-30T15:41:02.039110"
+    },
+    {
+      "step": "rendering",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.078,
+      "status_code": 200,
+      "timestamp": "2026-04-30T15:41:02.049006"
+    },
+    {
+      "step": "finalizing",
+      "status": "InProgress(1)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-04-30T15:41:14.724661"
+    },
+    {
+      "step": "completed",
+      "status": "Completed(2)",
+      "duration_seconds": 0.062,
+      "status_code": 200,
+      "timestamp": "2026-04-30T15:41:18.595309"
+    }
+  ]
+}

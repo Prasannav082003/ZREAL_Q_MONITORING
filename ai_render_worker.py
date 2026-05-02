@@ -1185,7 +1185,7 @@ def ai_toggle_pause():
     return {"status": "ok", "is_paused": is_paused, "message": f"AI Engine is now {state}"}
 
 
-@ai_router.post("/convert-day/")
+@ai_router.post("/convert-day")
 async def convert_day(
     project_id: int = Query(..., alias="ProjectId"),
     gallery_id: int = Query(..., alias="Id"),
@@ -1202,7 +1202,8 @@ async def convert_day(
     - Background worker calls OpenAI, uploads to Azure Blob, and sends
       status callbacks to the external API
     """
-    if not image.filename.lower().endswith(".png"):
+    filename = image.filename or "image.png"
+    if not filename.lower().endswith(".png"):
         raise HTTPException(status_code=400, detail="Only PNG files accepted")
 
     contents = await image.read()
@@ -1471,8 +1472,13 @@ async def convert_day(
         logger.warning(f"Fallback forward failed (status={resp.status_code if resp else 'no response'}). Queuing locally.")
 
     input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
-    with open(input_path, "wb") as f:
-        f.write(contents)
+    try:
+        with open(input_path, "wb") as f:
+            f.write(contents)
+    except Exception as exc:
+        logger.error(f"Failed to write image for job {job_id}: {exc}")
+        _send_status(project_id, gallery_id, user_id, job_id, "failed", "error", 0, "Internal Server Error during file save", render_type="CHATGPT_CONVERT_DAY")
+        raise HTTPException(status_code=500, detail="Internal Server Error")
 
     # Register job FIRST with correct position, THEN put in queue (prevents race condition)
     with ai_queue_lock:
@@ -1502,6 +1508,7 @@ async def convert_day(
 
     convert_day_queue.put({
         "job_id": job_id,
+        "type": "convert_day",
         "project_id": project_id,
         "gallery_id": gallery_id,
         "user_id": user_id,
@@ -1537,7 +1544,7 @@ async def convert_day(
     })
 
 
-@ai_router.post("/convert-day-night/")
+@ai_router.post("/convert-day-night")
 async def convert_day_night(
     project_id: int = Query(..., alias="ProjectId"),
     gallery_id: int = Query(..., alias="Id"),
@@ -1554,7 +1561,8 @@ async def convert_day_night(
     - Background worker generates day + night images, uploads to Azure Blob,
       and sends callbacks with day_url and night_url in the details payload
     """
-    if not image.filename.lower().endswith(".png"):
+    filename = image.filename or "image.png"
+    if not filename.lower().endswith(".png"):
         raise HTTPException(status_code=400, detail="Only PNG files accepted")
 
     contents = await image.read()
@@ -1655,8 +1663,13 @@ async def convert_day_night(
         logger.warning(f"Fallback forward failed (status={resp.status_code if resp else 'no response'}). Queuing locally.")
 
     input_path = os.path.join(OUTPUT_DIR, f"{job_id}_input.png")
-    with open(input_path, "wb") as f:
-        f.write(contents)
+    try:
+        with open(input_path, "wb") as f:
+            f.write(contents)
+    except Exception as exc:
+        logger.error(f"Failed to write image for job {job_id}: {exc}")
+        _send_status(project_id, gallery_id, user_id, job_id, "failed", "error", 0, "Internal Server Error during file save", render_type="CHATGPT_DAY_NIGHT")
+        raise HTTPException(status_code=500, detail="Internal Server Error")
 
     # Register job FIRST with correct position, THEN put in queue (prevents race condition)
     with ai_queue_lock:
@@ -1686,6 +1699,7 @@ async def convert_day_night(
 
     chatgpt_queue.put({
         "job_id": job_id,
+        "type": "chatgpt_day_night",
         "project_id": project_id,
         "gallery_id": gallery_id,
         "user_id": user_id,
